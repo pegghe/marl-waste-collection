@@ -1,0 +1,13 @@
+gymnasium[mujoco]>=1.1,<2
+mujoco>=3.8,<4
+numpy>=1.24
+stable-baselines3>=2.7,<3
+sb3-contrib>=2.7,<3
+typing-extensions>=4.13
+imageio>=2.37
+imageio-ffmpeg>=0.6
+glfw>=2.8
+packaging>=24
+tensorboard>=2
+tqdm>=4
+rich>=13

@@ -1,0 +1,96 @@
+{
+  "repositories": {
+    "masb3-experiments": {
+      "path": "/home/rl/Multiagents/masb3-experiments",
+      "commit": "046c1d6746ee5d344321f9e85150c8b6c0e76f86"
+    },
+    "masb3": {
+      "path": "/home/rl/Multiagents/masb3",
+      "commit": "2fe7cdadfb2990928fc426be5c546b3150adef5c"
+    }
+  },
+  "files": {
+    "masb3_experiments/__init__.py": {
+      "source": "/home/rl/Multiagents/masb3-experiments/masb3_experiments/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "masb3_experiments/envs/__init__.py": {
+      "source": "/home/rl/Multiagents/masb3-experiments/masb3_experiments/envs/__init__.py",
+      "sha256": "8804cecb835a6628303c62fce2612533bab7f9197f395019fc23337217c301e7"
+    },
+    "masb3_experiments/envs/base_swarm_env.py": {
+      "source": "/home/rl/Multiagents/masb3-experiments/masb3_experiments/envs/base_swarm_env.py",
+      "sha256": "f543be3e938aada6d5c81d32e052e07e1738ca309845fca98549961810298d64"
+    },
+    "masb3_experiments/envs/mujoco_camera.py": {
+      "source": "/home/rl/Multiagents/masb3-experiments/masb3_experiments/envs/mujoco_camera.py",
+      "sha256": "55a78b7e140766375642a7504ead6a2da6eb758b15318e47851a51ef1235d5a1"
+    },
+    "masb3_experiments/training/__init__.py": {
+      "source": "/home/rl/Multiagents/masb3-experiments/masb3_experiments/training/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "masb3_experiments/training/training_params.py": {
+      "source": "/home/rl/Multiagents/masb3-experiments/masb3_experiments/training/training_params.py",
+      "sha256": "101678e01aaae5e8a735d3a2389a8f9704cf61a373ef381565706a78e049a0b0"
+    },
+    "masb3/__init__.py": {
+      "source": "/home/rl/Multiagents/masb3/masb3/__init__.py",
+      "sha256": "0fb3145ee4424d484eb0740c1c5a298989e2f53d78fd8e1ae7e026a36d2a7861"
+    },
+    "masb3/algos.py": {
+      "source": "/home/rl/Multiagents/masb3/masb3/algos.py",
+      "sha256": "4186597dc0efaf99c2f2abe56bf7c8319e4640e42de746c2307e368e82546883"
+    },
+    "masb3/base.py": {
+      "source": "/home/rl/Multiagents/masb3/masb3/base.py",
+      "sha256": "303b69a7136bd77ceaa5f53713fa331274f09c78f21deb12e0958f6f2d724d2d"
+    },
+    "masb3/utils.py": {
+      "source": "/home/rl/Multiagents/masb3/masb3/utils.py",
+      "sha256": "df48ddf34600d035ab442a19f9011c191cd409bcf48c7f5510ba74eca68994a4"
+    },
+    "masb3/wrappers.py": {
+      "source": "/home/rl/Multiagents/masb3/masb3/wrappers.py",
+      "sha256": "125bb6a3e56e2e61725f32f6939393f497ff65aee52bebcc363be425bef5e6ea"
+    },
+    "experiment.py": {
+      "source": "/home/rl/Multiagents/masb3-experiments/masb3_experiments/training/train_block_push.py",
+      "sha256": "dffeb4957b6772a5a8d1b1a7d3b2195a8016f1e737607e5b5ed1a14e62e45baf",
+      "local_sha256": "903c51aaad76579ea87aa470fa95472ba247217ac6aeb5359f30a99408051766",
+      "changes": "Configurazione bottiglie e robot: masse 0.05 kg/1 kg, raggi legacy 9/120 gradi. Rimossa densita del proxy e randomizzazione delle forme. Pipeline MASB3 originale."
+    },
+    "masb3_experiments/envs/raycast.py": {
+      "source": "/home/rl/marl-waste-collection/legacy_collection/raycast.py",
+      "sha256": "ea5f895515f9c07350dc07dfcf105f3d143160952455a5bec63df22c4883908d"
+    },
+    "masb3_experiments/envs/multibottle_push_ray_v0.py": {
+      "source": "/home/rl/Multiagents/masb3-experiments/masb3_experiments/envs/multiblock_push_ray_v0.py",
+      "sha256": "e81c258fffebf739a3c2ff8b006a017d9348a7575d1f3dbcf5e47282812f9c69",
+      "local_sha256": "b65ae9fdf5fa413b85a8da96bd021a347cb4449c5eed49ec76ec0ed50bc3434f",
+      "changes": "Geometrie visibili ora collisioni compound dinamiche; niente mocap/proxy nascosti. Masse esplicite, attuatori di velocita, attriti planari, spawn a dimensioni reali e reward basati sui contatti. Sensori legacy e pipeline MASB3."
+    }
+  },
+  "local_assets": {
+    "masb3_experiments/envs/assets/robot.xml": {
+      "source": "legacy_collection/scene.xml: worldbody/robot/robot_visual",
+      "scale": 1.0,
+      "sha256": "e7f32914bba69aa1d80fac6d1dd43018dabcf198a7c7f15d5405c7b08b8a826d"
+    },
+    "masb3_experiments/envs/assets/bottle.xml": {
+      "source": "legacy_collection/scene.xml: worldbody/target",
+      "scale": 1.0,
+      "sha256": "ff58d511efb8350694ca451a18ea8d74100f3228f54d5a88d2e0274825480a60"
+    }
+  },
+  "local_modules": {
+    "masb3_experiments/envs/robot_sensors.py": {
+      "sha256": "c4050542f1b9e4f6684816e954dcf8686df09786383834444ce63e84272dc29e",
+      "description": "Geometrie fisiche compound e sensori delle forme visibili."
+    },
+    "masb3_experiments/envs/physical_models.py": {
+      "sha256": "bf9f9649316789b9eee67968e6abea0fe0d1a636dd3384739fd772dc18cc7a74",
+      "description": "Geometrie fisiche compound e sensori delle forme visibili."
+    }
+  }
+}

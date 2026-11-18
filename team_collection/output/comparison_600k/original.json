@@ -1,0 +1,392 @@
+{
+  "variant": "original",
+  "environment": "/home/rl/Multiagents/masb3-experiments/masb3_experiments/envs/multiblock_push_ray_v0.py",
+  "environment_sha256": "e81c258fffebf739a3c2ff8b006a017d9348a7575d1f3dbcf5e47282812f9c69",
+  "checkpoint": "/home/rl/marl-waste-collection/team_collection/checkpoints/robot_PPO_block_push_6a1b_ratio_1.0_clone_-1_baseline/rl_model_600000_steps.zip",
+  "checkpoint_sha256": "ad86b3be8a364492c19cff2ba048caae26284777c4f813aa1917271e559b3ed1",
+  "timesteps": 600000,
+  "observation_size": 33,
+  "parameters": {
+    "num_agents": 6,
+    "num_blocks": 1,
+    "agent_speed": 0.1,
+    "nrays": 10,
+    "span_angle_degrees": 180,
+    "block_density": 4000,
+    "random_shapes": true
+  },
+  "protocol": {
+    "episodes": 20,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "max_steps": 3000,
+    "deterministic": false,
+    "render": false
+  },
+  "records": [
+    {
+      "seed": 0,
+      "success": false,
+      "steps": 3000,
+      "delivered": 0,
+      "mean_agent_reward": -277.9672133721894,
+      "rewards": {
+        "agrobot_0": -279.9239010430999,
+        "agrobot_1": -275.6074669720593,
+        "agrobot_2": -283.8650015359337,
+        "agrobot_3": -263.9035506742218,
+        "agrobot_4": -287.1287514069097,
+        "agrobot_5": -277.3746086009121
+      },
+      "mean_robot_displacement": 0.5985880876258326,
+      "wall_seconds": 3.056386343999975
+    },
+    {
+      "seed": 1,
+      "success": false,
+      "steps": 3000,
+      "delivered": 0,
+      "mean_agent_reward": -286.86234819056045,
+      "rewards": {
+        "agrobot_0": -285.8309173416579,
+        "agrobot_1": -289.9172764417268,
+        "agrobot_2": -287.54225877638675,
+        "agrobot_3": -291.1899614040321,
+        "agrobot_4": -278.28125502406874,
+        "agrobot_5": -288.4124201554906
+      },
+      "mean_robot_displacement": 0.7984859536637993,
+      "wall_seconds": 2.9365627469999254
+    },
+    {
+      "seed": 2,
+      "success": false,
+      "steps": 3000,
+      "delivered": 0,
+      "mean_agent_reward": -306.36448110806765,
+      "rewards": {
+        "agrobot_0": -305.7693481382168,
+        "agrobot_1": -307.5924455562091,
+        "agrobot_2": -304.5498158056233,
+        "agrobot_3": -307.58776228285507,
+        "agrobot_4": -305.508919986979,
+        "agrobot_5": -307.1785948785228
+      },
+      "mean_robot_displacement": 0.5439702361320248,
+      "wall_seconds": 3.3354253140000765
+    },
+    {
+      "seed": 3,
+      "success": false,
+      "steps": 3000,
+      "delivered": 0,
+      "mean_agent_reward": -311.4054515703312,
+      "rewards": {
+        "agrobot_0": -310.5769110717455,
+        "agrobot_1": -313.92728213067903,
+        "agrobot_2": -311.2820347383093,
+        "agrobot_3": -309.4660149684876,
+        "agrobot_4": -312.4868245195448,
+        "agrobot_5": -310.693641993221
+      },
+      "mean_robot_displacement": 0.6868884725621958,
+      "wall_seconds": 3.3946331670001655
+    },
+    {
+      "seed": 4,
+      "success": false,
+      "steps": 3000,
+      "delivered": 0,
+      "mean_agent_reward": -310.7830084122051,
+      "rewards": {
+        "agrobot_0": -310.6285291501032,
+        "agrobot_1": -305.02482119783195,
+        "agrobot_2": -311.0433080582488,
+        "agrobot_3": -315.2178417305436,
+        "agrobot_4": -309.4841627243517,
+        "agrobot_5": -313.2993876121514
+      },
+      "mean_robot_displacement": 0.8450763422178484,
+      "wall_seconds": 3.183295050000197
+    },
+    {
+      "seed": 5,
+      "success": false,
+      "steps": 3000,
+      "delivered": 0,
+      "mean_agent_reward": -271.50409462359164,
+      "rewards": {
+        "agrobot_0": -262.2874833931345,
+        "agrobot_1": -275.685852161992,
+        "agrobot_2": -296.19261667128234,
+        "agrobot_3": -261.74416741530575,
+        "agrobot_4": -268.82867486038407,
+        "agrobot_5": -264.2857732394511
+      },
+      "mean_robot_displacement": 0.5296049572335649,
+      "wall_seconds": 4.531157345999873
+    },
+    {
+      "seed": 6,
+      "success": false,
+      "steps": 3000,
+      "delivered": 0,
+      "mean_agent_reward": -282.5877107375201,
+      "rewards": {
+        "agrobot_0": -284.2112865585064,
+        "agrobot_1": -301.1278940376669,
+        "agrobot_2": -278.15653309239,
+        "agrobot_3": -275.0758513031286,
+        "agrobot_4": -274.3243616768862,
+        "agrobot_5": -282.63033775654253
+      },
+      "mean_robot_displacement": 0.7249733488624713,
+      "wall_seconds": 3.578538535000007
+    },
+    {
+      "seed": 7,
+      "success": false,
+      "steps": 3000,
+      "delivered": 0,
+      "mean_agent_reward": -282.90990961023346,
+      "rewards": {
+        "agrobot_0": -291.4861305485436,
+        "agrobot_1": -290.99207055305567,
+        "agrobot_2": -271.1973465514683,
+        "agrobot_3": -289.5003750787442,
+        "agrobot_4": -271.44905384496826,
+        "agrobot_5": -282.8344810846207
+      },
+      "mean_robot_displacement": 0.7098004344644187,
+      "wall_seconds": 4.586194949000173
+    },
+    {
+      "seed": 8,
+      "success": false,
+      "steps": 3000,
+      "delivered": 0,
+      "mean_agent_reward": -299.3623126551684,
+      "rewards": {
+        "agrobot_0": -296.0017757945005,
+        "agrobot_1": -299.5996156233607,
+        "agrobot_2": -300.1577081771789,
+        "agrobot_3": -304.62534175939925,
+        "agrobot_4": -303.3255113793836,
+        "agrobot_5": -292.4639231971873
+      },
+      "mean_robot_displacement": 0.6816494395562599,
+      "wall_seconds": 4.065060255999924
+    },
+    {
+      "seed": 9,
+      "success": false,
+      "steps": 3000,
+      "delivered": 0,
+      "mean_agent_reward": -310.99222319123106,
+      "rewards": {
+        "agrobot_0": -310.76260199004764,
+        "agrobot_1": -310.48601403718925,
+        "agrobot_2": -310.17099320609873,
+        "agrobot_3": -311.0206724197466,
+        "agrobot_4": -314.187383142041,
+        "agrobot_5": -309.3256743522632
+      },
+      "mean_robot_displacement": 0.624658329411859,
+      "wall_seconds": 3.9959134010000525
+    },
+    {
+      "seed": 10,
+      "success": false,
+      "steps": 3000,
+      "delivered": 0,
+      "mean_agent_reward": -308.96418845273246,
+      "rewards": {
+        "agrobot_0": -309.2901314686008,
+        "agrobot_1": -308.8646909867071,
+        "agrobot_2": -308.1883889849267,
+        "agrobot_3": -307.72493915974513,
+        "agrobot_4": -310.52840563492066,
+        "agrobot_5": -309.1885744814943
+      },
+      "mean_robot_displacement": 0.6368181034348904,
+      "wall_seconds": 3.8541373970001587
+    },
+    {
+      "seed": 11,
+      "success": false,
+      "steps": 3000,
+      "delivered": 0,
+      "mean_agent_reward": -276.1509581155191,
+      "rewards": {
+        "agrobot_0": -270.01903092060155,
+        "agrobot_1": -275.01966817453723,
+        "agrobot_2": -262.95083311904926,
+        "agrobot_3": -286.27707347398757,
+        "agrobot_4": -291.05187635603,
+        "agrobot_5": -271.58726664890884
+      },
+      "mean_robot_displacement": 0.8012158481077858,
+      "wall_seconds": 2.9820448760001455
+    },
+    {
+      "seed": 12,
+      "success": false,
+      "steps": 3000,
+      "delivered": 0,
+      "mean_agent_reward": -313.37058974533926,
+      "rewards": {
+        "agrobot_0": -313.18760589871454,
+        "agrobot_1": -314.92658355742986,
+        "agrobot_2": -313.0582990500438,
+        "agrobot_3": -312.5781657087693,
+        "agrobot_4": -312.4768184775582,
+        "agrobot_5": -313.99606577951965
+      },
+      "mean_robot_displacement": 0.8157420029818038,
+      "wall_seconds": 3.0273770650001097
+    },
+    {
+      "seed": 13,
+      "success": false,
+      "steps": 3000,
+      "delivered": 0,
+      "mean_agent_reward": -311.2661646190307,
+      "rewards": {
+        "agrobot_0": -312.7941362233309,
+        "agrobot_1": -310.72177431646907,
+        "agrobot_2": -314.1817953832949,
+        "agrobot_3": -310.1165757547973,
+        "agrobot_4": -310.02507347750645,
+        "agrobot_5": -309.75763255878553
+      },
+      "mean_robot_displacement": 0.7681768137271794,
+      "wall_seconds": 3.43517068999995
+    },
+    {
+      "seed": 14,
+      "success": false,
+      "steps": 3000,
+      "delivered": 0,
+      "mean_agent_reward": -306.5019089437603,
+      "rewards": {
+        "agrobot_0": -306.56281788236794,
+        "agrobot_1": -307.5766530037726,
+        "agrobot_2": -310.1591516981609,
+        "agrobot_3": -311.2693679447392,
+        "agrobot_4": -300.076745147144,
+        "agrobot_5": -303.36671798637707
+      },
+      "mean_robot_displacement": 0.631387959723004,
+      "wall_seconds": 3.517047783999942
+    },
+    {
+      "seed": 15,
+      "success": false,
+      "steps": 3000,
+      "delivered": 0,
+      "mean_agent_reward": -308.2546226065087,
+      "rewards": {
+        "agrobot_0": -310.09938378064555,
+        "agrobot_1": -307.7890386062518,
+        "agrobot_2": -309.12860160447826,
+        "agrobot_3": -309.67113435079295,
+        "agrobot_4": -304.49967027914363,
+        "agrobot_5": -308.33990701773996
+      },
+      "mean_robot_displacement": 0.60518703158403,
+      "wall_seconds": 5.138966824000136
+    },
+    {
+      "seed": 16,
+      "success": false,
+      "steps": 3000,
+      "delivered": 0,
+      "mean_agent_reward": -287.14259665956183,
+      "rewards": {
+        "agrobot_0": -293.23599354801235,
+        "agrobot_1": -297.5866475855405,
+        "agrobot_2": -284.46208499568746,
+        "agrobot_3": -293.01735470753994,
+        "agrobot_4": -283.3073993688677,
+        "agrobot_5": -271.246099751723
+      },
+      "mean_robot_displacement": 0.61566750939636,
+      "wall_seconds": 6.955846314000155
+    },
+    {
+      "seed": 17,
+      "success": false,
+      "steps": 3000,
+      "delivered": 0,
+      "mean_agent_reward": -293.4555825033283,
+      "rewards": {
+        "agrobot_0": -285.89658269428503,
+        "agrobot_1": -292.2574648718082,
+        "agrobot_2": -298.5704729702502,
+        "agrobot_3": -280.07586433315817,
+        "agrobot_4": -302.96067912331074,
+        "agrobot_5": -300.9724310271574
+      },
+      "mean_robot_displacement": 0.6669061384771235,
+      "wall_seconds": 6.803350775999888
+    },
+    {
+      "seed": 18,
+      "success": false,
+      "steps": 3000,
+      "delivered": 0,
+      "mean_agent_reward": -307.1914199064711,
+      "rewards": {
+        "agrobot_0": -306.7284154790333,
+        "agrobot_1": -306.726002175352,
+        "agrobot_2": -305.3482441763073,
+        "agrobot_3": -307.94997622548226,
+        "agrobot_4": -308.6207634173792,
+        "agrobot_5": -307.7751179652724
+      },
+      "mean_robot_displacement": 0.6506570979136242,
+      "wall_seconds": 6.5266865099999904
+    },
+    {
+      "seed": 19,
+      "success": false,
+      "steps": 3000,
+      "delivered": 0,
+      "mean_agent_reward": -280.40242793595075,
+      "rewards": {
+        "agrobot_0": -283.38142295034794,
+        "agrobot_1": -279.5200338622071,
+        "agrobot_2": -279.79215881843334,
+        "agrobot_3": -286.63713667985303,
+        "agrobot_4": -273.74501264949873,
+        "agrobot_5": -279.33880265536436
+      },
+      "mean_robot_displacement": 0.5859492231065206,
+      "wall_seconds": 6.817020260999925
+    }
+  ],
+  "successes": 0,
+  "completed_episodes": 20,
+  "mean_steps": 3000.0,
+  "mean_agent_reward": -296.6719606479651
+}

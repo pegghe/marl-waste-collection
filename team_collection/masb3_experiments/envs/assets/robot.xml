@@ -1,0 +1,49 @@
+<!-- Shape primitives shared by collision and rendering; mass assigned by physical_models.py. -->
+<body name="visual_{i}_robot_visual">
+        
+        
+        <geom name="visual_{i}_dog_torso" type="box" pos="0 0 0.17" size="0.235 0.105 0.075" contype="1" conaffinity="1" rgba="0.96 0.70 0.04 1" group="2" />
+        <geom name="visual_{i}_dog_back" type="box" pos="-0.025 0 0.251" size="0.16 0.081 0.012" contype="1" conaffinity="1" rgba="0.10 0.12 0.14 1" group="2" />
+        <geom name="visual_{i}_dog_belly" type="box" pos="0 0 0.105" size="0.19 0.085 0.025" contype="1" conaffinity="1" rgba="0.12 0.14 0.16 1" group="2" />
+        <geom name="visual_{i}_dog_head" type="box" pos="0.265 0 0.185" size="0.065 0.08 0.055" contype="1" conaffinity="1" rgba="0.96 0.70 0.04 1" group="2" />
+        <geom name="visual_{i}_dog_sensor_face" type="box" pos="0.333 0 0.19" size="0.009 0.067 0.039" contype="1" conaffinity="1" rgba="0.045 0.055 0.065 1" group="2" />
+        <geom name="visual_{i}_dog_eye_-1" type="sphere" pos="0.345 -0.041 0.202" size="0.015" contype="1" conaffinity="1" rgba="0.20 0.78 1 1" group="2" />
+        <geom name="visual_{i}_dog_eye_1" type="sphere" pos="0.345 0.041 0.202" size="0.015" contype="1" conaffinity="1" rgba="0.20 0.78 1 1" group="2" />
+        
+        <body name="visual_{i}_dog_front_left_leg" pos="0.175 0.14 0.14">
+          <geom name="visual_{i}_dog_front_left_hip" type="sphere" size="0.045" contype="1" conaffinity="1" rgba="0.15 0.17 0.19 1" group="2" />
+          <geom name="visual_{i}_dog_front_left_upper" type="capsule" fromto="0 0 0 -0.065 0.045 -0.125" size="0.027" contype="1" conaffinity="1" rgba="0.96 0.70 0.04 1" group="2" />
+          <body name="visual_{i}_dog_front_left_shin" pos="-0.065 0.045 -0.125">
+            <geom name="visual_{i}_dog_front_left_knee" type="sphere" size="0.032" contype="1" conaffinity="1" rgba="0.12 0.14 0.16 1" group="2" />
+            <geom name="visual_{i}_dog_front_left_lower" type="capsule" fromto="0 0 0 0.065 0 -0.12" size="0.019" contype="1" conaffinity="1" rgba="0.16 0.18 0.20 1" group="2" />
+            <geom name="visual_{i}_dog_front_left_foot" type="ellipsoid" pos="0.077 0 -0.14" size="0.043 0.03 0.025" contype="1" conaffinity="1" rgba="0.055 0.065 0.075 1" group="2" />
+          </body>
+        </body>
+        <body name="visual_{i}_dog_front_right_leg" pos="0.175 -0.14 0.14">
+          <geom name="visual_{i}_dog_front_right_hip" type="sphere" size="0.045" contype="1" conaffinity="1" rgba="0.15 0.17 0.19 1" group="2" />
+          <geom name="visual_{i}_dog_front_right_upper" type="capsule" fromto="0 0 0 -0.065 -0.045 -0.125" size="0.027" contype="1" conaffinity="1" rgba="0.96 0.70 0.04 1" group="2" />
+          <body name="visual_{i}_dog_front_right_shin" pos="-0.065 -0.045 -0.125">
+            <geom name="visual_{i}_dog_front_right_knee" type="sphere" size="0.032" contype="1" conaffinity="1" rgba="0.12 0.14 0.16 1" group="2" />
+            <geom name="visual_{i}_dog_front_right_lower" type="capsule" fromto="0 0 0 0.065 0 -0.12" size="0.019" contype="1" conaffinity="1" rgba="0.16 0.18 0.20 1" group="2" />
+            <geom name="visual_{i}_dog_front_right_foot" type="ellipsoid" pos="0.077 0 -0.14" size="0.043 0.03 0.025" contype="1" conaffinity="1" rgba="0.055 0.065 0.075 1" group="2" />
+          </body>
+        </body>
+        <body name="visual_{i}_dog_rear_left_leg" pos="-0.175 0.14 0.14">
+          <geom name="visual_{i}_dog_rear_left_hip" type="sphere" size="0.045" contype="1" conaffinity="1" rgba="0.15 0.17 0.19 1" group="2" />
+          <geom name="visual_{i}_dog_rear_left_upper" type="capsule" fromto="0 0 0 -0.065 0.045 -0.125" size="0.027" contype="1" conaffinity="1" rgba="0.96 0.70 0.04 1" group="2" />
+          <body name="visual_{i}_dog_rear_left_shin" pos="-0.065 0.045 -0.125">
+            <geom name="visual_{i}_dog_rear_left_knee" type="sphere" size="0.032" contype="1" conaffinity="1" rgba="0.12 0.14 0.16 1" group="2" />
+            <geom name="visual_{i}_dog_rear_left_lower" type="capsule" fromto="0 0 0 0.065 0 -0.12" size="0.019" contype="1" conaffinity="1" rgba="0.16 0.18 0.20 1" group="2" />
+            <geom name="visual_{i}_dog_rear_left_foot" type="ellipsoid" pos="0.077 0 -0.14" size="0.043 0.03 0.025" contype="1" conaffinity="1" rgba="0.055 0.065 0.075 1" group="2" />
+          </body>
+        </body>
+        <body name="visual_{i}_dog_rear_right_leg" pos="-0.175 -0.14 0.14">
+          <geom name="visual_{i}_dog_rear_right_hip" type="sphere" size="0.045" contype="1" conaffinity="1" rgba="0.15 0.17 0.19 1" group="2" />
+          <geom name="visual_{i}_dog_rear_right_upper" type="capsule" fromto="0 0 0 -0.065 -0.045 -0.125" size="0.027" contype="1" conaffinity="1" rgba="0.96 0.70 0.04 1" group="2" />
+          <body name="visual_{i}_dog_rear_right_shin" pos="-0.065 -0.045 -0.125">
+            <geom name="visual_{i}_dog_rear_right_knee" type="sphere" size="0.032" contype="1" conaffinity="1" rgba="0.12 0.14 0.16 1" group="2" />
+            <geom name="visual_{i}_dog_rear_right_lower" type="capsule" fromto="0 0 0 0.065 0 -0.12" size="0.019" contype="1" conaffinity="1" rgba="0.16 0.18 0.20 1" group="2" />
+            <geom name="visual_{i}_dog_rear_right_foot" type="ellipsoid" pos="0.077 0 -0.14" size="0.043 0.03 0.025" contype="1" conaffinity="1" rgba="0.055 0.065 0.075 1" group="2" />
+          </body>
+        </body>
+      <body name="visual_{i}_robot_head_sensor" pos="0.35 0 0.19" /></body>

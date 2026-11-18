@@ -1,0 +1,9 @@
+<!-- Shape primitives shared by collision and rendering; mass assigned by physical_models.py. -->
+<body name="visual_bottle_{i}" pos="0 0 0.095" quat="0.7071 0 0.7071 0">
+      
+      <geom type="cylinder" size="0.09 0.16" rgba="0.95 0.95 0.95 1" contype="1" conaffinity="1" name="visual_bottle_{i}_part_0" group="2" />
+      <geom type="ellipsoid" pos="0 0 0.15" size="0.09 0.09 0.07" rgba="0.95 0.95 0.95 1" contype="1" conaffinity="1" name="visual_bottle_{i}_part_1" group="2" />
+      <geom type="cylinder" pos="0 0 0.23" size="0.04 0.06" rgba="0.95 0.95 0.95 1" contype="1" conaffinity="1" name="visual_bottle_{i}_part_2" group="2" />
+      <geom type="cylinder" pos="0 0 0.305" size="0.047 0.025" rgba="1 0.25 0.03 1" contype="1" conaffinity="1" name="visual_bottle_{i}_part_3" group="2" />
+      <geom type="cylinder" pos="0 0 -0.025" size="0.092 0.065" rgba="1 0.25 0.03 1" contype="1" conaffinity="1" name="visual_bottle_{i}_part_4" group="2" />
+    </body>
