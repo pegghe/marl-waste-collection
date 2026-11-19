@@ -1,4 +1,4 @@
-from masb3_experiments.envs.multibottle_push_ray_v0 import MultiBottlePushRay
+from masb3_experiments.envs.multibottle_collection_v0 import MultiBottleCollection
 from masb3 import TimeLimitMAEnv
 from masb3.utils import ma_train_vec, ma_evaluate
 from masb3_experiments.training.training_params import get_comparative_PPO_params, get_default_params
@@ -23,7 +23,7 @@ if __name__ == "__main__":
 
     logging.basicConfig(level=logging.WARNING, format='%(levelname)s: %(message)s')
 
-    parser = argparse.ArgumentParser(description="Train and evaluate multibottle push demo.")
+    parser = argparse.ArgumentParser(description="Train and evaluate bottle pickup and station delivery.")
     parser.add_argument("-c", "--conf", type=str, help="Experiment configuration string, e.g. '16a4b'.")
     parser.add_argument("-t", "--train", type=int, help="Train for the steps provided.")
     parser.add_argument("-w", "--worldsteps", action="store_true", help="Steps will be interpreted as world steps.")
@@ -53,7 +53,7 @@ if __name__ == "__main__":
     robot_algo = get_algo(args.backend, args.algorithm)
     robot_algo_name = get_algo_name(robot_algo)
 
-    prefix = "bottle_push"
+    prefix = "bottle_collection"
     num_robots, num_bottles = parse_conf_string(args.conf) if args.conf else (16, 4)
     base_conf = f"{num_robots}a{num_bottles}b"
     bottle_mass = 0.05
@@ -103,7 +103,7 @@ if __name__ == "__main__":
                   }
 
     if train:
-        ma_env = MultiBottlePushRay(**env_params, render_mode=None)
+        ma_env = MultiBottleCollection(**env_params, render_mode=None)
         ma_env = TimeLimitMAEnv(ma_env, max_episode_steps=3000)
 
         model_algo_map = {'robot': (robot_algo, robot_algo_params)}
@@ -138,13 +138,13 @@ if __name__ == "__main__":
         render_mode = "rgb_array"
         record_video_prefix = f"{prefix}_{experiment_name}"
 
-    ma_env = MultiBottlePushRay(**env_params, render_mode=render_mode)
+    ma_env = MultiBottleCollection(**env_params, render_mode=render_mode)
     ma_env = TimeLimitMAEnv(ma_env, max_episode_steps=3000)
 
     model_robot = robot_algo.load(robot_model_path_to_load)
     models = {'robot':model_robot}
 
-    total_episodes = 1
+    total_episodes = 10
 
     print(f"Evaluating models for {total_episodes} episodes...")
     avg_agent, avg_model = ma_evaluate(ma_env, models, total_episodes=total_episodes, store_media_prefix=record_video_prefix, verbose=True)

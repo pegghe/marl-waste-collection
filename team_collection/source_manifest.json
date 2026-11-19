@@ -57,18 +57,18 @@
     "experiment.py": {
       "source": "/home/rl/Multiagents/masb3-experiments/masb3_experiments/training/train_block_push.py",
       "sha256": "dffeb4957b6772a5a8d1b1a7d3b2195a8016f1e737607e5b5ed1a14e62e45baf",
-      "local_sha256": "903c51aaad76579ea87aa470fa95472ba247217ac6aeb5359f30a99408051766",
-      "changes": "Configurazione bottiglie e robot: masse 0.05 kg/1 kg, raggi legacy 9/120 gradi. Rimossa densita del proxy e randomizzazione delle forme. Pipeline MASB3 originale."
+      "local_sha256": "539e3af97b7e2ee97fcd10271aee498772068626e495039c357e5d6c7c0a227a",
+      "changes": "Usa MultiBottleCollection e prefisso bottle_collection; pipeline MASB3 originale e conteggi selezionati da -c."
     },
     "masb3_experiments/envs/raycast.py": {
       "source": "/home/rl/marl-waste-collection/legacy_collection/raycast.py",
       "sha256": "ea5f895515f9c07350dc07dfcf105f3d143160952455a5bec63df22c4883908d"
     },
-    "masb3_experiments/envs/multibottle_push_ray_v0.py": {
+    "masb3_experiments/envs/multibottle_collection_v0.py": {
       "source": "/home/rl/Multiagents/masb3-experiments/masb3_experiments/envs/multiblock_push_ray_v0.py",
       "sha256": "e81c258fffebf739a3c2ff8b006a017d9348a7575d1f3dbcf5e47282812f9c69",
-      "local_sha256": "b65ae9fdf5fa413b85a8da96bd021a347cb4449c5eed49ec76ec0ed50bc3434f",
-      "changes": "Geometrie visibili ora collisioni compound dinamiche; niente mocap/proxy nascosti. Masse esplicite, attuatori di velocita, attriti planari, spawn a dimensioni reali e reward basati sui contatti. Sensori legacy e pipeline MASB3."
+      "local_sha256": "3af8c4d81d92a6528e9d4b7308dd45685402fc4d2572b8772cefab128cb69292",
+      "changes": "Task generico raccolta e consegna, capacita uno, posizioni note, osservazioni a slot e reward eventi condiviso con progresso individuale verso bottiglie o stazione. Rimosse spinta e assegnazioni; quantita configurate via -c."
     }
   },
   "local_assets": {
@@ -85,11 +85,11 @@
   },
   "local_modules": {
     "masb3_experiments/envs/robot_sensors.py": {
-      "sha256": "c4050542f1b9e4f6684816e954dcf8686df09786383834444ce63e84272dc29e",
+      "sha256": "35156062f3b7f0e4062d7654665a49f0ca56fa695aa15a7a4208c0216082c708",
       "description": "Geometrie fisiche compound e sensori delle forme visibili."
     },
     "masb3_experiments/envs/physical_models.py": {
-      "sha256": "bf9f9649316789b9eee67968e6abea0fe0d1a636dd3384739fd772dc18cc7a74",
+      "sha256": "cbed4f88664fcf84231929d239053af9a923b11f293451f14abad6d371412a59",
       "description": "Geometrie fisiche compound e sensori delle forme visibili."
     }
   }

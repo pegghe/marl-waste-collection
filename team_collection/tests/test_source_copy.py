@@ -15,7 +15,7 @@ import torch
 from masb3 import TimeLimitMAEnv
 import masb3.utils as utils
 from masb3.algos import get_algo
-from masb3_experiments.envs.multibottle_push_ray_v0 import MultiBottlePushRay
+from masb3_experiments.envs.multibottle_collection_v0 import MultiBottleCollection
 from masb3_experiments.training.training_params import get_comparative_PPO_params
 
 
@@ -32,7 +32,7 @@ class SourceCopyTest(unittest.TestCase):
 
     def test_imports_resolve_inside_this_project(self):
         for name in ['masb3', 'masb3.base', 'masb3.utils', 'masb3.algos', 'masb3.wrappers',
-                     'masb3_experiments.envs.multibottle_push_ray_v0',
+                     'masb3_experiments.envs.multibottle_collection_v0',
                      'masb3_experiments.envs.base_swarm_env',
                      'masb3_experiments.envs.mujoco_camera',
                      'masb3_experiments.envs.raycast', 'masb3_experiments.envs.robot_sensors',
@@ -44,7 +44,7 @@ class SourceCopyTest(unittest.TestCase):
 
     def test_original_ma_train_vec_delegates_to_ma_train_then_ma_evaluate_runs(self):
         torch.set_num_threads(1)
-        env = TimeLimitMAEnv(MultiBottlePushRay(num_agents=2, num_bottles=1, nrays=9, seed=0),
+        env = TimeLimitMAEnv(MultiBottleCollection(num_agents=2, num_bottles=1, nrays=9, seed=0),
                              max_episode_steps=2)
         previous = Path.cwd()
         try:

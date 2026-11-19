@@ -1,8 +1,10 @@
-# Team collection — multibottle con scenario e sensori legacy
+# Team collection — raccolta e consegna
 
-Ambiente di spinta collaborativa di bottiglie, derivato dal riferimento originale e con MASB3 incluso localmente. Prato, camera, gusci quadrupedi, bottiglie e sensori provengono dal legacy. Tutta l’API corrente usa nomi riferiti alle bottiglie; il task resta di spinta fisica, senza drone, pickup o trasporto automatico. Robot e bottiglie sono ora corpi dinamici con collisioni sulle stesse forme mostrate nel rendering.
+La policy controlla velocità e rotazione del robot. Le bottiglie sono note dall'inizio: un robot vuoto le raccoglie automaticamente quando è abbastanza vicino, ne trasporta una e la scarica entrando nella stazione. L'episodio termina soltanto quando tutte le bottiglie sono consegnate.
 
-## Esecuzione
+L'ambiente è generale: `-c 1a1b` sceglie un robot e una bottiglia per il primo training; `-c 2a4b` crea due robot e quattro bottiglie senza cambiare la logica. Non ci sono dispatcher, target assegnati o ritorni automatici alla stazione. Il drone non è ancora presente.
+
+## Comandi
 
 Dalla radice del progetto:
 
@@ -10,126 +12,94 @@ Dalla radice del progetto:
 conda activate rl
 cd team_collection
 python -m pip install -r requirements.txt
-python experiment.py -c 6a1b -t 600000 -n legacy_rays
+python experiment.py -c 1a1b -t 600000 -n pickup_delivery
 ```
 
-Usare un nuovo nome per distinguere il training dai checkpoint precedenti. La nuova policy ha **76 input**: i precedenti checkpoint da 33 input non sono compatibili.
-
-Dopo il training, aprire la simulazione con:
+Valutazione del modello prodotto:
 
 ```bash
-python experiment.py -c 6a1b -n legacy_rays \
-  -l policies/model_bottle_push_PPO_6a1b_ratio_1.0_clone_-1_legacy_rays --human
+python experiment.py -c 1a1b -n pickup_delivery \
+  -l policies/model_bottle_collection_PPO_1a1b_ratio_1.0_clone_-1_pickup_delivery --human
 ```
 
-Con la versione SB3 verificata il nome generato non ha estensione `.zip`, a causa del punto in `ratio_1.0`. Usare il nome effettivamente salvato in `policies/`. Per valutare senza finestra omettere `--human`; per produrre video usare `-v` al suo posto.
+Il nome generato da questa versione di SB3 può non avere estensione `.zip`, a causa del punto in `ratio_1.0`. Usare il file effettivamente salvato in `policies/`.
 
-Ripresa del training:
+Il budget è un punto di partenza, non un risultato di apprendimento validato. Serve una policy nuova: le vecchie osservazioni da 76 valori non sono compatibili. Per una futura prova con più robot, il formato resta uguale:
 
 ```bash
-python experiment.py -c 6a1b -t 600000 -n legacy_rays_continuazione \
-  -l policies/model_bottle_push_PPO_6a1b_ratio_1.0_clone_-1_legacy_rays
+python experiment.py -c 2a4b -t 600000 -n two_robots \
+  -l policies/model_bottle_collection_PPO_1a1b_ratio_1.0_clone_-1_pickup_delivery
 ```
 
-## Raggi e osservazioni
+La pipeline rimane `ma_train_vec → ma_train` per il training e `ma_evaluate` per la valutazione. I conteggi reali dipendono esclusivamente da `-c`; il default originale senza `-c` rimane 16 agenti e 4 bottiglie. Eseguire i comandi da questa directory per mantenere i risultati locali. `policies/` contiene i modelli finali, `checkpoints/` i salvataggi intermedi e `logs/` TensorBoard. Il nome `-n` determina nome dei risultati e seed; ripetere lo stesso nome può sovrascrivere una policy.
 
-Ogni robot usa gli stessi nove raggi del legacy: tre direzioni orizzontali (−60°, 0°, +60°) per ciascuna inclinazione verso il basso (0°, 15°, 30°). Origine sulla testa, a `[0.35, 0, 0.19]` rispetto al corpo; il robot poggia sulle zampe a quota 0,15 m; portata 2 m. I raggi seguono la rotazione del robot. Il terreno e il robot emittente sono esclusi; i piccoli proxy originali sono stati rimossi. Vengono rilevate le geometrie a grandezza naturale degli altri quadrupedi e delle bottiglie, solidali ai corpi dinamici, anche senza rendering. Il codice `raycast.py` è copiato dal legacy, senza dipendenze runtime da quella cartella.
+Le altre opzioni originali rimangono disponibili: `-w` budget in passi del mondo, `-r` frazione di agenti in apprendimento, `-p` frequenza di clonazione, `-a` algoritmo, `--backend`, `--human` e `-v` per i video. Il backend SBX richiede `requirements-sbx.txt`.
 
-| Indici | Contenuto |
+## Regole del compito
+
+- La distanza di pickup è **8 cm tra le superfici**, non tra i centri: è raggiungibile con i corpi a dimensione reale.
+- La capacità è una bottiglia. Un robot pieno continua a osservare le altre, ma non può caricarle né sostituire il proprio carico.
+- Una bottiglia disponibile rimane ferma e collidente nella posizione di spawn. Non deve essere spinta.
+- Al pickup la stessa bottiglia segue cinematicamente il robot, sopra il dorso. Le collisioni del carico sono disattivate e la sua massa non viene aggiunta al robot.
+- Lo scarico avviene quando il centro del robot carico entra entro 0,3 m dalla stazione.
+- Una consegna da parte di un robot vuoto non è possibile. Portare un oggetto a terra dentro la stazione non è una consegna.
+- Le bottiglie consegnate spariscono e tornano allo spawn soltanto al reset.
+- Se più robot arrivano nello stesso istante, distanza tra superfici e indice risolvono una sola raccolta. Questa è un'arbitratura dell'evento entro il raggio, non un'assegnazione preventiva dei compiti.
+
+Le bottiglie sono corpi mocap MuJoCo: è la geometria effettiva dell'oggetto, non una copia decorativa di un proxy nascosto. I robot mantengono collisioni reali, attuatori di velocità e movimento planare; non è simulata una presa articolata.
+
+## Osservazioni
+
+Gli slot sono fissati dalla capacità dell'osservazione (`max_agents=16`, `max_bottles=16` nel costruttore). Non creano agenti o bottiglie aggiuntivi: quelli non presenti hanno slot a zero. Questo permette di mantenere la stessa rete nel passaggio da `1a1b` a `2a4b`. Per conteggi maggiori occorre aumentare le capacità prima del training: cambiare la capacità cambia la dimensione della rete.
+
+Ogni robot riceve **255 valori float32**:
+
+| Indici | Informazioni |
 |---|---|
-| `0:2` | Posizione XY nel mondo |
-| `2:4` | Velocità XY nel mondo |
-| `4:6` | Vettore XY nel mondo verso il target di navigazione |
-| `6` | Segnale `go` |
-| `7:10` | Specializzazione one-hot: plastica, cartone, indifferenziato |
-| `10:13` | Materiale identificato e memorizzato; zero se sconosciuto |
-| `13:76` | Nove righe da sette valori, appiattite |
+| `0:4` | Velocità XY nel riferimento del robot, velocità angolare yaw, flag pieno/vuoto |
+| `4:6` | Vettore verso la stazione nel riferimento del robot |
+| `6:102` | 16 slot di bottiglie, ciascuno con 6 valori |
+| `102:192` | 15 slot di compagni, ciascuno con 6 valori |
+| `192:255` | 63 valori dei raggi legacy |
 
-Ogni riga sensoriale contiene `[distanza/2, plastica, cartone, indifferenziato, ostacolo, robot, nessun_impatto]`, nello stesso ordine del legacy. Nessun impatto è codificato come `[1, 0, 0, 0, 0, 0, 1]`. Le distanze grezze sono in metri e le direzioni sono unitarie. Il materiale identificato rimane in memoria fino al reset.
+Slot bottiglia: `[nota, dx, dy, disponibile, in_trasporto, consegnata]`. Le posizioni sono relative al robot. Gli slot non presenti o non noti sono zero; quelli consegnati conservano il flag di stato ma non la posizione fuori scena. Attualmente tutte le bottiglie esistenti sono note al reset, anche fuori dalla portata dei raggi. La maschera prepara il formato a un futuro drone, senza implementarne ora la ricerca.
 
-Il formato è identico alla modalità sorting del legacy. Nel task attuale il target di navigazione è la **stazione**, `go=1` e tutti i robot sono specialisti di plastica. Non c'è ancora assegnazione di rifiuti o comunicazione dal drone. Le azioni restano **velocità e rotazione** multibottle, non i comandi XY del legacy: la sola uguaglianza dei 76 input non rende automaticamente trasferibili le vecchie policy legacy.
+Slot compagno: `[presente, dx, dy, vx, vy, pieno]`, con vettori nel riferimento del robot osservatore. Non contiene destinazioni assegnate né intenzioni programmate.
 
-`nrays=9` e `span_angle_degrees=120` sono fissati per questa configurazione. I raggi vengono disegnati in giallo nella simulazione.
+I raggi restano 9, dalla testa, con portata di 2 m e inclinazioni 0/15/30° per tre direzioni orizzontali −60/0/+60°. Ogni raggio contiene `[distanza/2, plastica, cartone, indifferenziato, ostacolo, robot, nessun_impatto]`. Terreno, proprio corpo e bottiglie caricate/consegnate sono esclusi. Non è necessario rilevare una bottiglia con un raggio per conoscerne la posizione.
 
-## Pipeline originale MASB3
+## Reward
 
-`experiment.py` mantiene le chiamate originali: `ma_train_vec` costruisce i VecEnv e chiama `ma_train`; `ma_evaluate` esegue la valutazione. L’entrypoint usa i nomi delle bottiglie e la configurazione dei sensori legacy. Il pacchetto MASB3 locale e i preset degli algoritmi rimangono copie originali.
+Tutti i robot ricevono gli stessi premi di squadra per gli eventi:
 
-| Opzione | Significato |
-|---|---|
-| `-c 6a1b` | Sei agenti e una bottiglia |
-| `-t 600000` | Transizioni di apprendimento; attiva il training |
-| `-w` | Budget in passi del mondo |
-| `-l PERCORSO` | Policy da caricare |
-| `-a PPO` | Algoritmo, PPO per default |
-| `--backend sb3` | Backend, SB3 per default |
-| `-n NOME` | Nome dell'esperimento, usato anche per derivare il seed |
-| `-r 0.5` | Frazione dei robot in apprendimento |
-| `-p 10` | Frequenza di clonazione in episodi; default `-1`, continua |
-| `--human` | Finestra durante la valutazione |
-| `-v` | Video della valutazione |
+```text
++1 per nuova raccolta
++10 per nuova consegna
+−0,01 per decisione finché il compito non è completato
+```
 
-Senza `-c`, la scena ha 16 robot e 4 bottiglie. Senza `-n`, il seed è casuale. I preset PPO mantengono rete `[256, 256]`, ReLU, rollout da 1.000 passi e batch `64 × numero_agenti_in_apprendimento`. PPO completa rollout interi e può superare il budget richiesto. Il limite è 3.000 decisioni per episodio; ogni decisione comprende cinque avanzamenti da 0,05 s, per 0,25 s simulati. Risultati in `policies/`, `logs/`, `checkpoints/` e `media/videos/`, relativi alla directory di avvio. Ripetere lo stesso nome può sovrascrivere una policy.
+Gli eventi sono pagati una sola volta. A questi si aggiunge un premio individuale di avvicinamento:
 
-Il backend opzionale SBX richiede `python -m pip install -r requirements-sbx.txt`.
+```text
+approach_reward = 1,0 × (distanza_prima − distanza_dopo)
+```
 
-## Sorgenti
+Per un robot vuoto si usa la distanza XY dalla bottiglia nota e disponibile più vicina; per un robot pieno, dalla stazione. Il coefficiente `approach_reward_scale` vale 1,0 per metro. Avvicinarsi di 2 cm aggiunge +0,02, allontanarsi di 2 cm aggiunge −0,02 e restare fermi dà zero da questa componente. Se non ci sono bottiglie disponibili, il contributo di un robot vuoto è zero.
 
-- `experiment.py`: entrypoint con nomi delle bottiglie, sensori legacy e pipeline MASB3.
-- `masb3/`: libreria MASB3 originale completa, incluse le funzioni di training e valutazione.
-- `masb3_experiments/envs/multibottle_push_ray_v0.py`: task di spinta e integrazione di grafica e sensori legacy.
-- `masb3_experiments/envs/base_swarm_env.py`: base swarm originale.
-- `masb3_experiments/envs/physical_models.py`: collisioni compound, masse, inerzie e limiti dei giunti.
-- `masb3_experiments/envs/robot_sensors.py`: raggi e layout sorting legacy adattati ai robot multibottle.
-- `masb3_experiments/envs/raycast.py`: copia del raycaster legacy.
-- `masb3_experiments/envs/assets/robot.xml`: forme del quadrupede e sensore della testa, scala 1:1.
-- `masb3_experiments/envs/assets/bottle.xml`: bottiglia orizzontale, scala 1:1.
-- `source_manifest.json` e `SOURCE.md`: provenienza, hash originali e modifiche locali.
+Le due distanze sono calcolate usando gli stessi oggetti disponibili, prima di aggiornare raccolte e consegne. Cambiare carico, scoprire una bottiglia o vedere un compagno raccoglierla non genera salti artificiali nel premio. La distanza minima serve a valutare il progresso, senza riservare bottiglie o comandare movimenti: più robot possono ancora scegliere la stessa bottiglia. Non sono presenti premi di spinta, allineamento o sovraffollamento, né bonus riservati al robot più vicino a una bottiglia.
 
-Il prato misura 8 × 8 m. La camera del legacy usa distanza 12 m, elevazione −35°, azimut 135° e centro `[0, 0, 1]`. Le primitive visibili di robot e bottiglie sono le stesse usate per le collisioni. Le zampe sono rigide, senza articolazioni attive.
+Il timeout resta a 3.000 decisioni, ognuna pari a 0,25 s simulati. Una raccolta senza consegna non è successo. `info` espone pickup, consegne, carichi, trasportatori, stato consegnato, frazione di consegna e `approach_rewards` per robot. Un training già in esecuzione continua a usare la reward caricata all'avvio; la modifica si applica ai nuovi processi.
 
-## Verifica
+## File principali e verifica
+
+- `experiment.py`: configurazione CLI e pipeline MASB3.
+- `masb3_experiments/envs/multibottle_collection_v0.py`: regole del compito, stato e movimento.
+- `masb3_experiments/envs/robot_sensors.py`: osservazioni e raggi.
+- `masb3_experiments/envs/physical_models.py`: forme reali dei corpi e attuazione planare.
+- `masb3/`: libreria MASB3 locale originale.
 
 ```bash
 python -m unittest discover -s tests -q
 ```
 
-I test coprono provenienza, import locali, spawn, consegna, avanzamento fisico, pipeline MASB3 e sensori: posa sulla testa, direzioni, portata, esclusione del corpo proprio, classificazione delle geometrie visibili e parità delle osservazioni con il codice legacy.
-
-## Nomi delle bottiglie nel codice
-
-La classe è `MultiBottlePushRay`, nel modulo `masb3_experiments.envs.multibottle_push_ray_v0`. Il costruttore riceve `num_bottles`, `bottle_mass` e `robot_mass`. Body e giunti hanno nomi `bottle_0`, `bottle_0_slide_x`, `bottle_0_slide_y`, `bottle_0_yaw`; ogni bottiglia usa cinque primitive fisiche. Lo stato usa `mujoco_bottle_ids`, `bottle_geom_ids` e `pending_bottle_ids`. In `-c 6a1b`, `b` indica il numero di bottiglie.
-
-I nuovi risultati usano il prefisso `bottle_push`. I file dei training precedenti mantengono i nomi esistenti e si possono indicare esplicitamente con `-l`, se hanno già 76 osservazioni. La successiva modifica delle collisioni ha invece cambiato la dinamica: le policy precedenti da 76 input sono caricabili come formato, ma richiedono una nuova verifica o un nuovo training.
-
-## Geometrie e parametri fisici attuali
-
-`physical_models.py` assembla i corpi rigidi usando le stesse primitive degli asset: torso, testa, zampe e piedi per il robot; cinque elementi cilindrici/ellissoidali per la bottiglia. Non esistono più cubetti nascosti o copie mocap. Le geometrie sono fissate al rispettivo corpo, partecipano alle collisioni e sono rilevate dai raggi. Le dimensioni del legacy sono conservate; il corpo robot viene appoggiato sulle zampe (quota 0,15 m) e la bottiglia sul suo punto più basso (quota 0,092 m).
-
-| Parametro | Valore iniziale |
-|---|---|
-| Massa del robot | 1 kg |
-| Massa della bottiglia | 0,05 kg |
-| Inerzia | Calcolata da MuJoCo sulla geometria compound |
-| Distribuzione della massa | Proporzionale ai volumi delle primitive |
-| Attrito delle superfici del robot | `0.6 0.005 0.0001` |
-| Attrito delle superfici della bottiglia | `0.3 0.005 0.0001` |
-| Resistenza planare del robot | `0.3 × massa × 9.81` per asse XY |
-| Resistenza planare della bottiglia | `0.1 × massa × 9.81` per asse XY |
-| Smorzamento XY bottiglia | `0.4 × massa` |
-| Smorzamento yaw bottiglia | `0.5 × inerzia attorno a Z` |
-| Attrito yaw bottiglia | `0.05 × inerzia attorno a Z` |
-
-Sono valori iniziali di simulazione, non una calibrazione sperimentale di un robot o di una bottiglia reali. Le masse si impostano nel costruttore (`robot_mass`, `bottle_mass`) e in `experiment.py`. La vecchia densità 4.000 e le forme rettangolari casuali sono state rimosse.
-
-I robot mantengono i limiti XY ±3,5 m del legacy. La simulazione resta **planare**: traslazioni XY e rotazione yaw, senza ribaltamento, rotolamento o sollevamento. L'altezza è vincolata e il terreno non genera contatti ridondanti con questi vincoli; la resistenza al moto sul terreno è modellata con `frictionloss` dei giunti. I contatti tra robot e bottiglie e tra compagni sono invece risolti da MuJoCo sulle forme reali.
-
-Le azioni restano velocità avanti/indietro e rotazione. Ora pilotano attuatori di velocità sui giunti: non sovrascrivono più direttamente qpos e qvel a ogni substep. I servocomandi hanno guadagno XY `100 × massa`, guadagno yaw `10 × massa`, limiti di forza XY `20 × massa` e coppia yaw `5 × massa`. Gli urti possono rallentare o bloccare il robot.
-
-Lo spawn usa l'ingombro completo dei corpi e un margine di 5 cm, in un disco di raggio 3 m nel prato 8 × 8 m. Le bottiglie nascono interamente fuori dalla stazione. Nei reward di contributo, progresso e sovraffollamento il contatto reale sostituisce la vecchia soglia di 10 cm tra i centri. I premi numerici (+100 consegna, +0,1 contatto allineato, progresso ×200) rimangono; con massa 50 g il numero ottimale di spintori della formula attuale vale 1. Il successo resta basato sul centro della bottiglia entro 0,3 m dalla stazione.
-
-Per il nuovo training usare un nome distinto, ad esempio:
-
-```bash
-python experiment.py -c 6a1b -t 600000 -n physical_bottles
-```
+I test verificano pickup, trasporto, consegna, capacità, reset, eventi singoli, frame locale e padding, raggi, collisioni dei robot e pipeline di training. Un controllore presente **solo nei test** verifica che il tragitto possa essere completato attraverso le normali azioni; non viene usato dall'ambiente o dal training e non dimostra l'apprendimento della policy.

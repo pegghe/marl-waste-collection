@@ -9,13 +9,13 @@ from unittest.mock import patch
 import mujoco
 import numpy as np
 
-from masb3_experiments.envs.multibottle_push_ray_v0 import MultiBottlePushRay
+from masb3_experiments.envs.multibottle_collection_v0 import MultiBottleCollection
 from masb3_experiments.envs import raycast
 
 
 class LegacySensorsTest(unittest.TestCase):
     def setUp(self):
-        self.env = MultiBottlePushRay(num_agents=2, num_bottles=1, seed=0)
+        self.env = MultiBottleCollection(num_agents=2, num_bottles=1, seed=0)
         self.addCleanup(self.env.close)
         self.env.reset(seed=0)
         self.sensor = self.env.robot_sensors['agrobot_0']
@@ -26,23 +26,20 @@ class LegacySensorsTest(unittest.TestCase):
         for name, robot in e.robot_mujoco_body_ids.items():
             addr = e.model.jnt_qposadr[e.model.body_jntadr[robot]]
             e.data.qpos[addr:addr + 3] = [0, 0, yaw] if name == 'agrobot_0' else [*peer, 0]
-        addr = e.bottle_qpos_addrs[e.mujoco_bottle_ids[0]]
-        e.data.qpos[addr:addr + 3] = [*bottle, 0]
+        e.data.mocap_pos[e.bottle_mocap_ids[0]] = [*bottle, e.bottle_heights[0]]
+        e.data.mocap_quat[e.bottle_mocap_ids[0]] = [1, 0, 0, 0]
         e.data.qvel[:] = 0
         mujoco.mj_forward(e.model, e.data)
-        self.sensor.detected_type = -1
         return e.get_observation('agrobot_0')
 
     def test_empty_space_has_legacy_none_encoding_and_excludes_self_and_floor(self):
         obs = self.place()
-        rays = obs[13:].reshape(9, 7)
+        rays = obs[-63:].reshape(9, 7)
         np.testing.assert_array_equal(rays[:, 0], 1)
         np.testing.assert_array_equal(rays[:, 1:6], 0)
         np.testing.assert_array_equal(rays[:, 6], 1)
         self.assertTrue(self.env.agents['agrobot_0'].observation_space.contains(obs))
-        np.testing.assert_array_equal(obs[7:10], [1, 0, 0])
-        np.testing.assert_array_equal(obs[10:13], 0)
-        self.assertEqual(obs[6], 1)
+        self.assertEqual(obs[3], 0)
         np.testing.assert_array_equal(obs[4:6], self.env.data.xpos[self.env.target_id, :2])
 
     def test_nine_unit_directions_and_sensor_pose_match_legacy(self):
@@ -62,7 +59,6 @@ class LegacySensorsTest(unittest.TestCase):
     def test_rays_detect_the_same_geometries_used_for_collision(self):
         obs = self.place(bottle=(1, 0))
         self.assertIn(0, self.sensor.ray_types)
-        np.testing.assert_array_equal(obs[10:13], [1, 0, 0])
         self.assertTrue(np.all(self.sensor.ray_distances[self.sensor.ray_distances >= 0] <= 2))
         hits = self.sensor.ray_geomids[self.sensor.ray_geomids >= 0]
         self.assertTrue(np.all(self.env.model.geom_contype[hits] == 1))
@@ -78,41 +74,29 @@ class LegacySensorsTest(unittest.TestCase):
         self.env.get_observation('agrobot_0')
         np.testing.assert_array_equal(groups, self.env.model.geom_group[self.sensor.geom_ids])
 
-    def test_two_metre_limit_and_material_memory(self):
+    def test_two_metre_limit(self):
         self.place(bottle=(1, 0))
-        self.assertEqual(self.sensor.detected_type, 0)
-        addr = self.env.bottle_qpos_addrs[self.env.mujoco_bottle_ids[0]]
-        self.env.data.qpos[addr:addr + 2] = [3.5, 0]
+        self.env.data.mocap_pos[self.env.bottle_mocap_ids[0], :2] = [3.5, 0]
         mujoco.mj_forward(self.env.model, self.env.data)
         obs = self.env.get_observation('agrobot_0')
         self.assertTrue(np.all(self.sensor.ray_geomids == -1))
-        np.testing.assert_array_equal(obs[10:13], [1, 0, 0])
-        with patch.object(self.sensor, 'update'):
-            self.env.reset(seed=7)
-        self.assertEqual(self.sensor.detected_type, -1)
 
-    def test_observation_matches_legacy_implementation_for_identical_inputs(self):
-        obs = self.place(bottle=(1, 0))
+    def test_ray_features_keep_the_legacy_encoding(self):
+        self.place(bottle=(1, 0))
         legacy = Path(__file__).resolve().parents[2] / 'legacy_collection' / 'agents.py'
         spec = importlib.util.spec_from_file_location('reference_legacy_agents', legacy)
         module = importlib.util.module_from_spec(spec)
         with patch.dict(sys.modules, {'raycast': raycast}):
             spec.loader.exec_module(module)
         sensor = self.sensor
-        reference = SimpleNamespace(
-            env=SimpleNamespace(drone_active=False, sorting=True,
-                                target=self.env.data.xpos[self.env.target_id, :2], shared_comm=np.zeros(4)),
-            position=self.env.data.qpos[sensor.qpos_indices],
-            velocity=self.env.data.qvel[sensor.qvel_indices], go=1,
-            specialization=0, detected_type=sensor.detected_type, material_count=3,
-            ray_count=9, ray_categories=sensor.categories, ray_length=2,
-            ray_distances=sensor.ray_distances, ray_types=sensor.ray_types)
-        reference.get_ray_observation = lambda: module.RobotAgent.get_ray_observation(reference)
-        np.testing.assert_array_equal(obs, module.RobotAgent.get_observation(reference))
+        reference = SimpleNamespace(ray_count=9, ray_categories=sensor.categories, ray_length=2,
+                                    ray_distances=sensor.ray_distances, ray_types=sensor.ray_types)
+        np.testing.assert_array_equal(sensor.get_ray_observation(),
+                                      module.RobotAgent.get_ray_observation(reference))
 
     def test_incompatible_sensor_configuration_is_explicit(self):
         with self.assertRaisesRegex(ValueError, 'nrays=9'):
-            MultiBottlePushRay(nrays=10)
+            MultiBottleCollection(nrays=10)
 
 
 if __name__ == '__main__':

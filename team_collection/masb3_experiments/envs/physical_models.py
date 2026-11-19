@@ -106,16 +106,18 @@ def make_body(kind, index, mass):
     radius = max(np.linalg.norm(np.maximum(np.abs(bounds(geom)[0][:2]),
                                           np.abs(bounds(geom)[1][:2]))) for geom in geoms)
     body = ET.Element('body', {'name': f'{kind}_{index}', 'pos': f'0 0 {height:.12g}'})
-    damping = 2.0 if kind == 'robot' else 0.02
-    for axis, direction in [('x', '1 0 0'), ('y', '0 1 0')]:
-        joint = ET.SubElement(body, 'joint', {'name': f'{kind}_{index}_slide_{axis}', 'type': 'slide',
-                                              'axis': direction, 'damping': str(damping),
-                                              'frictionloss': str(0.3 * mass * 9.81 if kind == 'robot' else 0)})
-        if kind == 'robot':
-            joint.set('limited', 'true')
-            joint.set('range', '-3.5 3.5')
-    ET.SubElement(body, 'joint', {'name': f'{kind}_{index}_yaw', 'type': 'hinge',
-                                 'axis': '0 0 1', 'damping': '0.02'})
+    if kind == 'robot':
+        for axis, direction in [('x', '1 0 0'), ('y', '0 1 0')]:
+            ET.SubElement(body, 'joint', {
+                'name': f'robot_{index}_slide_{axis}', 'type': 'slide', 'axis': direction,
+                'damping': '2', 'frictionloss': str(0.3 * mass * 9.81),
+                'limited': 'true', 'range': '-3.5 3.5',
+            })
+        ET.SubElement(body, 'joint', {'name': f'robot_{index}_yaw', 'type': 'hinge',
+                                     'axis': '0 0 1', 'damping': '0.02'})
+    else:
+        # An available bottle stays still; pickup moves this same body with its carrier.
+        body.set('mocap', 'true')
     for geom, share in zip(geoms, volumes / volumes.sum()):
         geom.set('mass', f'{mass * share:.12g}')
         geom.set('friction', '0.6 0.005 0.0001' if kind == 'robot' else '0.3 0.005 0.0001')

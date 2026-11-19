@@ -346,10 +346,6 @@ class BaseSwarmEnv(MujocoEnv, BaseMAEnv):
     def do_simulation(self, ctrl, n_frames):
         value = super().do_simulation(ctrl, n_frames)
         self._record_agent_trail_positions()
-        if self.render_mode == "human":
-            self.render()
-            if self.mujoco_renderer.viewer is not None and not self.mujoco_renderer.viewer._hide_menu:
-                self.mujoco_renderer.viewer._hide_menu = True
         return value
         
     def get_observation(self, agent_id):
@@ -384,6 +380,10 @@ class BaseSwarmEnv(MujocoEnv, BaseMAEnv):
             # Execute the simulation step for all elements
             self.do_simulation(self.data.ctrl, self.frame_skip)
         self._sync_active_movements()
+        if self.render_mode == "human":
+            self.render()
+            if self.mujoco_renderer.viewer is not None and not self.mujoco_renderer.viewer._hide_menu:
+                self.mujoco_renderer.viewer._hide_menu = True
 
     def evaluate_env_state(self):
         raise NotImplementedError
