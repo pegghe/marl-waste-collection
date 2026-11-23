@@ -37,22 +37,48 @@ class CollectionTest(unittest.TestCase):
             self.assertEqual(len(observations), agents)
             self.assertEqual(len(env.mujoco_bottle_ids), bottles)
             for name, obs in observations.items():
-                self.assertEqual(obs.shape, (255,))
+                self.assertEqual(obs.shape, (67,))
                 self.assertEqual(obs.dtype, np.float32)
                 self.assertTrue(env.agents[name].observation_space.contains(obs))
-                slots = obs[6:102].reshape(16, 6)
-                np.testing.assert_array_equal(slots[:bottles, 0], 1)
-                np.testing.assert_array_equal(slots[bottles:], 0)
+                self.assertEqual(obs[2], bottles)
+                self.assertEqual(obs[3], 0)
+                np.testing.assert_array_equal(obs[4:], env.robot_sensors[name].get_ray_observation().ravel())
 
-    def test_known_positions_and_station_are_in_robot_frame_even_outside_rays(self):
+    def test_remaining_count_updates_on_pickup_delivery_and_reset_for_all_robots(self):
+        env = self.make_env(agents=2, bottles=2)
+        self.place(env, [[-1, 0, 0], [2, -2, 0]], [[-.6, .17], [2, 2]])
+        observations, _, _, _, info = self.tick(env)
+        self.assertEqual(info['pickups'], {'agrobot_0': 0})
+        self.assertEqual(observations['agrobot_0'][3], 1)
+        self.assertEqual(observations['agrobot_1'][3], 0)
+        for obs in observations.values():
+            self.assertEqual(obs[2], 1)
+        self.place(env, [[0, 0, 0], [2, -2, 0]], [])
+        observations, _, _, _, info = self.tick(env)
+        self.assertEqual(info['deliveries'], {'agrobot_0': 0})
+        self.assertEqual(observations['agrobot_0'][3], 0)
+        for obs in observations.values():
+            self.assertEqual(obs[2], 1)
+        env.reset(seed=0)
+        for obs in env.get_observations().values():
+            self.assertEqual(obs[2], 2)
+            self.assertEqual(obs[3], 0)
+
+    def test_station_position_is_relative_to_robot_heading(self):
         env = self.make_env()
-        self.place(env, [[1, 0, np.pi / 2]], [[-2, 0]])
-        obs = env.get_observation('agrobot_0')
-        np.testing.assert_allclose(obs[4:6], [0, 1], atol=1e-7)
-        np.testing.assert_allclose(obs[7:9], [0, 3], atol=1e-7)
-        np.testing.assert_array_equal(obs[9:12], [1, 0, 0])
-        env.known_bottles[0] = False
-        np.testing.assert_array_equal(env.get_observation('agrobot_0')[6:12], 0)
+        for yaw, expected in [(0, [-1, 0]), (np.pi / 2, [0, 1]), (np.pi, [1, 0])]:
+            with self.subTest(yaw=yaw):
+                self.place(env, [[1, 0, yaw]], [[-2, -2]])
+                obs = env.get_observation('agrobot_0')
+                np.testing.assert_allclose(obs[:2], expected, atol=1e-7)
+                self.assertTrue(env.agents['agrobot_0'].observation_space.contains(obs))
+
+    def test_hidden_bottles_and_peers_do_not_change_observations(self):
+        env = self.make_env(agents=2)
+        self.place(env, [[0, 0, 0], [-3, 3, 0]], [[-2, 0]])
+        before = env.get_observation('agrobot_0').copy()
+        self.place(env, [[0, 0, 0], [-3, -3, 0]], [[-1, -1]])
+        np.testing.assert_array_equal(before, env.get_observation('agrobot_0'))
 
     def test_pickup_carry_delivery_and_event_rewards_are_paid_once(self):
         env = self.make_env()
@@ -61,8 +87,7 @@ class CollectionTest(unittest.TestCase):
         self.assertEqual(info['pickups'], {'agrobot_0': 0})
         self.assertFalse(done)
         self.assertEqual(env.loads[0], 0)
-        self.assertEqual(obs['agrobot_0'][3], 1)
-        self.assertAlmostEqual(rewards['agrobot_0'], .99)
+        self.assertAlmostEqual(rewards['agrobot_0'], 9.99)
         self.assertFalse(env.delivered[0])
         ids = env.bottle_geom_ids[env.mujoco_bottle_ids[0]]
         np.testing.assert_array_equal(env.model.geom_contype[ids], 0)
@@ -83,12 +108,11 @@ class CollectionTest(unittest.TestCase):
         obs, rewards, done, _, info = self.tick(env)
         self.assertTrue(done)
         self.assertEqual(info['deliveries'], {'agrobot_0': 0})
-        self.assertEqual(rewards['agrobot_0'], 10)
-        self.assertEqual(obs['agrobot_0'][3], 0)
+        self.assertAlmostEqual(rewards['agrobot_0'], 12.99)
         self.assertEqual(info['delivery_fraction'], 1)
         _, rewards, _, _, info = self.tick(env)
         self.assertEqual(info['deliveries'], {})
-        self.assertEqual(rewards['agrobot_0'], 0)
+        self.assertEqual(rewards['agrobot_0'], -env.time_penalty)
         env.reset(seed=0)
         self.assertEqual(env.loads[0], -1)
         self.assertFalse(env.delivered[0])
@@ -148,10 +172,9 @@ class CollectionTest(unittest.TestCase):
         env = self.make_env(agents=2)
         self.place(env, [[-1, 0, 0], [2, 2, 0]], [[-.6, .17]])
         obs, rewards, _, _, _ = self.tick(env)
-        self.assertEqual(len(set(rewards.values())), 1)
+        self.assertAlmostEqual(rewards['agrobot_0'], 9.99)
+        self.assertAlmostEqual(rewards['agrobot_1'], -.01)
         self.assertEqual(env.loads.tolist(), [0, -1])
-        peers = obs['agrobot_1'][102:192].reshape(15, 6)
-        np.testing.assert_array_equal(peers[0, [0, 5]], [1, 1])
         # Simultaneous arrival is a single pickup, not an advance reservation.
         env.reset(seed=0)
         self.place(env, [[-.4, -.17, 0], [.6, .17, np.pi]], [[0, 0]])
@@ -159,11 +182,11 @@ class CollectionTest(unittest.TestCase):
         self.assertEqual(len(info['pickups']), 1)
         self.assertEqual(int(np.sum(env.loads >= 0)), 1)
 
-    def test_empty_robot_gets_progress_reward_only_for_moving_toward_a_bottle(self):
+    def test_empty_robot_gets_progress_reward_only_for_visible_bottle(self):
         env = self.make_env()
         for speed in (1, -1, 0):
             with self.subTest(speed=speed):
-                self.place(env, [[-1.5, 0, 0]], [[1.5, 0]])
+                self.place(env, [[-1.5, 0, 0]], [[0, 0]])
                 _, rewards, _, _, info = env.step_all({'agrobot_0': [speed, 0]})
                 if speed > 0:
                     self.assertGreater(info['approach_rewards']['agrobot_0'], 0)
@@ -177,6 +200,27 @@ class CollectionTest(unittest.TestCase):
                 self.assertEqual(info['pickups'], {})
         env.reset(seed=1)
         self.assertEqual(self.tick(env)[4]['approach_rewards']['agrobot_0'], 0)
+
+    def test_delivery_rewards_actor_and_team_once_including_terminal_step_penalty(self):
+        env = self.make_env(agents=2)
+        self.place(env, [[-1, 0, 0], [2, -2, 0]], [[-.6, .17]])
+        self.tick(env)
+        self.place(env, [[0, 0, 0], [2, -2, 0]], [])
+        _, rewards, done, _, info = self.tick(env)
+        self.assertTrue(done)
+        self.assertEqual(info['deliveries'], {'agrobot_0': 0})
+        self.assertAlmostEqual(rewards['agrobot_0'], 12.99)
+        self.assertAlmostEqual(rewards['agrobot_1'], 2.99)
+        _, rewards, _, _, info = self.tick(env)
+        self.assertEqual(info['deliveries'], {})
+        self.assertEqual(rewards, dict.fromkeys(env.agents, -.01))
+
+    def test_hidden_bottle_does_not_provide_progress_reward(self):
+        env = self.make_env()
+        self.place(env, [[-1.5, 0, 0]], [[1.5, 0]])
+        _, rewards, _, _, info = env.step_all({'agrobot_0': [1, 0]})
+        self.assertEqual(info['approach_rewards']['agrobot_0'], 0)
+        self.assertEqual(rewards['agrobot_0'], -env.time_penalty)
 
     def test_full_robot_gets_progress_reward_toward_station_instead_of_free_bottle(self):
         env = self.make_env(bottles=2)
@@ -213,7 +257,7 @@ class CollectionTest(unittest.TestCase):
 
     def test_progress_reward_is_individual_with_shared_policy(self):
         env = self.make_env(agents=2)
-        self.place(env, [[-2, -1, 0], [-2, 1, 0]], [[2, 0]])
+        self.place(env, [[-2, -1, 0], [-2, 1, 0]], [[-.8, -1]])
         _, rewards, _, _, info = env.step_all({'agrobot_0': [1, 0], 'agrobot_1': [0, 0]})
         self.assertEqual(info['pickups'], {})
         self.assertGreater(info['approach_rewards']['agrobot_0'], 0)

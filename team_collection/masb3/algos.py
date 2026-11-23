@@ -5,7 +5,12 @@ from stable_baselines3 import DQN as SB3DQN
 from stable_baselines3 import PPO as SB3PPO
 from stable_baselines3 import SAC as SB3SAC
 from stable_baselines3 import TD3 as SB3TD3
-from sb3_contrib import RecurrentPPO
+try:
+    from sb3_contrib import RecurrentPPO
+except ModuleNotFoundError as exc:
+    if exc.name != "sb3_contrib":
+        raise
+    RecurrentPPO = None
 
 try:
     from sbx import CrossQ
@@ -71,6 +76,8 @@ def get_algo(backend, name):
     if algo is None:
         if backend == "sbx":
             raise ImportError("SBX is not installed. Install it with `pip install sbx-rl`.")
+        if name == "RecurrentPPO":
+            raise ImportError("RecurrentPPO requires sb3-contrib. Install it with `python -m pip install 'sb3-contrib>=2.7,<3'`.")
         raise ImportError(f"Algorithm '{name}' for backend '{backend}' is unavailable.")
     return algo
 

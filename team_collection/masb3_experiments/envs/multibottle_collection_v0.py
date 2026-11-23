@@ -13,11 +13,9 @@ from masb3_experiments.envs.physical_models import make_body
 
 
 class MultiBottleCollection(BaseSwarmEnv):
-    """Known bottles, automatic capacity-one pickup, and station delivery.
+    """Raycast-based search, automatic capacity-one pickup, and station delivery.
 
-    The policy controls speed; automatic steering faces the collection target.
-    Counts come from the experiment;
-    observation slots stay fixed so the same policy can later use more agents.
+    The policy controls both translation and rotation without target steering.
     """
     def __init__(
         self,
@@ -31,7 +29,7 @@ class MultiBottleCollection(BaseSwarmEnv):
         use_first_agent_camera: bool = False,
         max_agents: int = 16,
         max_bottles: int = 16,
-        auto_orient_target: bool = True,
+        auto_orient_target: bool = False,
         **kwargs,
     ) -> None:
         if nrays != 9 or span_angle_degrees != 120:
@@ -41,7 +39,8 @@ class MultiBottleCollection(BaseSwarmEnv):
         if num_agents > max_agents or num_bottles > max_bottles:
             raise ValueError("Counts exceed the observation slots; increase max_agents or max_bottles")
         self.max_agents = max_agents
-        self.auto_orient_target = auto_orient_target
+        if auto_orient_target:
+            raise ValueError("Automatic target steering is incompatible with raycast-based search")
         self.max_bottles = max_bottles
         self.num_bottles = num_bottles
         self.bottle_mass = bottle_mass
@@ -53,8 +52,9 @@ class MultiBottleCollection(BaseSwarmEnv):
         self.pickup_distance = 0.08  # Distance between surfaces, not body centers.
         self.spawn_clearance = self.pickup_distance + 0.05
         self.carry_height = 0.51
-        self.pickup_reward = 1.0
+        self.pickup_reward = 10.0
         self.delivery_reward = 10.0
+        self.team_delivery_reward = 3.0
         self.approach_reward_scale = 1.0  # Reward per meter of progress.
         self.time_penalty = 0.01
         kwargs.setdefault("camera_config", {
@@ -90,7 +90,7 @@ class MultiBottleCollection(BaseSwarmEnv):
         self.loads = np.full(num_agents, -1, dtype=int)
         self.carriers = np.full(num_bottles, -1, dtype=int)
         self.delivered = np.zeros(num_bottles, dtype=bool)
-        self.known_bottles = np.ones(num_bottles, dtype=bool)
+        self.known_bottles = np.zeros(num_bottles, dtype=bool)
         self.robot_sensors = {
             name: RobotSensors(self, index) for index, name in enumerate(self.agents)
         }
@@ -102,12 +102,21 @@ class MultiBottleCollection(BaseSwarmEnv):
             self.ray_geom_types[self.bottle_geom_ids[self.mujoco_bottle_ids[i]]] = 0
         for agent in self.agents.values():
             agent.observation_space = gym.spaces.Box(
-                -np.inf, np.inf, shape=(6 + 6 * max_bottles + 6 * (max_agents - 1) + 63,), dtype=np.float32)
+                low=np.array([-np.inf, -np.inf, 0.0, 0.0] + [0.0] * 63, dtype=np.float32),
+                high=np.array([np.inf, np.inf, self.max_bottles, 1.0] + [1.0] * 63, dtype=np.float32),
+                dtype=np.float32,
+            )
 
     def render(self):
+        if self.render_mode is None:
+            return super().render()
         self._update_carried_bottles()
         viewer = self.mujoco_renderer._get_viewer(self.render_mode)
         viewer.vopt.geomgroup[3] = 1  # Cargo stays visible, but outside the raycast groups.
+        self._ensure_marker_compatibility(viewer)
+        for sensor in self.robot_sensors.values():
+            sensor.update()
+            sensor.render_rays(viewer)
         return super().render()
 
     def perform_raycast(self, robot_mujoco_body_id, ray_length=2.0):
@@ -127,7 +136,7 @@ class MultiBottleCollection(BaseSwarmEnv):
         self.loads.fill(-1)
         self.carriers.fill(-1)
         self.delivered.fill(False)
-        self.known_bottles.fill(True)
+        self.known_bottles.fill(False)
         for ids in self.bottle_geom_ids.values():
             self.model.geom_contype[ids] = 1
             self.model.geom_conaffinity[ids] = 1
@@ -171,8 +180,8 @@ class MultiBottleCollection(BaseSwarmEnv):
     def step_move_all(self):
         """Drive physical bodies with velocity servos, rather than teleport yaw.
 
-        Automatic steering overrides policy rotation when enabled. Contact forces can
-        slow or block the robot without being overwritten at every substep.
+        Contact forces can slow or block the robot without being overwritten
+        at every substep.
         """
         active = self._mv_remaining_steps > 0
         yaw = self.data.qpos[self._mv_qpos_yaw_addr]
@@ -183,27 +192,6 @@ class MultiBottleCollection(BaseSwarmEnv):
         desired[active, 0] = self._mv_current_speed[active] * np.cos(yaw[active])
         desired[active, 1] = self._mv_current_speed[active] * np.sin(yaw[active])
         desired[active, 2] = self._mv_rotation_step_size[active] / self.dt
-        if self.auto_orient_target:
-            desired[:] = 0
-            available = self.known_bottles & (self.carriers < 0) & ~self.delivered
-            bottles = self.data.mocap_pos[self.bottle_mocap_ids[available], :2]
-            for robot in np.flatnonzero(active):
-                targets = (self.data.xpos[[self.target_id], :2]
-                           if self.loads[robot] >= 0 else bottles)
-                if not len(targets):
-                    continue
-                offsets = targets - positions[robot, :2]
-                offset = offsets[np.argmin(np.linalg.norm(offsets, axis=1))]
-                if np.linalg.norm(offset) < 1e-8:
-                    continue
-                error = np.arctan2(offset[1], offset[0]) - yaw[robot]
-                error = np.arctan2(np.sin(error), np.cos(error))
-                desired[robot, 2] = np.clip(2.0 * error, -0.8, 0.8)
-                # A policy trained with signed speed may reverse after pickup.
-                # With automatic heading, speed sets only the forward magnitude;
-                # wait for the turn before translating toward the target.
-                speed = abs(self._mv_current_speed[robot]) * max(0.0, np.cos(error))
-                desired[robot, :2] = speed * np.array([np.cos(yaw[robot]), np.sin(yaw[robot])])
         self.data.ctrl[self.velocity_actuators] = desired
         self._mv_remaining_steps[active] -= 1
 
@@ -246,12 +234,20 @@ class MultiBottleCollection(BaseSwarmEnv):
 
     def _approach_rewards(self) -> dict[str, float]:
         positions = self.data.xpos[self._mv_robot_ids, :2]
-        available = self.known_bottles & (self.carriers < 0) & ~self.delivered
-        bottles = self.data.mocap_pos[self.bottle_mocap_ids[available], :2]
         station = self.data.xpos[[self.target_id], :2]
         rewards = dict.fromkeys(self.robot_names, 0.0)
         for robot, name in enumerate(self.robot_names):
-            targets = station if self.loads[robot] >= 0 else bottles
+            sensor = self.robot_sensors[name]
+            sensor.update()
+            visible_geoms = sensor.ray_geomids[sensor.ray_geomids >= 0]
+            visible = np.array([
+                np.any(np.isin(visible_geoms, self.bottle_geom_ids[body]))
+                for body in self.mujoco_bottle_ids
+            ])
+            self.known_bottles |= visible
+            available = visible & (self.carriers < 0) & ~self.delivered
+            targets = (station if self.loads[robot] >= 0 else
+                       self.data.mocap_pos[self.bottle_mocap_ids[available], :2])
             if len(targets):
                 # Use the same available targets for both distances: no reward
                 # jumps when another robot collects a bottle or a new one is known.
@@ -282,7 +278,7 @@ class MultiBottleCollection(BaseSwarmEnv):
         # not assign targets or choose a route for any policy.
         candidates = []
         for robot in np.flatnonzero(~loaded_at_start):
-            for bottle in np.flatnonzero((self.carriers < 0) & ~self.delivered & self.known_bottles):
+            for bottle in np.flatnonzero((self.carriers < 0) & ~self.delivered):
                 gap = self._pickup_gap(robot, bottle)
                 if gap <= self.pickup_distance:
                     candidates.append((gap, int(robot), int(bottle)))
@@ -299,10 +295,15 @@ class MultiBottleCollection(BaseSwarmEnv):
         self._update_carried_bottles()
         mujoco.mj_forward(self.model, self.data)
         success = bool(self.delivered.all())
-        # Task events stay shared; movement progress belongs to each robot.
-        reward = (self.pickup_reward * len(pickups) + self.delivery_reward * len(deliveries)
-                  - (0 if success else self.time_penalty))
-        rewards = {name: reward + approach for name, approach in approach_rewards.items()}
+        # Pickup and delivery credit belong to the acting robot; each delivery
+        # also rewards every member of the team, including the delivering robot.
+        team_bonus = self.team_delivery_reward * len(deliveries)
+        rewards = {
+            name: (self.pickup_reward * (name in pickups)
+                   + self.delivery_reward * (name in deliveries)
+                   + team_bonus - self.time_penalty + approach)
+            for name, approach in approach_rewards.items()
+        }
         info = {
             'is_success': success, 'pickups': pickups, 'deliveries': deliveries,
             'approach_rewards': approach_rewards,

@@ -20,7 +20,9 @@
     },
     "masb3_experiments/envs/base_swarm_env.py": {
       "source": "/home/rl/Multiagents/masb3-experiments/masb3_experiments/envs/base_swarm_env.py",
-      "sha256": "f543be3e938aada6d5c81d32e052e07e1738ca309845fca98549961810298d64"
+      "sha256": "f543be3e938aada6d5c81d32e052e07e1738ca309845fca98549961810298d64",
+      "local_sha256": "a3691815ffd08576afdda305984d0a659b83c750917e9ece51885e09d10b7fca",
+      "changes": "Rendering umano una volta per decisione, dopo cinque avanzamenti fisici."
     },
     "masb3_experiments/envs/mujoco_camera.py": {
       "source": "/home/rl/Multiagents/masb3-experiments/masb3_experiments/envs/mujoco_camera.py",
@@ -40,7 +42,9 @@
     },
     "masb3/algos.py": {
       "source": "/home/rl/Multiagents/masb3/masb3/algos.py",
-      "sha256": "4186597dc0efaf99c2f2abe56bf7c8319e4640e42de746c2307e368e82546883"
+      "sha256": "4186597dc0efaf99c2f2abe56bf7c8319e4640e42de746c2307e368e82546883",
+      "local_sha256": "3add8eb6805ee3e20285f93a635b8611c8d8b5e516a5d95c4e33a56464e39c5a",
+      "changes": "Import opzionale di sb3_contrib per consentire PPO standard senza estensioni ricorrenti."
     },
     "masb3/base.py": {
       "source": "/home/rl/Multiagents/masb3/masb3/base.py",
@@ -57,8 +61,8 @@
     "experiment.py": {
       "source": "/home/rl/Multiagents/masb3-experiments/masb3_experiments/training/train_block_push.py",
       "sha256": "dffeb4957b6772a5a8d1b1a7d3b2195a8016f1e737607e5b5ed1a14e62e45baf",
-      "local_sha256": "539e3af97b7e2ee97fcd10271aee498772068626e495039c357e5d6c7c0a227a",
-      "changes": "Usa MultiBottleCollection e prefisso bottle_collection; pipeline MASB3 originale e conteggi selezionati da -c."
+      "local_sha256": "86d3c14eef45656f73fde99c44a382adbd875a28d0051db36cf974fff04ccac8",
+      "changes": "Modalita target predefinita con SB3 PPO/RecurrentPPO, prefisso bottle_target_collection; modalita nearest e motor per policy precedenti."
     },
     "masb3_experiments/envs/raycast.py": {
       "source": "/home/rl/marl-waste-collection/legacy_collection/raycast.py",
@@ -67,8 +71,8 @@
     "masb3_experiments/envs/multibottle_collection_v0.py": {
       "source": "/home/rl/Multiagents/masb3-experiments/masb3_experiments/envs/multiblock_push_ray_v0.py",
       "sha256": "e81c258fffebf739a3c2ff8b006a017d9348a7575d1f3dbcf5e47282812f9c69",
-      "local_sha256": "3af8c4d81d92a6528e9d4b7308dd45685402fc4d2572b8772cefab128cb69292",
-      "changes": "Task generico raccolta e consegna, capacita uno, posizioni note, osservazioni a slot e reward eventi condiviso con progresso individuale verso bottiglie o stazione. Rimosse spinta e assegnazioni; quantita configurate via -c."
+      "local_sha256": "31f787fdaee28bc1b75bf55aec607921ada111d68aa927a8d8902194bf30fb5c",
+      "changes": "Scelta categorica del target e velocita discreta, sterzo automatico, intenzioni osservabili, progresso limitato ai nuovi minimi, stazione blu con croce bianca."
     }
   },
   "local_assets": {
@@ -86,7 +90,9 @@
   "local_modules": {
     "masb3_experiments/envs/robot_sensors.py": {
       "sha256": "35156062f3b7f0e4062d7654665a49f0ca56fa695aa15a7a4208c0216082c708",
-      "description": "Geometrie fisiche compound e sensori delle forme visibili."
+      "description": "Geometrie fisiche compound e sensori delle forme visibili.",
+      "local_sha256": "8a74944fe0ff993a8dce39ad9c3703851545129bc870d7bf3a7b409571cf1242",
+      "changes": "Osservazioni da 543 valori in modalita target, con intenzioni proprie e dei compagni; 255 valori nelle modalita precedenti."
     },
     "masb3_experiments/envs/physical_models.py": {
       "sha256": "cbed4f88664fcf84231929d239053af9a923b11f293451f14abad6d371412a59",

@@ -88,7 +88,7 @@ def get_default_params(algo_class, num_learning_agents, backend=None, **kwargs):
     backend = normalize_backend(backend)
     algo_name = get_algo_name(algo_class)
 
-    if algo_name == "PPO":
+    if algo_name in {"PPO", "RecurrentPPO"}:
         return get_default_PPO_params(num_learning_agents=num_learning_agents, backend=backend, **kwargs)
     elif algo_name in {"SAC", "TQC", "CrossQ"}:
         return get_default_SAC_params(num_learning_agents=num_learning_agents, backend=backend, **kwargs)

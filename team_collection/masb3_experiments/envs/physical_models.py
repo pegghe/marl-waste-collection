@@ -124,5 +124,8 @@ def make_body(kind, index, mass):
         body.append(geom)
     body.extend(sensors)
     if kind == 'robot':
+        # Horizontal sensing plane through the middle of ground bottles.
+        ET.SubElement(body, 'body', {'name': f'collection_sensor_{index}',
+                                   'pos': f'0.35 0 {0.09 - height:.12g}'})
         ET.SubElement(body, 'body', {'name': f'direction_indicator_{index}', 'pos': '0.35 0 0.19'})
     return body, radius, height

@@ -1,7 +1,7 @@
 from masb3_experiments.envs.multibottle_collection_v0 import MultiBottleCollection
 from masb3 import TimeLimitMAEnv
 from masb3.utils import ma_train_vec, ma_evaluate
-from masb3_experiments.training.training_params import get_comparative_PPO_params, get_default_params
+from masb3_experiments.training.training_params import get_default_params
 from masb3.algos import AVAILABLE_ALGO_NAMES, get_algo, get_algo_name, is_algo, supports_replay_buffer
 
 import argparse
@@ -70,16 +70,13 @@ if __name__ == "__main__":
     num_learning_agents = int(max(1, num_robots * ratio))
     experiment_name = f"{base_conf}_ratio_{ratio}_clone_{args.policy_clone_freq}_{args.name}"
 
-    if is_algo(robot_algo, "PPO") or is_algo(robot_algo, "RecurrentPPO"):
-        print("Using comparative PPO parameters")
-        robot_algo_params = get_comparative_PPO_params(
-            num_learning_agents=num_learning_agents,
-            seed=seed,
-            backend=args.backend,
-        )
-    else:
-        print(f"Using default parameters for testing")
-        robot_algo_params = get_default_params(robot_algo, num_learning_agents=num_learning_agents, backend=args.backend)
+    print("Using default parameters")
+    robot_algo_params = get_default_params(
+        robot_algo,
+        num_learning_agents=num_learning_agents,
+        seed=seed,
+        backend=args.backend,
+    )
 
     if is_algo(robot_algo, "PPO") and args.backend == "sb3":
         robot_algo_params['use_sde'] = False
@@ -104,7 +101,7 @@ if __name__ == "__main__":
 
     if train:
         ma_env = MultiBottleCollection(**env_params, render_mode=None)
-        ma_env = TimeLimitMAEnv(ma_env, max_episode_steps=3000)
+        ma_env = TimeLimitMAEnv(ma_env, max_episode_steps=2000)
 
         model_algo_map = {'robot': (robot_algo, robot_algo_params)}
 
@@ -139,7 +136,7 @@ if __name__ == "__main__":
         record_video_prefix = f"{prefix}_{experiment_name}"
 
     ma_env = MultiBottleCollection(**env_params, render_mode=render_mode)
-    ma_env = TimeLimitMAEnv(ma_env, max_episode_steps=3000)
+    ma_env = TimeLimitMAEnv(ma_env, max_episode_steps=2000)
 
     model_robot = robot_algo.load(robot_model_path_to_load)
     models = {'robot':model_robot}
