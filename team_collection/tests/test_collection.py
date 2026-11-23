@@ -30,6 +30,26 @@ class CollectionTest(unittest.TestCase):
     def tick(self, env):
         return env.step_all({name: np.zeros(2) for name in env.agents})
 
+    def test_robot_contacts_penalize_both_once_and_stop_after_separation(self):
+        env = self.make_env(agents=3)
+        self.place(env, [[0, 0, 0], [0, .15, 0], [-2, -2, 0]], [[2.5, 2.5]])
+        _, _, _, info = env.evaluate_env_state()
+        self.assertEqual(info['robot_contact_penalties'], {
+            'agrobot_0': .05, 'agrobot_1': .05, 'agrobot_2': 0.0,
+        })
+        rewards, _, _, _ = env.evaluate_env_state()
+        self.assertAlmostEqual(rewards['agrobot_0'], -env.time_penalty - env.robot_contact_penalty)
+        self.assertAlmostEqual(rewards['agrobot_1'], -env.time_penalty - env.robot_contact_penalty)
+        self.assertAlmostEqual(rewards['agrobot_2'], -env.time_penalty)
+        self.place(env, [[0, 0, 0], [0, 2, 0], [-2, -2, 0]], [[2.5, 2.5]])
+        self.assertEqual(env._robot_contact_penalties(), dict.fromkeys(env.agents, 0.0))
+
+    def test_bottle_contact_does_not_trigger_robot_contact_penalty(self):
+        env = self.make_env()
+        self.place(env, [[0, 0, 0]], [[.175, .185]])
+        self.assertGreater(env.data.ncon, 0)
+        self.assertEqual(env._robot_contact_penalties(), {'agrobot_0': 0.0})
+
     def test_counts_and_observation_size_do_not_depend_on_curriculum(self):
         for agents, bottles in [(1, 1), (2, 4)]:
             env = self.make_env(agents, bottles)
@@ -51,15 +71,22 @@ class CollectionTest(unittest.TestCase):
         self.assertEqual(info['pickups'], {'agrobot_0': 0})
         self.assertEqual(observations['agrobot_0'][3], 1)
         self.assertEqual(observations['agrobot_1'][3], 0)
+        # La bottiglia trasportata resta da consegnare: penalità ancora piena.
+        self.assertAlmostEqual(info['step_penalty'], env.time_penalty)
         for obs in observations.values():
             self.assertEqual(obs[2], 1)
         self.place(env, [[0, 0, 0], [2, -2, 0]], [])
         observations, _, _, _, info = self.tick(env)
         self.assertEqual(info['deliveries'], {'agrobot_0': 0})
         self.assertEqual(observations['agrobot_0'][3], 0)
+        # Una consegna su due dimezza subito il costo temporale per tutti.
+        self.assertAlmostEqual(info['step_penalty'], env.time_penalty / 2)
+        _, rewards, _, _, info = self.tick(env)
+        self.assertEqual(rewards, dict.fromkeys(env.agents, -env.time_penalty / 2))
         for obs in observations.values():
             self.assertEqual(obs[2], 1)
         env.reset(seed=0)
+        self.assertAlmostEqual(self.tick(env)[4]['step_penalty'], env.time_penalty)
         for obs in env.get_observations().values():
             self.assertEqual(obs[2], 2)
             self.assertEqual(obs[3], 0)
@@ -87,7 +114,7 @@ class CollectionTest(unittest.TestCase):
         self.assertEqual(info['pickups'], {'agrobot_0': 0})
         self.assertFalse(done)
         self.assertEqual(env.loads[0], 0)
-        self.assertAlmostEqual(rewards['agrobot_0'], 9.99)
+        self.assertAlmostEqual(rewards['agrobot_0'], env.pickup_reward - env.time_penalty)
         self.assertFalse(env.delivered[0])
         ids = env.bottle_geom_ids[env.mujoco_bottle_ids[0]]
         np.testing.assert_array_equal(env.model.geom_contype[ids], 0)
@@ -97,7 +124,7 @@ class CollectionTest(unittest.TestCase):
         self.assertEqual(info['pickups'], {})
         robot_xy = env.data.xpos[env.robot_mujoco_body_ids['agrobot_0'], :2]
         progress = abs(initial_x) - np.linalg.norm(robot_xy)
-        self.assertAlmostEqual(rewards['agrobot_0'], -.01 + env.approach_reward_scale * progress)
+        self.assertAlmostEqual(rewards['agrobot_0'], -env.time_penalty + env.approach_reward_scale * progress)
         self.assertGreater(robot_xy[0], initial_x)
         np.testing.assert_allclose(env.data.mocap_pos[env.bottle_mocap_ids[0]], [*robot_xy, env.carry_height])
         # Moving away from the station is allowed: there is no return autopilot.
@@ -108,11 +135,11 @@ class CollectionTest(unittest.TestCase):
         obs, rewards, done, _, info = self.tick(env)
         self.assertTrue(done)
         self.assertEqual(info['deliveries'], {'agrobot_0': 0})
-        self.assertAlmostEqual(rewards['agrobot_0'], 12.99)
+        self.assertAlmostEqual(rewards['agrobot_0'], 13.0)
         self.assertEqual(info['delivery_fraction'], 1)
         _, rewards, _, _, info = self.tick(env)
         self.assertEqual(info['deliveries'], {})
-        self.assertEqual(rewards['agrobot_0'], -env.time_penalty)
+        self.assertEqual(rewards['agrobot_0'], 0.0)
         env.reset(seed=0)
         self.assertEqual(env.loads[0], -1)
         self.assertFalse(env.delivered[0])
@@ -172,8 +199,8 @@ class CollectionTest(unittest.TestCase):
         env = self.make_env(agents=2)
         self.place(env, [[-1, 0, 0], [2, 2, 0]], [[-.6, .17]])
         obs, rewards, _, _, _ = self.tick(env)
-        self.assertAlmostEqual(rewards['agrobot_0'], 9.99)
-        self.assertAlmostEqual(rewards['agrobot_1'], -.01)
+        self.assertAlmostEqual(rewards['agrobot_0'], env.pickup_reward - env.time_penalty)
+        self.assertAlmostEqual(rewards['agrobot_1'], -env.time_penalty)
         self.assertEqual(env.loads.tolist(), [0, -1])
         # Simultaneous arrival is a single pickup, not an advance reservation.
         env.reset(seed=0)
@@ -190,7 +217,7 @@ class CollectionTest(unittest.TestCase):
                 _, rewards, _, _, info = env.step_all({'agrobot_0': [speed, 0]})
                 if speed > 0:
                     self.assertGreater(info['approach_rewards']['agrobot_0'], 0)
-                    self.assertGreater(rewards['agrobot_0'], 0)
+                    self.assertGreater(rewards['agrobot_0'], -env.time_penalty)
                 elif speed < 0:
                     self.assertLess(info['approach_rewards']['agrobot_0'], 0)
                     self.assertLess(rewards['agrobot_0'], -env.time_penalty)
@@ -201,7 +228,7 @@ class CollectionTest(unittest.TestCase):
         env.reset(seed=1)
         self.assertEqual(self.tick(env)[4]['approach_rewards']['agrobot_0'], 0)
 
-    def test_delivery_rewards_actor_and_team_once_including_terminal_step_penalty(self):
+    def test_delivery_rewards_actor_and_team_once_without_terminal_step_penalty(self):
         env = self.make_env(agents=2)
         self.place(env, [[-1, 0, 0], [2, -2, 0]], [[-.6, .17]])
         self.tick(env)
@@ -209,11 +236,11 @@ class CollectionTest(unittest.TestCase):
         _, rewards, done, _, info = self.tick(env)
         self.assertTrue(done)
         self.assertEqual(info['deliveries'], {'agrobot_0': 0})
-        self.assertAlmostEqual(rewards['agrobot_0'], 12.99)
-        self.assertAlmostEqual(rewards['agrobot_1'], 2.99)
+        self.assertAlmostEqual(rewards['agrobot_0'], 13.0)
+        self.assertAlmostEqual(rewards['agrobot_1'], 3.0)
         _, rewards, _, _, info = self.tick(env)
         self.assertEqual(info['deliveries'], {})
-        self.assertEqual(rewards, dict.fromkeys(env.agents, -.01))
+        self.assertEqual(rewards, dict.fromkeys(env.agents, 0.0))
 
     def test_hidden_bottle_does_not_provide_progress_reward(self):
         env = self.make_env()

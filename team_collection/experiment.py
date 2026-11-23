@@ -136,7 +136,7 @@ if __name__ == "__main__":
         record_video_prefix = f"{prefix}_{experiment_name}"
 
     ma_env = MultiBottleCollection(**env_params, render_mode=render_mode)
-    ma_env = TimeLimitMAEnv(ma_env, max_episode_steps=2000)
+    ma_env = TimeLimitMAEnv(ma_env, max_episode_steps=3000)
 
     model_robot = robot_algo.load(robot_model_path_to_load)
     models = {'robot':model_robot}

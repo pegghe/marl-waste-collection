@@ -9,6 +9,7 @@ import numpy as np
 
 from masb3_experiments.envs.base_swarm_env import BaseSwarmEnv
 from masb3_experiments.envs.robot_sensors import RobotSensors
+from masb3_experiments.envs.robot_gait import RobotGait
 from masb3_experiments.envs.physical_models import make_body
 
 
@@ -49,14 +50,17 @@ class MultiBottleCollection(BaseSwarmEnv):
         self.target_radius = 0.3
         self.target_visual_radius = 0.35
         self.spawn_radius = 3.0
+        self.bottle_spawn_min_radius = 3.0
+        self.bottle_spawn_radius = 3.5
         self.pickup_distance = 0.08  # Distance between surfaces, not body centers.
         self.spawn_clearance = self.pickup_distance + 0.05
         self.carry_height = 0.51
         self.pickup_reward = 10.0
         self.delivery_reward = 10.0
         self.team_delivery_reward = 3.0
+        self.robot_contact_penalty = 0.05
         self.approach_reward_scale = 1.0  # Reward per meter of progress.
-        self.time_penalty = 0.01
+        self.time_penalty = 0.01  # Penalità massima per passo, prima delle consegne.
         kwargs.setdefault("camera_config", {
             "distance": 12.0, "elevation": -35.0, "azimuth": 135.0,
             "lookat": [0.0, 0.0, 1.0],
@@ -80,6 +84,7 @@ class MultiBottleCollection(BaseSwarmEnv):
         owners = self.model.body_rootid[self.model.geom_bodyid]
         self.robot_geom_ids = {name: np.flatnonzero(owners == body)
                                for name, body in self.robot_mujoco_body_ids.items()}
+        self.robot_name_by_body = {body: name for name, body in self.robot_mujoco_body_ids.items()}
         self.bottle_geom_ids = {body: np.flatnonzero(owners == body) for body in self.mujoco_bottle_ids}
         self.bottle_mocap_ids = np.array([self.model.body_mocapid[body] for body in self.mujoco_bottle_ids])
         self.bottle_radii = np.array([self.bottle_radii_by_name[f'bottle_{i}'] for i in range(num_bottles)])
@@ -95,6 +100,7 @@ class MultiBottleCollection(BaseSwarmEnv):
             name: RobotSensors(self, index) for index, name in enumerate(self.agents)
         }
         self.sensors_by_body = {sensor.body_id: sensor for sensor in self.robot_sensors.values()}
+        self.robot_gait = RobotGait(self)
         self.ray_geom_types = np.full(self.model.ngeom, 3, dtype=np.int32)
         for sensor in self.robot_sensors.values():
             self.ray_geom_types[sensor.geom_ids] = 4
@@ -117,7 +123,8 @@ class MultiBottleCollection(BaseSwarmEnv):
         for sensor in self.robot_sensors.values():
             sensor.update()
             sensor.render_rays(viewer)
-        return super().render()
+        with self.robot_gait.pose():
+            return super().render()
 
     def perform_raycast(self, robot_mujoco_body_id, ray_length=2.0):
         """Expose the same metric head rays used by the policy observations."""
@@ -152,8 +159,10 @@ class MultiBottleCollection(BaseSwarmEnv):
                     addr = self.model.jnt_qposadr[self.model.body_jntadr[body]]
                     qpos[addr:addr + 3] = [*xy, self.np_random.uniform(-np.pi, np.pi)]
                 for i, radius in enumerate(self.bottle_radii):
-                    xy = self._sample_spawn_xy(placed, radius, self.target_radius + radius + self.spawn_clearance,
-                                               self.spawn_radius - radius)
+                    xy = self._sample_spawn_xy(
+                        placed, radius, self.bottle_spawn_min_radius,
+                        self.bottle_spawn_radius - radius, hide_from_robots=True,
+                    )
                     placed.append((np.array(xy), radius))
                     self.data.mocap_pos[self.bottle_mocap_ids[i]] = [*xy, self.bottle_heights[i]]
                     yaw = self.np_random.uniform(-np.pi, np.pi) / 2
@@ -162,16 +171,22 @@ class MultiBottleCollection(BaseSwarmEnv):
                 continue
             break
         else:
-            raise ValueError("Cannot place robots and bottles without overlap; reduce counts")
+            raise ValueError("Cannot place distant bottles outside robot sensing range; reduce counts")
         self.data.ctrl[:] = 0
         self.set_state(qpos, np.zeros(self.model.nv))
         self.previous_robot_positions[:] = self.data.xpos[self._mv_robot_ids, :2]
+        self.robot_gait.reset()
 
-    def _sample_spawn_xy(self, placed, radius, min_radius, max_radius):
+    def _sample_spawn_xy(self, placed, radius, min_radius, max_radius, hide_from_robots=False):
         for _ in range(2000):
             distance = np.sqrt(self.np_random.uniform(min_radius**2, max_radius**2))
             angle = self.np_random.uniform(-np.pi, np.pi)
             point = distance * np.array([np.cos(angle), np.sin(angle)])
+            if hide_from_robots and any(
+                np.linalg.norm(point - xy) <= RobotSensors.ray_length + 0.35 + radius
+                for xy, _ in placed[:len(self.robot_names)]
+            ):
+                continue
             if all(np.linalg.norm(point - xy) >= radius + other_radius + self.spawn_clearance
                    for xy, other_radius in placed):
                 return point
@@ -206,6 +221,7 @@ class MultiBottleCollection(BaseSwarmEnv):
     def do_simulation(self, ctrl, n_frames):
         super().do_simulation(ctrl, n_frames)
         self._update_carried_bottles()
+        self.robot_gait.update(n_frames * self.model.opt.timestep)
 
     def _update_carried_bottles(self):
         for robot, bottle in enumerate(self.loads):
@@ -233,6 +249,7 @@ class MultiBottleCollection(BaseSwarmEnv):
         return gap
 
     def _approach_rewards(self) -> dict[str, float]:
+        """Reward individuale: progresso in metri verso un obiettivo disponibile."""
         positions = self.data.xpos[self._mv_robot_ids, :2]
         station = self.data.xpos[[self.target_id], :2]
         rewards = dict.fromkeys(self.robot_names, 0.0)
@@ -246,18 +263,41 @@ class MultiBottleCollection(BaseSwarmEnv):
             ])
             self.known_bottles |= visible
             available = visible & (self.carriers < 0) & ~self.delivered
+            # Robot carico: rientro alla stazione, sempre nota.
+            # Robot vuoto: solo bottiglie libere attualmente visibili nei raggi.
+            # Senza obiettivi visibili non viene assegnato un bonus di ricerca.
             targets = (station if self.loads[robot] >= 0 else
                        self.data.mocap_pos[self.bottle_mocap_ids[available], :2])
             if len(targets):
-                # Use the same available targets for both distances: no reward
-                # jumps when another robot collects a bottle or a new one is known.
+                # Confronta le due posizioni con lo stesso insieme di obiettivi:
+                # positivo avvicinandosi, negativo allontanandosi, zero da fermi.
+                # Cambi di visibilità o raccolte altrui non producono da soli bonus.
                 before = np.linalg.norm(targets - self.previous_robot_positions[robot], axis=1).min()
                 after = np.linalg.norm(targets - positions[robot], axis=1).min()
                 rewards[name] = float(self.approach_reward_scale * (before - after))
         self.previous_robot_positions[:] = positions
         return rewards
 
+    def _robot_contact_penalties(self) -> dict[str, float]:
+        """Penalizza solo contatti fisici tra robot diversi, una volta per robot."""
+        touching = set()
+        for contact in self.data.contact:
+            # MuJoCo può includere coppie vicine ma ancora separate.
+            if contact.dist > 0:
+                continue
+            roots = self.model.body_rootid[self.model.geom_bodyid[[contact.geom1, contact.geom2]]]
+            first = self.robot_name_by_body.get(int(roots[0]))
+            second = self.robot_name_by_body.get(int(roots[1]))
+            if first is not None and second is not None and first != second:
+                touching.update((first, second))
+        # Non contare più volte zampe/torso o il contatto con più robot.
+        # Pavimento, bottiglie e autocontatti non contribuiscono alla penalità.
+        return {name: self.robot_contact_penalty if name in touching else 0.0
+                for name in self.robot_names}
+
     def evaluate_env_state(self) -> tuple[dict[str, float], bool, bool, dict[str, Any]]:
+        # Calcola il progresso prima di pickup/scarico: il tragitto appena compiuto
+        # viene valutato in base al carico con cui il robot ha iniziato il passo.
         approach_rewards = self._approach_rewards()
         pickups, deliveries = {}, {}
         # A full robot can only unload; other bottles never replace its cargo.
@@ -295,18 +335,34 @@ class MultiBottleCollection(BaseSwarmEnv):
         self._update_carried_bottles()
         mujoco.mj_forward(self.model, self.data)
         success = bool(self.delivered.all())
-        # Pickup and delivery credit belong to the acting robot; each delivery
-        # also rewards every member of the team, including the delivering robot.
+        # Penalità temporale uguale per tutti, come in multiblock_push_ray.
+        # Conta le bottiglie NON CONSEGNATE, incluse quelle trasportate.
+        # Si calcola dopo gli scarichi: con 4 bottiglie vale 0.1, 0.075,
+        # 0.05, 0.025, poi 0 al completamento. La sola raccolta non la riduce.
+        pending_count = int(np.count_nonzero(~self.delivered))
+        step_penalty = self.time_penalty * pending_count / self.num_bottles
+
+        # Ogni consegna paga +3 a ciascun robot, incluso chi ha consegnato.
+        # Più consegne nello stesso passo sommano i rispettivi bonus di squadra.
         team_bonus = self.team_delivery_reward * len(deliveries)
+        # -0.05 a ciascun robot in contatto con altri al momento della valutazione.
+        # Si somma al costo temporale e si ripete se il contatto persiste.
+        contact_penalties = self._robot_contact_penalties()
+        # +10 raccolta e +10 consegna spettano solo al robot autore dell'evento.
+        # I dizionari pickups/deliveries contengono solo gli eventi di questo passo:
+        # tenere una bottiglia o restare alla stazione non ripaga quei bonus.
+        # Totale = raccolta + consegna + team - tempo - contatti + progresso.
         rewards = {
             name: (self.pickup_reward * (name in pickups)
                    + self.delivery_reward * (name in deliveries)
-                   + team_bonus - self.time_penalty + approach)
+                   + team_bonus - step_penalty - contact_penalties[name] + approach)
             for name, approach in approach_rewards.items()
         }
         info = {
             'is_success': success, 'pickups': pickups, 'deliveries': deliveries,
             'approach_rewards': approach_rewards,
+            'step_penalty': step_penalty,
+            'robot_contact_penalties': contact_penalties,
             'loads': self.loads.copy(), 'carriers': self.carriers.copy(),
             'delivered': self.delivered.copy(),
             'delivery_fraction': float(self.delivered.mean()),
