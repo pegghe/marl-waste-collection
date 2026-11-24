@@ -8,6 +8,10 @@ import numpy as np
 
 ASSETS = Path(__file__).parent / 'assets'
 
+# Separate bits exclude leg/bottle and leg/leg pairs; bit 1 keeps body contacts.
+LEG_CONTYPE, LEG_CONAFFINITY = 4, 1
+BOTTLE_CONTYPE, BOTTLE_CONAFFINITY = 8, 9
+
 
 def vector(element, name, default):
     return np.fromstring(element.get(name, default), sep=' ')
@@ -29,7 +33,8 @@ def flatten(template, index):
     source.set('pos', '0 0 0')
     geoms, sensors = [], []
 
-    def visit(body, position, quaternion):
+    def visit(body, position, quaternion, is_leg=False):
+        is_leg = is_leg or body.get('name', '').endswith('_leg')
         local = vector(body, 'quat', '1 0 0 0')
         local /= np.linalg.norm(local)
         point = position + rotation(quaternion) @ vector(body, 'pos', '0 0 0')
@@ -49,13 +54,16 @@ def flatten(template, index):
                 mujoco.mju_mulQuat(result, orientation, vector(geom, 'quat', '1 0 0 0'))
                 geom.set('quat', values(result))
             geom.set('group', '2')
-            geom.set('contype', '1')
-            geom.set('conaffinity', '1')
+            contype, conaffinity = (LEG_CONTYPE, LEG_CONAFFINITY) if is_leg else (1, 1)
+            if template == 'bottle.xml':
+                contype, conaffinity = BOTTLE_CONTYPE, BOTTLE_CONAFFINITY
+            geom.set('contype', str(contype))
+            geom.set('conaffinity', str(conaffinity))
             geom.set('condim', '3')
             geom.set('solref', '0.02 1')
             geoms.append(geom)
         for child in body.findall('body'):
-            visit(child, point, orientation)
+            visit(child, point, orientation, is_leg)
 
     visit(source, np.zeros(3), np.array([1., 0, 0, 0]))
     return geoms, sensors

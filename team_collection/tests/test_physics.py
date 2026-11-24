@@ -40,16 +40,47 @@ class PhysicsTest(unittest.TestCase):
             self.assertTrue(np.all(env.model.body_inertia[body] > 0))
             ids = env.robot_geom_ids[name]
             self.assertGreater(len(ids), 20)
-            self.assertTrue(np.all(env.model.geom_contype[ids] == 1))
+            self.assertTrue(np.all(np.isin(env.model.geom_contype[ids], [1, 4])))
             self.assertTrue(np.all(env.model.geom_rgba[ids, 3] == 1))
             self.assertTrue(np.all(env.ray_geom_types[ids] == 4))
         for body in env.mujoco_bottle_ids:
             self.assertAlmostEqual(env.model.body_mass[body], .05)
             ids = env.bottle_geom_ids[body]
             self.assertEqual(len(ids), 5)
-            self.assertTrue(np.all(env.model.geom_contype[ids] == 1))
+            self.assertTrue(np.all(env.model.geom_contype[ids] == 8))
             self.assertTrue(np.all(env.ray_geom_types[ids] == 0))
             self.assertNotIn(mujoco.mjtGeom.mjGEOM_BOX, env.model.geom_type[ids])
+
+    def test_legs_ignore_bottles_after_reset(self):
+        env = self.make_env(num_agents=1)
+        for _ in range(2):
+            robot = env.robot_geom_ids[env.robot_names[0]]
+            bottles = env.bottle_geom_ids[env.mujoco_bottle_ids[0]]
+            legs = robot[env.model.geom_contype[robot] == 4]
+            self.assertEqual(len(legs), 20)
+            for geom in robot:
+                for bottle in bottles:
+                    collides = bool(
+                        (env.model.geom_contype[geom] & env.model.geom_conaffinity[bottle])
+                        or (env.model.geom_contype[bottle] & env.model.geom_conaffinity[geom])
+                    )
+                    self.assertEqual(collides, geom not in legs)
+            env.model.geom_contype[bottles] = 0
+            env.model.geom_conaffinity[bottles] = 0
+            env.reset(seed=0)
+
+    def test_legs_ignore_other_robot_legs_but_collide_with_body(self):
+        env = self.make_env(num_agents=2)
+        first, second = [env.robot_geom_ids[name] for name in env.robot_names]
+        legs = first[env.model.geom_contype[first] == 4]
+        self.assertEqual(len(legs), 20)
+        for leg in legs:
+            for other in second:
+                collides = bool(
+                    (env.model.geom_contype[leg] & env.model.geom_conaffinity[other])
+                    or (env.model.geom_contype[other] & env.model.geom_conaffinity[leg])
+                )
+                self.assertEqual(collides, env.model.geom_contype[other] != 4)
 
     def test_mass_changes_scale_compound_inertia(self):
         a = self.make_env()

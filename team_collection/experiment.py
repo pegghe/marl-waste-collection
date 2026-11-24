@@ -36,7 +36,11 @@ if __name__ == "__main__":
     parser.add_argument("-r", "--ratio", type=float, default=1.0, help="Ratio of learning agents. Default is 1.0 (all agents learn). A ratio of 0 would mean only 1 learning agent.")
     parser.add_argument("-p", "--policy-clone-freq", type=int, default=-1, help="Frequency (in episodes) to perform policy cloning. Default is -1 (continuous cloning).")
 
+    parser.add_argument("--episodes", type=int, default=10, help="Number of evaluation episodes (default: 10).")
+
     args = parser.parse_args()
+    if args.episodes < 1:
+        parser.error("--episodes must be positive")
 
     train = args.train is not None
     generate_video = args.video
@@ -89,7 +93,7 @@ if __name__ == "__main__":
 
     env_params = {'num_agents': num_robots,
                   'num_bottles': num_bottles,
-                  'agent_speed': 0.1,
+                  'agent_speed': 0.15,
                   'nrays': nrays,
                   'span_angle_degrees': span_angle_degrees,
                   'bottle_mass': bottle_mass,
@@ -141,10 +145,12 @@ if __name__ == "__main__":
     model_robot = robot_algo.load(robot_model_path_to_load)
     models = {'robot':model_robot}
 
-    total_episodes = 10
+    total_episodes = args.episodes
 
     print(f"Evaluating models for {total_episodes} episodes...")
-    avg_agent, avg_model = ma_evaluate(ma_env, models, total_episodes=total_episodes, store_media_prefix=record_video_prefix, verbose=True)
+    avg_agent, avg_model, success_rate = ma_evaluate(ma_env, models, total_episodes=total_episodes, store_media_prefix=record_video_prefix, verbose=True, return_success_rate=True)
 
     print(f"Average rewards per agent:\n {avg_agent}")
     print(f"Average rewards per model:\n {avg_model}")
+
+    print(f"Success rate: {success_rate:.1%} ({round(success_rate * total_episodes)}/{total_episodes} episodes)")

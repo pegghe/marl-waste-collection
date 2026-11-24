@@ -8,8 +8,27 @@ from masb3.algos import supports_replay_buffer
 from masb3.base import MultiAgentSharedVecEnv
 import random
 import imageio
-from collections import defaultdict
+from collections import defaultdict, deque
     
+class EpisodeSuccessCallback(BaseCallback):
+    """Log success over the last 100 completed shared-world episodes."""
+
+    def __init__(self):
+        super().__init__()
+        self.successes = deque(maxlen=100)
+
+    def _on_step(self) -> bool:
+        # All vector slots are agents in the same world and finish together.
+        # Count the episode once, rather than once per learning agent.
+        for done, info in zip(self.locals.get("dones", ()), self.locals.get("infos", ())):
+            if done and "is_success" in info:
+                self.successes.append(float(info["is_success"]))
+                break
+        if self.successes:
+            self.logger.record("rollout/ep_success_mean", sum(self.successes) / len(self.successes))
+        return True
+
+
 class TimeLimitCallback(BaseCallback):
     def __init__(self, max_duration_seconds: int, verbose=0):
         super().__init__(verbose)
@@ -195,7 +214,7 @@ def ma_train(ma_env, model_algo_map, models_to_train='__all__', models_to_load=N
                     checkpoint_callback = CheckpointCallback(save_freq=50_000, save_path=f"./checkpoints/{model_name}_{algo_name}_{tb_log_suffix}")
                     time_limit_callback = TimeLimitCallback(max_duration_seconds=60*120)  # 2 hour limit
                     #callback = CallbackList([time_limit_callback, checkpoint_callback])
-                    callback = CallbackList([checkpoint_callback])
+                    callback = CallbackList([checkpoint_callback, EpisodeSuccessCallback()])
                     print(f"Training {model_name} with {algo_name}...")
                     model.learn(total_timesteps=steps_per_iteration, callback=callback, progress_bar=True, reset_num_timesteps=reset_timesteps, tb_log_name=f"{model_name}_{algo_name}_{tb_log_suffix}", log_interval=1)
                     
@@ -219,7 +238,7 @@ def ma_train(ma_env, model_algo_map, models_to_train='__all__', models_to_load=N
 
         return models
 
-def ma_evaluate(ma_env, models, total_episodes=100, store_media_prefix=None, save_frame_steps=0, video_fps=None, verbose=False):
+def ma_evaluate(ma_env, models, total_episodes=100, store_media_prefix=None, save_frame_steps=0, video_fps=None, verbose=False, return_success_rate=False):
     """
     Evaluates the performance of multiple agents in a multi-agent environment using the given models.
     Args:
@@ -227,12 +246,14 @@ def ma_evaluate(ma_env, models, total_episodes=100, store_media_prefix=None, sav
         models (dict): A dictionary mapping model names to their corresponding models.
         total_episodes (int, optional): The total number of episodes to run the evaluation. Defaults to 100.
         record_video_prefix (str, optional): The prefix of the name of the recorded videos of the evaluation. If None, no video is recorded. Defaults to None.
+        return_success_rate (bool): Also return the fraction of successful episodes when True.
         video_fps (int, optional): Playback FPS used when encoding evaluation videos. If None, the environment render FPS is used.
     Returns:
         tuple: A tuple containing two dictionaries:
             - average_reward_agent: A dictionary mapping agent ids to their average rewards across all episodes.
             - average_reward_per_model: A dictionary mapping model names to their average rewards across all episodes.
     """
+    successful_episodes = 0
     list_episodes_rewards = {agent_id: [] for agent_id in ma_env.agents.keys()}
     agentid_modelname_map = {agent_id: agent_info.model_name for agent_id, agent_info in ma_env.agents.items()}
 
@@ -291,6 +312,7 @@ def ma_evaluate(ma_env, models, total_episodes=100, store_media_prefix=None, sav
             current_step += 1
 
         if terminated or truncated:
+            successful_episodes += int(bool(infos.get("is_success", False)))
             # Add the episode rewards to the list of rewards for each agent
             for agent_id, reward in episode_rewards.items():
                 list_episodes_rewards[agent_id].append(reward)
@@ -312,4 +334,6 @@ def ma_evaluate(ma_env, models, total_episodes=100, store_media_prefix=None, sav
     for model_name in average_reward_per_model.keys():
         average_reward_per_model[model_name] /= len([agent_id for agent_id in agentid_modelname_map if agentid_modelname_map[agent_id] == model_name])
 
+    if return_success_rate:
+        return average_reward_agent, average_reward_per_model, successful_episodes / total_episodes
     return average_reward_agent, average_reward_per_model

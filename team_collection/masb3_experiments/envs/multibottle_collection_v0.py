@@ -10,7 +10,9 @@ import numpy as np
 from masb3_experiments.envs.base_swarm_env import BaseSwarmEnv
 from masb3_experiments.envs.robot_sensors import RobotSensors
 from masb3_experiments.envs.robot_gait import RobotGait
-from masb3_experiments.envs.physical_models import make_body
+from masb3_experiments.envs.physical_models import (
+    BOTTLE_CONTYPE, BOTTLE_CONAFFINITY, make_body,
+)
 
 
 class MultiBottleCollection(BaseSwarmEnv):
@@ -145,8 +147,8 @@ class MultiBottleCollection(BaseSwarmEnv):
         self.delivered.fill(False)
         self.known_bottles.fill(False)
         for ids in self.bottle_geom_ids.values():
-            self.model.geom_contype[ids] = 1
-            self.model.geom_conaffinity[ids] = 1
+            self.model.geom_contype[ids] = BOTTLE_CONTYPE
+            self.model.geom_conaffinity[ids] = BOTTLE_CONAFFINITY
             self.model.geom_group[ids] = 2
         for _ in range(20):
             qpos = self.init_qpos.copy()
@@ -384,6 +386,21 @@ class MultiBottleCollection(BaseSwarmEnv):
         <worldbody>
             <light pos="0 0 5" dir="0 0 -1" directional="true"/>
             <geom name="floor" size="4 4 0.1" type="plane" material="grass" contype="2" conaffinity="2" friction="0.3 0.005 0.0001"/>"""
+
+        # The floor spans +/-4 m; joint limits keep robot centers at +/-3.5 m.
+        # Ray-visible walls mark the arena perimeter without changing dynamics.
+        for side, position, size in [
+            ('east', '4.05 0 0.25', '0.05 4.1 0.25'),
+            ('west', '-4.05 0 0.25', '0.05 4.1 0.25'),
+            ('north', '0 4.05 0.25', '4.1 0.05 0.25'),
+            ('south', '0 -4.05 0.25', '4.1 0.05 0.25'),
+        ]:
+            wall = ET.Element('geom', {
+                'name': f'boundary_{side}', 'type': 'box', 'pos': position,
+                'size': size, 'group': '2', 'contype': '0', 'conaffinity': '0',
+                'rgba': '0.4 0.45 0.5 1',
+            })
+            xml += ET.tostring(wall, encoding='unicode')
 
         self.robot_radii = {}
         self.robot_heights = {}

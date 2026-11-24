@@ -267,6 +267,8 @@ class MultiAgentSharedVecEnv(VecEnv):
 
             info = {}
             if episode_done:
+                if "is_success" in infos:
+                    info["is_success"] = bool(infos["is_success"])
                 info["terminal_observation"] = obs[agent_id]
                 # SB3 only bootstraps the value at episode end when this key is
                 # set: a time-limit truncation still has a meaningful future,

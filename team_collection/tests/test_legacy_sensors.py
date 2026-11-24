@@ -41,6 +41,33 @@ class LegacySensorsTest(unittest.TestCase):
         self.assertTrue(self.env.agents['agrobot_0'].observation_space.contains(obs))
         self.assertEqual(obs.shape, (67,))
 
+    def test_arena_boundaries_are_obstacles_in_all_four_directions(self):
+        e = self.env
+        body = e.robot_mujoco_body_ids['agrobot_0']
+        addr = e.model.jnt_qposadr[e.model.body_jntadr[body]]
+        for xy, yaw, side in [
+            ((3, 0), 0, 'east'), ((-3, 0), np.pi, 'west'),
+            ((0, 3), np.pi / 2, 'north'), ((0, -3), -np.pi / 2, 'south'),
+        ]:
+            with self.subTest(side=side):
+                self.place()
+                e.data.qpos[addr:addr + 3] = [*xy, yaw]
+                mujoco.mj_forward(e.model, e.data)
+                obs = e.get_observation('agrobot_0')
+                wall = e.model.geom(f'boundary_{side}').id
+                self.assertEqual(self.sensor.ray_geomids[4], wall)
+                self.assertAlmostEqual(self.sensor.ray_distances[4], .65, places=5)
+                rays = obs[-63:].reshape(9, 7)
+                self.assertEqual(rays[4, 4], 1)  # obstacle category
+                self.assertAlmostEqual(float(rays[4, 0]), .65 / 2, places=5)
+                self.assertTrue(e.agents['agrobot_0'].observation_space.contains(obs))
+                # The sensor stays inside the perimeter even at the joint limit.
+                e.data.qpos[addr:addr + 2] = np.asarray(xy) * (3.5 / 3)
+                mujoco.mj_forward(e.model, e.data)
+                self.sensor.update()
+                self.assertEqual(self.sensor.ray_geomids[4], wall)
+                self.assertAlmostEqual(self.sensor.ray_distances[4], .15, places=5)
+
     def test_nine_horizontal_unit_directions_at_bottle_mid_height(self):
         self.place(yaw=0)
         origin = self.sensor.raycaster.raycast_origins_buf[self.sensor.body_id]
@@ -60,7 +87,7 @@ class LegacySensorsTest(unittest.TestCase):
         self.assertIn(0, self.sensor.ray_types)
         self.assertTrue(np.all(self.sensor.ray_distances[self.sensor.ray_distances >= 0] <= 2))
         hits = self.sensor.ray_geomids[self.sensor.ray_geomids >= 0]
-        self.assertTrue(np.all(self.env.model.geom_contype[hits] == 1))
+        self.assertTrue(np.all(self.env.model.geom_contype[hits] == 8))
         self.assertTrue(set(hits).issubset(set(self.env.bottle_geom_ids[self.env.mujoco_bottle_ids[0]])))
         ids, distances = self.env.perform_raycast(self.sensor.body_id)
         np.testing.assert_array_equal(ids, self.sensor.ray_geomids)
