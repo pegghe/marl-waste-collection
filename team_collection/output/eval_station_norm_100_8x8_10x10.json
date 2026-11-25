@@ -1,0 +1,2242 @@
+{
+  "checkpoint": "policies/model_bottle_collection_PPO_2a4b_ratio_1.0_clone_-1_station_norm_2a4b",
+  "max_steps": 3000,
+  "action_sampling": "stochastic",
+  "agent_speed": 0.15,
+  "scenarios": [
+    {
+      "agents": 2,
+      "bottles": 4,
+      "arena_size": 8,
+      "episodes": 100,
+      "successes": 100,
+      "avg_delivered": 4.0,
+      "avg_reward_by_agent": {
+        "agrobot_0": 53.24509488914097,
+        "agrobot_1": 53.25980802391339
+      },
+      "avg_reward_by_model": 53.25245145652718,
+      "avg_steps": 1141.49,
+      "details": [
+        {
+          "seed": 0,
+          "steps": 677,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 56.25504710780512,
+            "agrobot_1": 55.79465092942848
+          }
+        },
+        {
+          "seed": 1,
+          "steps": 820,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 31.58889122788858,
+            "agrobot_1": 80.21995595723358
+          }
+        },
+        {
+          "seed": 2,
+          "steps": 1167,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 45.49453979818648,
+            "agrobot_1": 45.250709647823854
+          }
+        },
+        {
+          "seed": 3,
+          "steps": 1163,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 51.24324920633433,
+            "agrobot_1": 49.92411188429769
+          }
+        },
+        {
+          "seed": 4,
+          "steps": 1360,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 52.539074021616386,
+            "agrobot_1": 52.90580068594388
+          }
+        },
+        {
+          "seed": 5,
+          "steps": 1180,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 53.489825150133996,
+            "agrobot_1": 53.83946432450415
+          }
+        },
+        {
+          "seed": 6,
+          "steps": 2193,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 28.73961153076799,
+            "agrobot_1": 76.02946183977815
+          }
+        },
+        {
+          "seed": 7,
+          "steps": 1310,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 53.44121508254963,
+            "agrobot_1": 53.558634780221155
+          }
+        },
+        {
+          "seed": 8,
+          "steps": 1132,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 53.54634076048684,
+            "agrobot_1": 53.332270992269194
+          }
+        },
+        {
+          "seed": 9,
+          "steps": 926,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 55.10292782984578,
+            "agrobot_1": 55.30763960385423
+          }
+        },
+        {
+          "seed": 10,
+          "steps": 1282,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 53.6910523154503,
+            "agrobot_1": 53.39754178786005
+          }
+        },
+        {
+          "seed": 11,
+          "steps": 567,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 56.22729424218193,
+            "agrobot_1": 56.751114044327544
+          }
+        },
+        {
+          "seed": 12,
+          "steps": 1241,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 53.51755911654318,
+            "agrobot_1": 53.015074796219466
+          }
+        },
+        {
+          "seed": 13,
+          "steps": 1276,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 53.84445445038613,
+            "agrobot_1": 52.49200873619054
+          }
+        },
+        {
+          "seed": 14,
+          "steps": 1438,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 53.23330013848795,
+            "agrobot_1": 53.48636286900472
+          }
+        },
+        {
+          "seed": 15,
+          "steps": 894,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 30.949445192410824,
+            "agrobot_1": 80.19891827851808
+          }
+        },
+        {
+          "seed": 16,
+          "steps": 1186,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 54.670033110225646,
+            "agrobot_1": 54.1914151719688
+          }
+        },
+        {
+          "seed": 17,
+          "steps": 1309,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 53.3888592210712,
+            "agrobot_1": 53.88387234575684
+          }
+        },
+        {
+          "seed": 18,
+          "steps": 1313,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 53.78543898792955,
+            "agrobot_1": 54.048570328405866
+          }
+        },
+        {
+          "seed": 19,
+          "steps": 1185,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 53.17065237615663,
+            "agrobot_1": 53.61870593101968
+          }
+        },
+        {
+          "seed": 20,
+          "steps": 1135,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 54.924021268143996,
+            "agrobot_1": 55.638126942628546
+          }
+        },
+        {
+          "seed": 21,
+          "steps": 1170,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 53.46915420898719,
+            "agrobot_1": 53.9129932187499
+          }
+        },
+        {
+          "seed": 22,
+          "steps": 1400,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 53.03447344502409,
+            "agrobot_1": 53.29558354821481
+          }
+        },
+        {
+          "seed": 23,
+          "steps": 1855,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 51.07263692671787,
+            "agrobot_1": 53.09702761561274
+          }
+        },
+        {
+          "seed": 24,
+          "steps": 1350,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 52.595991270420654,
+            "agrobot_1": 52.813324206153965
+          }
+        },
+        {
+          "seed": 25,
+          "steps": 1274,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 53.78077376825239,
+            "agrobot_1": 52.911046040709
+          }
+        },
+        {
+          "seed": 26,
+          "steps": 996,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 54.70775729746472,
+            "agrobot_1": 54.70040197824936
+          }
+        },
+        {
+          "seed": 27,
+          "steps": 886,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 55.25590575582379,
+            "agrobot_1": 55.97187801528975
+          }
+        },
+        {
+          "seed": 28,
+          "steps": 790,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 55.869585217207394,
+            "agrobot_1": 55.99911482924717
+          }
+        },
+        {
+          "seed": 29,
+          "steps": 1055,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 49.66652687425545,
+            "agrobot_1": 49.98670745166973
+          }
+        },
+        {
+          "seed": 30,
+          "steps": 1398,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 52.713342002340205,
+            "agrobot_1": 53.38141388682229
+          }
+        },
+        {
+          "seed": 31,
+          "steps": 1204,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 50.38347742446665,
+            "agrobot_1": 50.55026829451667
+          }
+        },
+        {
+          "seed": 32,
+          "steps": 1049,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 54.951751049277235,
+            "agrobot_1": 53.319096727295694
+          }
+        },
+        {
+          "seed": 33,
+          "steps": 1556,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 76.48594330487194,
+            "agrobot_1": 27.893287433732393
+          }
+        },
+        {
+          "seed": 34,
+          "steps": 993,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 55.737209650484004,
+            "agrobot_1": 54.69721120512378
+          }
+        },
+        {
+          "seed": 35,
+          "steps": 1561,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 49.312598191456765,
+            "agrobot_1": 48.61022494293516
+          }
+        },
+        {
+          "seed": 36,
+          "steps": 1213,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 53.85852810713737,
+            "agrobot_1": 53.85974028156056
+          }
+        },
+        {
+          "seed": 37,
+          "steps": 1423,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 53.164046392655735,
+            "agrobot_1": 52.81096562034941
+          }
+        },
+        {
+          "seed": 38,
+          "steps": 1122,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 53.561060052757,
+            "agrobot_1": 53.78274559250231
+          }
+        },
+        {
+          "seed": 39,
+          "steps": 1170,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 53.24737983695577,
+            "agrobot_1": 53.28730496686088
+          }
+        },
+        {
+          "seed": 40,
+          "steps": 1098,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 54.98291667055802,
+            "agrobot_1": 55.35764640295353
+          }
+        },
+        {
+          "seed": 41,
+          "steps": 933,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 54.138264271473865,
+            "agrobot_1": 54.610931952802076
+          }
+        },
+        {
+          "seed": 42,
+          "steps": 1163,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 53.844348748806745,
+            "agrobot_1": 53.811703532160806
+          }
+        },
+        {
+          "seed": 43,
+          "steps": 997,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 52.41334955459707,
+            "agrobot_1": 53.093541494750006
+          }
+        },
+        {
+          "seed": 44,
+          "steps": 1149,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 53.418898256106104,
+            "agrobot_1": 53.67718979345373
+          }
+        },
+        {
+          "seed": 45,
+          "steps": 1214,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 53.611602120278526,
+            "agrobot_1": 53.58640511813812
+          }
+        },
+        {
+          "seed": 46,
+          "steps": 1297,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 53.378881305277076,
+            "agrobot_1": 53.20711944636761
+          }
+        },
+        {
+          "seed": 47,
+          "steps": 1094,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 54.15464563484616,
+            "agrobot_1": 54.55008745342663
+          }
+        },
+        {
+          "seed": 48,
+          "steps": 1259,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 52.66309137327026,
+            "agrobot_1": 53.137964866349975
+          }
+        },
+        {
+          "seed": 49,
+          "steps": 1390,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 52.22313410445669,
+            "agrobot_1": 52.18378548794834
+          }
+        },
+        {
+          "seed": 50,
+          "steps": 800,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 30.665032840970447,
+            "agrobot_1": 79.51531798658266
+          }
+        },
+        {
+          "seed": 51,
+          "steps": 861,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 54.38441741047149,
+            "agrobot_1": 53.67536334322677
+          }
+        },
+        {
+          "seed": 52,
+          "steps": 1366,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 52.661128704956425,
+            "agrobot_1": 53.45878915480837
+          }
+        },
+        {
+          "seed": 53,
+          "steps": 858,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 49.199392981518784,
+            "agrobot_1": 49.4578988708202
+          }
+        },
+        {
+          "seed": 54,
+          "steps": 939,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 54.4447976656032,
+            "agrobot_1": 55.4211438280831
+          }
+        },
+        {
+          "seed": 55,
+          "steps": 1297,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 47.28858685155967,
+            "agrobot_1": 46.88386704435612
+          }
+        },
+        {
+          "seed": 56,
+          "steps": 644,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 54.13353607622695,
+            "agrobot_1": 54.143098240436075
+          }
+        },
+        {
+          "seed": 57,
+          "steps": 1338,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 53.80315621922081,
+            "agrobot_1": 53.518383404079344
+          }
+        },
+        {
+          "seed": 58,
+          "steps": 1066,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 51.421761184052166,
+            "agrobot_1": 53.02393657676848
+          }
+        },
+        {
+          "seed": 59,
+          "steps": 698,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 53.4595273430529,
+            "agrobot_1": 54.18572354035113
+          }
+        },
+        {
+          "seed": 60,
+          "steps": 1227,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 53.68173550635224,
+            "agrobot_1": 53.089550065547655
+          }
+        },
+        {
+          "seed": 61,
+          "steps": 1270,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 53.82284953751523,
+            "agrobot_1": 53.35157940146996
+          }
+        },
+        {
+          "seed": 62,
+          "steps": 1083,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 53.41780476672048,
+            "agrobot_1": 52.923362513060795
+          }
+        },
+        {
+          "seed": 63,
+          "steps": 1209,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 53.434485062814325,
+            "agrobot_1": 53.48877531870813
+          }
+        },
+        {
+          "seed": 64,
+          "steps": 668,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 56.40263052687556,
+            "agrobot_1": 55.960827952344104
+          }
+        },
+        {
+          "seed": 65,
+          "steps": 914,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 47.0560987366134,
+            "agrobot_1": 47.44023664852287
+          }
+        },
+        {
+          "seed": 66,
+          "steps": 1225,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 53.377206172780554,
+            "agrobot_1": 52.91902879450629
+          }
+        },
+        {
+          "seed": 67,
+          "steps": 798,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 78.16430904294701,
+            "agrobot_1": 29.049452467456675
+          }
+        },
+        {
+          "seed": 68,
+          "steps": 1273,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 52.840791772612725,
+            "agrobot_1": 53.00167111768526
+          }
+        },
+        {
+          "seed": 69,
+          "steps": 628,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 56.29789339098029,
+            "agrobot_1": 56.42347294053725
+          }
+        },
+        {
+          "seed": 70,
+          "steps": 1290,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 53.2500483944375,
+            "agrobot_1": 52.9616523094135
+          }
+        },
+        {
+          "seed": 71,
+          "steps": 1216,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 53.896017691323856,
+            "agrobot_1": 54.34482928331491
+          }
+        },
+        {
+          "seed": 72,
+          "steps": 1423,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 53.08345542052976,
+            "agrobot_1": 52.80153389541154
+          }
+        },
+        {
+          "seed": 73,
+          "steps": 1066,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 54.1878651067948,
+            "agrobot_1": 53.75693930856272
+          }
+        },
+        {
+          "seed": 74,
+          "steps": 660,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 56.42920212735645,
+            "agrobot_1": 55.893189502379876
+          }
+        },
+        {
+          "seed": 75,
+          "steps": 1071,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 54.601704086440535,
+            "agrobot_1": 54.1675463705564
+          }
+        },
+        {
+          "seed": 76,
+          "steps": 1106,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 53.650250575856724,
+            "agrobot_1": 53.79633906103656
+          }
+        },
+        {
+          "seed": 77,
+          "steps": 1274,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 53.06556495626992,
+            "agrobot_1": 53.23802044820715
+          }
+        },
+        {
+          "seed": 78,
+          "steps": 1288,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 77.35919292477557,
+            "agrobot_1": 28.175660953389638
+          }
+        },
+        {
+          "seed": 79,
+          "steps": 1347,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 75.70633736663268,
+            "agrobot_1": 27.008178665834382
+          }
+        },
+        {
+          "seed": 80,
+          "steps": 627,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 54.67553903607331,
+            "agrobot_1": 53.99461815406308
+          }
+        },
+        {
+          "seed": 81,
+          "steps": 1247,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 53.08314828755755,
+            "agrobot_1": 53.2428246112558
+          }
+        },
+        {
+          "seed": 82,
+          "steps": 803,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 77.46890678403706,
+            "agrobot_1": 28.31485747534105
+          }
+        },
+        {
+          "seed": 83,
+          "steps": 1313,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 53.98708435684401,
+            "agrobot_1": 53.40700355237216
+          }
+        },
+        {
+          "seed": 84,
+          "steps": 1288,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 53.23599316558188,
+            "agrobot_1": 53.4873742305631
+          }
+        },
+        {
+          "seed": 85,
+          "steps": 1164,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 53.72088954901302,
+            "agrobot_1": 53.504154998837315
+          }
+        },
+        {
+          "seed": 86,
+          "steps": 1035,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 54.18357222626106,
+            "agrobot_1": 54.58512642100598
+          }
+        },
+        {
+          "seed": 87,
+          "steps": 1195,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 52.82817477684631,
+            "agrobot_1": 53.65653267927936
+          }
+        },
+        {
+          "seed": 88,
+          "steps": 1027,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 29.952584350153792,
+            "agrobot_1": 78.3434399172566
+          }
+        },
+        {
+          "seed": 89,
+          "steps": 1375,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 53.828484543869244,
+            "agrobot_1": 53.70821597844295
+          }
+        },
+        {
+          "seed": 90,
+          "steps": 1063,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 53.86203463859597,
+            "agrobot_1": 53.81306456220174
+          }
+        },
+        {
+          "seed": 91,
+          "steps": 826,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 51.56163229085574,
+            "agrobot_1": 51.905260179953075
+          }
+        },
+        {
+          "seed": 92,
+          "steps": 1057,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 50.29119005873174,
+            "agrobot_1": 50.39818367875552
+          }
+        },
+        {
+          "seed": 93,
+          "steps": 1481,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 52.03803474639787,
+            "agrobot_1": 52.43145262574494
+          }
+        },
+        {
+          "seed": 94,
+          "steps": 1009,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 49.87752678053618,
+            "agrobot_1": 49.68256406158284
+          }
+        },
+        {
+          "seed": 95,
+          "steps": 811,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 52.38969087564239,
+            "agrobot_1": 52.092381120493975
+          }
+        },
+        {
+          "seed": 96,
+          "steps": 1261,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 52.489619038647874,
+            "agrobot_1": 53.15504401122942
+          }
+        },
+        {
+          "seed": 97,
+          "steps": 1377,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 53.30861070569101,
+            "agrobot_1": 53.301702030495434
+          }
+        },
+        {
+          "seed": 98,
+          "steps": 1208,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 52.79436624727911,
+            "agrobot_1": 54.29204434120262
+          }
+        },
+        {
+          "seed": 99,
+          "steps": 1266,
+          "success": true,
+          "delivered": 4,
+          "rewards": {
+            "agrobot_0": 53.20552106039009,
+            "agrobot_1": 52.608465472603584
+          }
+        }
+      ]
+    },
+    {
+      "agents": 4,
+      "bottles": 8,
+      "arena_size": 10,
+      "episodes": 100,
+      "successes": 99,
+      "avg_delivered": 7.99,
+      "avg_reward_by_agent": {
+        "agrobot_0": 51.94178390706757,
+        "agrobot_1": 58.67607981363622,
+        "agrobot_2": 59.047778775483565,
+        "agrobot_3": 57.67851339968171
+      },
+      "avg_reward_by_model": 56.83603897396726,
+      "avg_steps": 1997.83,
+      "details": [
+        {
+          "seed": 0,
+          "steps": 1918,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 59.796461067333794,
+            "agrobot_1": 56.98251669176549,
+            "agrobot_2": 59.84486265079249,
+            "agrobot_3": 58.71776885130522
+          }
+        },
+        {
+          "seed": 1,
+          "steps": 1364,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 57.52002504259088,
+            "agrobot_1": 61.88644806418808,
+            "agrobot_2": 62.32470511893548,
+            "agrobot_3": 57.722239966138126
+          }
+        },
+        {
+          "seed": 2,
+          "steps": 2003,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 61.40581617180125,
+            "agrobot_1": 62.27133824560398,
+            "agrobot_2": 59.80835275192937,
+            "agrobot_3": 60.20838122100795
+          }
+        },
+        {
+          "seed": 3,
+          "steps": 1927,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 56.09981052496442,
+            "agrobot_1": 85.45670575856738,
+            "agrobot_2": 57.69491911573001,
+            "agrobot_3": 35.70880738210876
+          }
+        },
+        {
+          "seed": 4,
+          "steps": 1017,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 65.09262329388096,
+            "agrobot_1": 64.21586086262181,
+            "agrobot_2": 67.87321623830721,
+            "agrobot_3": 65.41538085493234
+          }
+        },
+        {
+          "seed": 5,
+          "steps": 1347,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 54.31249602157975,
+            "agrobot_1": 57.001391077455004,
+            "agrobot_2": 56.221234850895584,
+            "agrobot_3": 60.56429724159697
+          }
+        },
+        {
+          "seed": 6,
+          "steps": 1832,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 53.800867294026155,
+            "agrobot_1": 55.924549610931585,
+            "agrobot_2": 55.518416849992406,
+            "agrobot_3": 54.36577303833637
+          }
+        },
+        {
+          "seed": 7,
+          "steps": 1473,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 36.01618929303841,
+            "agrobot_1": 33.330323179588305,
+            "agrobot_2": 59.62334852200502,
+            "agrobot_3": 115.14177291825438
+          }
+        },
+        {
+          "seed": 8,
+          "steps": 2137,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 26.66403677029938,
+            "agrobot_1": 58.536951040336106,
+            "agrobot_2": 58.82060777788624,
+            "agrobot_3": 77.82869022428194
+          }
+        },
+        {
+          "seed": 9,
+          "steps": 2113,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 34.71221742702432,
+            "agrobot_1": 54.508647219244025,
+            "agrobot_2": 47.10607158692663,
+            "agrobot_3": 77.41037553320699
+          }
+        },
+        {
+          "seed": 10,
+          "steps": 1426,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 33.420726682796825,
+            "agrobot_1": 82.06009600163097,
+            "agrobot_2": 92.2574799831384,
+            "agrobot_3": 33.748681216751095
+          }
+        },
+        {
+          "seed": 11,
+          "steps": 2404,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 42.84362887382994,
+            "agrobot_1": 56.01162892809801,
+            "agrobot_2": 48.45574415598547,
+            "agrobot_3": 39.21473568880358
+          }
+        },
+        {
+          "seed": 12,
+          "steps": 1746,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 64.68581641599064,
+            "agrobot_1": 85.97532387436553,
+            "agrobot_2": 39.86700704960659,
+            "agrobot_3": 61.15465112580422
+          }
+        },
+        {
+          "seed": 13,
+          "steps": 2569,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 44.44970064362443,
+            "agrobot_1": 40.49972550456873,
+            "agrobot_2": 54.689519836779766,
+            "agrobot_3": 48.704518222591545
+          }
+        },
+        {
+          "seed": 14,
+          "steps": 2543,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 14.309940865018733,
+            "agrobot_1": 62.55581524063481,
+            "agrobot_2": 53.42274852471551,
+            "agrobot_3": 53.59165248955197
+          }
+        },
+        {
+          "seed": 15,
+          "steps": 1893,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 59.15653347882946,
+            "agrobot_1": 60.138362110185895,
+            "agrobot_2": 58.96133147035948,
+            "agrobot_3": 60.107701048378594
+          }
+        },
+        {
+          "seed": 16,
+          "steps": 1750,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 39.91538013317315,
+            "agrobot_1": 63.76998801910622,
+            "agrobot_2": 88.11175899018525,
+            "agrobot_3": 66.03828443027166
+          }
+        },
+        {
+          "seed": 17,
+          "steps": 1735,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 61.06996721530324,
+            "agrobot_1": 85.26726546411055,
+            "agrobot_2": 35.03507482305701,
+            "agrobot_3": 60.11711487656349
+          }
+        },
+        {
+          "seed": 18,
+          "steps": 1838,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 37.11813018186176,
+            "agrobot_1": 55.817610272401694,
+            "agrobot_2": 56.0583585764532,
+            "agrobot_3": 87.145744299879
+          }
+        },
+        {
+          "seed": 19,
+          "steps": 1490,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 38.197096440860584,
+            "agrobot_1": 36.527728307424915,
+            "agrobot_2": 89.7592823984795,
+            "agrobot_3": 88.64687165979109
+          }
+        },
+        {
+          "seed": 20,
+          "steps": 2137,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 43.40733762086271,
+            "agrobot_1": 42.720057222449334,
+            "agrobot_2": 43.75305196484592,
+            "agrobot_3": 44.6218593739001
+          }
+        },
+        {
+          "seed": 21,
+          "steps": 1899,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 55.67566551890092,
+            "agrobot_1": 57.9864760441594,
+            "agrobot_2": 48.12506015662048,
+            "agrobot_3": 57.650988732277845
+          }
+        },
+        {
+          "seed": 22,
+          "steps": 1596,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 63.5404704169436,
+            "agrobot_1": 52.80034449420218,
+            "agrobot_2": 59.26730722414693,
+            "agrobot_3": 51.64483160641656
+          }
+        },
+        {
+          "seed": 23,
+          "steps": 2835,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 39.61104595422546,
+            "agrobot_1": 51.478343448561695,
+            "agrobot_2": 47.78926806882619,
+            "agrobot_3": 43.47984652816047
+          }
+        },
+        {
+          "seed": 24,
+          "steps": 1709,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 65.38333596730129,
+            "agrobot_1": 67.13426785335831,
+            "agrobot_2": 64.31891465507228,
+            "agrobot_3": 62.05523095683941
+          }
+        },
+        {
+          "seed": 25,
+          "steps": 1978,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 62.79028789069585,
+            "agrobot_1": 48.75357211985954,
+            "agrobot_2": 86.80409950944899,
+            "agrobot_3": 25.994183713418252
+          }
+        },
+        {
+          "seed": 26,
+          "steps": 1501,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 63.781181789074644,
+            "agrobot_1": 50.03592379378213,
+            "agrobot_2": 62.36600921324295,
+            "agrobot_3": 48.85153389748522
+          }
+        },
+        {
+          "seed": 27,
+          "steps": 1652,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 55.712743685902765,
+            "agrobot_1": 43.25432381605464,
+            "agrobot_2": 61.09308023257262,
+            "agrobot_3": 41.080784254146266
+          }
+        },
+        {
+          "seed": 28,
+          "steps": 2521,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 27.667227706582043,
+            "agrobot_1": 7.316304022056844,
+            "agrobot_2": 108.04160378099657,
+            "agrobot_3": 7.241471719670489
+          }
+        },
+        {
+          "seed": 29,
+          "steps": 1612,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 53.220442959167414,
+            "agrobot_1": 26.453084878998794,
+            "agrobot_2": 64.38257735606389,
+            "agrobot_3": 88.68419992825744
+          }
+        },
+        {
+          "seed": 30,
+          "steps": 1511,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 56.70128234850117,
+            "agrobot_1": 63.079466990993495,
+            "agrobot_2": 36.62093303445986,
+            "agrobot_3": 85.10114382440408
+          }
+        },
+        {
+          "seed": 31,
+          "steps": 1853,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 63.15109608589432,
+            "agrobot_1": 62.903633945788656,
+            "agrobot_2": 62.935560736315026,
+            "agrobot_3": 63.13690925486823
+          }
+        },
+        {
+          "seed": 32,
+          "steps": 2298,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 29.94343704435013,
+            "agrobot_1": 57.155984167071686,
+            "agrobot_2": 49.73154796726676,
+            "agrobot_3": 76.34368001840465
+          }
+        },
+        {
+          "seed": 33,
+          "steps": 2098,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 50.81247728179271,
+            "agrobot_1": 58.788764366466864,
+            "agrobot_2": 49.900422507556215,
+            "agrobot_3": 52.55248797768348
+          }
+        },
+        {
+          "seed": 34,
+          "steps": 3000,
+          "success": false,
+          "delivered": 7,
+          "rewards": {
+            "agrobot_0": 21.46850320140175,
+            "agrobot_1": 45.75796488029637,
+            "agrobot_2": 39.825318629430036,
+            "agrobot_3": 38.610296513927864
+          }
+        },
+        {
+          "seed": 35,
+          "steps": 1795,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 63.19502307579264,
+            "agrobot_1": 63.728069889598025,
+            "agrobot_2": 63.26881987058847,
+            "agrobot_3": 62.34714260373232
+          }
+        },
+        {
+          "seed": 36,
+          "steps": 1417,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 58.66436683501186,
+            "agrobot_1": 85.7238898696464,
+            "agrobot_2": 34.551799730833665,
+            "agrobot_3": 61.47495648398752
+          }
+        },
+        {
+          "seed": 37,
+          "steps": 1281,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 87.70625018350108,
+            "agrobot_1": 58.18328017621972,
+            "agrobot_2": 35.04927816428359,
+            "agrobot_3": 61.19078791262902
+          }
+        },
+        {
+          "seed": 38,
+          "steps": 2017,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 28.334601495782508,
+            "agrobot_1": 50.01962230021489,
+            "agrobot_2": 58.64570156156888,
+            "agrobot_3": 78.49878116080625
+          }
+        },
+        {
+          "seed": 39,
+          "steps": 2023,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 61.48170163239635,
+            "agrobot_1": 57.938123104928536,
+            "agrobot_2": 63.61155829013363,
+            "agrobot_3": 57.250235847467586
+          }
+        },
+        {
+          "seed": 40,
+          "steps": 2155,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 45.59975077909265,
+            "agrobot_1": 70.6134609622598,
+            "agrobot_2": 34.89454527364211,
+            "agrobot_3": 57.92567501423748
+          }
+        },
+        {
+          "seed": 41,
+          "steps": 2419,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 22.672548411372873,
+            "agrobot_1": 54.56866921688912,
+            "agrobot_2": 56.029543911281614,
+            "agrobot_3": 75.19419924786834
+          }
+        },
+        {
+          "seed": 42,
+          "steps": 2631,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 42.18850517875043,
+            "agrobot_1": 55.33486519351548,
+            "agrobot_2": 55.90371958045463,
+            "agrobot_3": 43.43853273694833
+          }
+        },
+        {
+          "seed": 43,
+          "steps": 2247,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 60.842174087736794,
+            "agrobot_1": 58.33955078575794,
+            "agrobot_2": 60.580583003442854,
+            "agrobot_3": 58.361820484814785
+          }
+        },
+        {
+          "seed": 44,
+          "steps": 1843,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 31.672194311956453,
+            "agrobot_1": 56.38912601962927,
+            "agrobot_2": 88.27373756574232,
+            "agrobot_3": 62.71129153339193
+          }
+        },
+        {
+          "seed": 45,
+          "steps": 2178,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 60.21606895423298,
+            "agrobot_1": 58.774906859327295,
+            "agrobot_2": 57.42616024118327,
+            "agrobot_3": 57.19454624260814
+          }
+        },
+        {
+          "seed": 46,
+          "steps": 2522,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 55.575897295837066,
+            "agrobot_1": 55.89539003126762,
+            "agrobot_2": 48.54183684439661,
+            "agrobot_3": 48.18759011141309
+          }
+        },
+        {
+          "seed": 47,
+          "steps": 2342,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 54.0330038916675,
+            "agrobot_1": 40.77628810302806,
+            "agrobot_2": 48.82996390658144,
+            "agrobot_3": 42.16394058113798
+          }
+        },
+        {
+          "seed": 48,
+          "steps": 2182,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 17.91758084501516,
+            "agrobot_1": 47.3973791488858,
+            "agrobot_2": 83.26035076661387,
+            "agrobot_3": 56.63047684539975
+          }
+        },
+        {
+          "seed": 49,
+          "steps": 2293,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 81.35364487055583,
+            "agrobot_1": 57.66152529020865,
+            "agrobot_2": 35.1486308242072,
+            "agrobot_3": 58.71366837993584
+          }
+        },
+        {
+          "seed": 50,
+          "steps": 1804,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 60.495590455403885,
+            "agrobot_1": 64.03198444118195,
+            "agrobot_2": 60.303950551015745,
+            "agrobot_3": 64.07588593440029
+          }
+        },
+        {
+          "seed": 51,
+          "steps": 2319,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 58.67775007150578,
+            "agrobot_1": 79.9275561442248,
+            "agrobot_2": 54.17349729623917,
+            "agrobot_3": 35.45838275335202
+          }
+        },
+        {
+          "seed": 52,
+          "steps": 1899,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 61.18229378142491,
+            "agrobot_1": 60.42097132117937,
+            "agrobot_2": 64.37115384962561,
+            "agrobot_3": 64.099719251449
+          }
+        },
+        {
+          "seed": 53,
+          "steps": 1881,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 63.69013412401178,
+            "agrobot_1": 82.07886542809909,
+            "agrobot_2": 44.18003101237231,
+            "agrobot_3": 24.090859854291303
+          }
+        },
+        {
+          "seed": 54,
+          "steps": 1986,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 56.35685013004855,
+            "agrobot_1": 59.615959292706336,
+            "agrobot_2": 58.71113263636084,
+            "agrobot_3": 59.08600523110891
+          }
+        },
+        {
+          "seed": 55,
+          "steps": 1502,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 59.54539425531867,
+            "agrobot_1": 59.91531408456325,
+            "agrobot_2": 64.31333592377993,
+            "agrobot_3": 63.0973498374833
+          }
+        },
+        {
+          "seed": 56,
+          "steps": 2072,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 59.88728296932223,
+            "agrobot_1": 36.94680456714996,
+            "agrobot_2": 83.85060172918244,
+            "agrobot_3": 62.71542559773302
+          }
+        },
+        {
+          "seed": 57,
+          "steps": 2002,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 62.23588135790432,
+            "agrobot_1": 61.81275908513706,
+            "agrobot_2": 36.87961757125413,
+            "agrobot_3": 86.4174913987196
+          }
+        },
+        {
+          "seed": 58,
+          "steps": 1835,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 63.829044635167676,
+            "agrobot_1": 61.711599609520604,
+            "agrobot_2": 59.419829582887914,
+            "agrobot_3": 63.24539401326967
+          }
+        },
+        {
+          "seed": 59,
+          "steps": 1778,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 56.563995900935915,
+            "agrobot_1": 62.869354584143494,
+            "agrobot_2": 36.38087369270522,
+            "agrobot_3": 84.52051003032265
+          }
+        },
+        {
+          "seed": 60,
+          "steps": 2233,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 32.34397421038843,
+            "agrobot_1": 52.6643308829517,
+            "agrobot_2": 55.71306936756032,
+            "agrobot_3": 77.56165653814402
+          }
+        },
+        {
+          "seed": 61,
+          "steps": 2246,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 60.51341293619936,
+            "agrobot_1": 62.13324167152173,
+            "agrobot_2": 58.92068225161235,
+            "agrobot_3": 60.00939068552941
+          }
+        },
+        {
+          "seed": 62,
+          "steps": 2572,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 18.915456218899884,
+            "agrobot_1": 76.40937815397139,
+            "agrobot_2": 47.2084910159349,
+            "agrobot_3": 55.3864537016121
+          }
+        },
+        {
+          "seed": 63,
+          "steps": 1685,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 50.206830495483985,
+            "agrobot_1": 64.86686906673037,
+            "agrobot_2": 64.70277553782651,
+            "agrobot_3": 49.740944713751276
+          }
+        },
+        {
+          "seed": 64,
+          "steps": 2688,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 20.044218126959063,
+            "agrobot_1": 54.44112963037011,
+            "agrobot_2": 48.61582657984717,
+            "agrobot_3": 18.537008952529636
+          }
+        },
+        {
+          "seed": 65,
+          "steps": 2115,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 57.190601340112536,
+            "agrobot_1": 83.39942526723027,
+            "agrobot_2": 37.687033914778254,
+            "agrobot_3": 57.69547156587649
+          }
+        },
+        {
+          "seed": 66,
+          "steps": 2627,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 39.5749167652313,
+            "agrobot_1": 40.22931377777501,
+            "agrobot_2": 52.461863719913524,
+            "agrobot_3": 52.52875743578395
+          }
+        },
+        {
+          "seed": 67,
+          "steps": 1713,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 59.5559070222161,
+            "agrobot_1": 64.05350999243765,
+            "agrobot_2": 62.5307279118816,
+            "agrobot_3": 59.9910889123376
+          }
+        },
+        {
+          "seed": 68,
+          "steps": 1994,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 58.296635262670684,
+            "agrobot_1": 75.46397562187249,
+            "agrobot_2": 56.598719198475635,
+            "agrobot_3": 31.322341619304286
+          }
+        },
+        {
+          "seed": 69,
+          "steps": 1720,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 58.17412872286664,
+            "agrobot_1": 63.1590451671357,
+            "agrobot_2": 59.28584738171207,
+            "agrobot_3": 60.69317339299691
+          }
+        },
+        {
+          "seed": 70,
+          "steps": 1771,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 57.947756029533664,
+            "agrobot_1": 64.29821580320859,
+            "agrobot_2": 56.78496340417297,
+            "agrobot_3": 62.440622329399005
+          }
+        },
+        {
+          "seed": 71,
+          "steps": 2051,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 56.19916246141959,
+            "agrobot_1": 60.01233984576372,
+            "agrobot_2": 52.93679446324205,
+            "agrobot_3": 58.76465433363657
+          }
+        },
+        {
+          "seed": 72,
+          "steps": 2130,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 31.614186807853248,
+            "agrobot_1": 53.3869439892465,
+            "agrobot_2": 84.34242730871243,
+            "agrobot_3": 55.56252098727755
+          }
+        },
+        {
+          "seed": 73,
+          "steps": 2115,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 33.564682755836444,
+            "agrobot_1": 60.89098939306192,
+            "agrobot_2": 84.14820583565455,
+            "agrobot_3": 61.40247581021808
+          }
+        },
+        {
+          "seed": 74,
+          "steps": 2189,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 60.61529730930767,
+            "agrobot_1": 61.04063672954219,
+            "agrobot_2": 61.10852300156354,
+            "agrobot_3": 60.72459156802865
+          }
+        },
+        {
+          "seed": 75,
+          "steps": 2343,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 33.82162833349595,
+            "agrobot_1": 59.179221648847694,
+            "agrobot_2": 84.43567924462842,
+            "agrobot_3": 59.04123896820594
+          }
+        },
+        {
+          "seed": 76,
+          "steps": 1820,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 59.69069786082227,
+            "agrobot_1": 63.02509957139266,
+            "agrobot_2": 63.04739745430348,
+            "agrobot_3": 59.01583437187675
+          }
+        },
+        {
+          "seed": 77,
+          "steps": 2178,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 84.52062289873781,
+            "agrobot_1": 59.347907879662905,
+            "agrobot_2": 61.19940381411847,
+            "agrobot_3": 35.96197843567733
+          }
+        },
+        {
+          "seed": 78,
+          "steps": 1628,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 64.64665058960132,
+            "agrobot_1": 66.00242392417462,
+            "agrobot_2": 65.06628719972551,
+            "agrobot_3": 65.09645758403329
+          }
+        },
+        {
+          "seed": 79,
+          "steps": 2325,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 57.98343989066326,
+            "agrobot_1": 57.22756315633264,
+            "agrobot_2": 58.900307259215815,
+            "agrobot_3": 58.46046352048325
+          }
+        },
+        {
+          "seed": 80,
+          "steps": 2269,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 28.834786259970315,
+            "agrobot_1": 74.53949067784613,
+            "agrobot_2": 52.03765066150708,
+            "agrobot_3": 42.313822471737026
+          }
+        },
+        {
+          "seed": 81,
+          "steps": 2580,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 43.28346257097468,
+            "agrobot_1": 54.68274184774402,
+            "agrobot_2": 42.976494578946664,
+            "agrobot_3": 38.36054963993123
+          }
+        },
+        {
+          "seed": 82,
+          "steps": 1469,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 62.886127519351106,
+            "agrobot_1": 58.82054883856279,
+            "agrobot_2": 58.74601528950359,
+            "agrobot_3": 56.53731383361621
+          }
+        },
+        {
+          "seed": 83,
+          "steps": 1904,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 86.97954979152986,
+            "agrobot_1": 62.20104140096622,
+            "agrobot_2": 62.7519705209197,
+            "agrobot_3": 37.39375617481134
+          }
+        },
+        {
+          "seed": 84,
+          "steps": 1674,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 63.46651546511425,
+            "agrobot_1": 63.69453874952723,
+            "agrobot_2": 62.80987649851217,
+            "agrobot_3": 61.44118839465851
+          }
+        },
+        {
+          "seed": 85,
+          "steps": 1980,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 53.367863017361415,
+            "agrobot_1": 54.030800348500804,
+            "agrobot_2": 59.38220558922923,
+            "agrobot_3": 58.842464046777245
+          }
+        },
+        {
+          "seed": 86,
+          "steps": 2482,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 47.03204181402326,
+            "agrobot_1": 56.831128051324384,
+            "agrobot_2": 52.07564789104156,
+            "agrobot_3": 54.16122902977407
+          }
+        },
+        {
+          "seed": 87,
+          "steps": 2541,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 54.61501423650739,
+            "agrobot_1": 55.98399699547621,
+            "agrobot_2": 55.8620192273812,
+            "agrobot_3": 56.54284547035894
+          }
+        },
+        {
+          "seed": 88,
+          "steps": 2347,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 56.042065529275334,
+            "agrobot_1": 80.67230689244849,
+            "agrobot_2": 55.93949227811234,
+            "agrobot_3": 31.96029894075651
+          }
+        },
+        {
+          "seed": 89,
+          "steps": 2135,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 34.76649235791265,
+            "agrobot_1": 30.96012298077286,
+            "agrobot_2": 87.41211386569206,
+            "agrobot_3": 80.47773743616972
+          }
+        },
+        {
+          "seed": 90,
+          "steps": 2299,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 56.491066261096606,
+            "agrobot_1": 57.24118488066909,
+            "agrobot_2": 55.45371669304417,
+            "agrobot_3": 60.777903364709125
+          }
+        },
+        {
+          "seed": 91,
+          "steps": 1259,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 67.95122940198056,
+            "agrobot_1": 66.86763807532434,
+            "agrobot_2": 67.44027243314645,
+            "agrobot_3": 67.61521626839564
+          }
+        },
+        {
+          "seed": 92,
+          "steps": 2092,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 52.704135576553455,
+            "agrobot_1": 58.65451909153479,
+            "agrobot_2": 58.06111400314774,
+            "agrobot_3": 52.15096491014814
+          }
+        },
+        {
+          "seed": 93,
+          "steps": 1721,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 61.88421671275904,
+            "agrobot_1": 61.354018874150015,
+            "agrobot_2": 60.87123864450912,
+            "agrobot_3": 62.8370673477413
+          }
+        },
+        {
+          "seed": 94,
+          "steps": 2508,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 58.59828221202012,
+            "agrobot_1": 57.30376416758282,
+            "agrobot_2": 58.093921660645336,
+            "agrobot_3": 57.44573999413164
+          }
+        },
+        {
+          "seed": 95,
+          "steps": 2029,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 60.2971854035888,
+            "agrobot_1": 38.328070208191086,
+            "agrobot_2": 60.40091065346783,
+            "agrobot_3": 87.84704429393199
+          }
+        },
+        {
+          "seed": 96,
+          "steps": 2240,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 55.41584018756381,
+            "agrobot_1": 56.843428828610016,
+            "agrobot_2": 57.16267530783776,
+            "agrobot_3": 58.56243960727597
+          }
+        },
+        {
+          "seed": 97,
+          "steps": 1500,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 65.53484011949722,
+            "agrobot_1": 65.53234240081528,
+            "agrobot_2": 65.44186689386827,
+            "agrobot_3": 64.79060488878355
+          }
+        },
+        {
+          "seed": 98,
+          "steps": 1958,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 56.33682971917126,
+            "agrobot_1": 55.824672722051716,
+            "agrobot_2": 58.05739912846256,
+            "agrobot_3": 61.88412123589111
+          }
+        },
+        {
+          "seed": 99,
+          "steps": 1505,
+          "success": true,
+          "delivered": 8,
+          "rewards": {
+            "agrobot_0": 64.8991116730361,
+            "agrobot_1": 60.97796113208176,
+            "agrobot_2": 85.09720017509983,
+            "agrobot_3": 39.27834751394702
+          }
+        }
+      ]
+    }
+  ]
+}

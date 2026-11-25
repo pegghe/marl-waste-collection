@@ -6,6 +6,7 @@ from masb3.algos import AVAILABLE_ALGO_NAMES, get_algo, get_algo_name, is_algo, 
 
 import argparse
 import hashlib
+import math
 import logging
 import random
 import re
@@ -38,7 +39,11 @@ if __name__ == "__main__":
 
     parser.add_argument("--episodes", type=int, default=10, help="Number of evaluation episodes (default: 10).")
 
+    parser.add_argument("--arena-size", type=float, default=8.0, help="Square arena side in meters, at least 8 (e.g. 14 for 14x14).")
+
     args = parser.parse_args()
+    if not math.isfinite(args.arena_size) or args.arena_size < 8:
+        parser.error("--arena-size must be finite and at least 8 meters")
     if args.episodes < 1:
         parser.error("--episodes must be positive")
 
@@ -92,6 +97,7 @@ if __name__ == "__main__":
     robot_model_path_to_load = policy_to_load if policy_to_load is not None else robot_model_path_to_save
 
     env_params = {'num_agents': num_robots,
+                  'arena_size': args.arena_size,
                   'num_bottles': num_bottles,
                   'agent_speed': 0.15,
                   'nrays': nrays,

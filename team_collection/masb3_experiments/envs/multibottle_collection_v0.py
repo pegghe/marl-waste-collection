@@ -33,6 +33,7 @@ class MultiBottleCollection(BaseSwarmEnv):
         max_agents: int = 16,
         max_bottles: int = 16,
         auto_orient_target: bool = False,
+        arena_size: float = 8.0,
         **kwargs,
     ) -> None:
         if nrays != 9 or span_angle_degrees != 120:
@@ -41,6 +42,11 @@ class MultiBottleCollection(BaseSwarmEnv):
             raise ValueError("Counts and masses must be positive")
         if num_agents > max_agents or num_bottles > max_bottles:
             raise ValueError("Counts exceed the observation slots; increase max_agents or max_bottles")
+        if not np.isfinite(arena_size) or arena_size < 8.0:
+            raise ValueError("arena_size must be finite and at least 8 meters")
+        self.arena_size = float(arena_size)
+        self.arena_half_size = self.arena_size / 2
+        self.robot_position_limit = self.arena_half_size - 0.5
         self.max_agents = max_agents
         if auto_orient_target:
             raise ValueError("Automatic target steering is incompatible with raycast-based search")
@@ -51,9 +57,9 @@ class MultiBottleCollection(BaseSwarmEnv):
         self.robot_speed_limit = agent_speed
         self.target_radius = 0.3
         self.target_visual_radius = 0.35
-        self.spawn_radius = 3.0
-        self.bottle_spawn_min_radius = 3.0
-        self.bottle_spawn_radius = 3.5
+        self.spawn_radius = self.arena_size * 3.0 / 8
+        self.bottle_spawn_min_radius = self.spawn_radius
+        self.bottle_spawn_radius = self.arena_size * 3.5 / 8
         self.pickup_distance = 0.08  # Distance between surfaces, not body centers.
         self.spawn_clearance = self.pickup_distance + 0.05
         self.carry_height = 0.51
@@ -64,7 +70,7 @@ class MultiBottleCollection(BaseSwarmEnv):
         self.approach_reward_scale = 1.0  # Reward per meter of progress.
         self.time_penalty = 0.01  # Penalità massima per passo, prima delle consegne.
         kwargs.setdefault("camera_config", {
-            "distance": 12.0, "elevation": -35.0, "azimuth": 135.0,
+            "distance": self.arena_size * 1.5, "elevation": -35.0, "azimuth": 135.0,
             "lookat": [0.0, 0.0, 1.0],
         })
         super().__init__(
@@ -385,15 +391,17 @@ class MultiBottleCollection(BaseSwarmEnv):
         </asset>
         <worldbody>
             <light pos="0 0 5" dir="0 0 -1" directional="true"/>
-            <geom name="floor" size="4 4 0.1" type="plane" material="grass" contype="2" conaffinity="2" friction="0.3 0.005 0.0001"/>"""
+            <geom name="floor" size="{self.arena_half_size} {self.arena_half_size} 0.1" type="plane" material="grass" contype="2" conaffinity="2" friction="0.3 0.005 0.0001"/>"""
 
-        # The floor spans +/-4 m; joint limits keep robot centers at +/-3.5 m.
-        # Ray-visible walls mark the arena perimeter without changing dynamics.
+        # Keep half a meter between center limits and the ray-visible perimeter.
+        # These walls mark the arena without changing contact dynamics.
+        edge = self.arena_half_size + 0.05
+        extent = self.arena_half_size + 0.1
         for side, position, size in [
-            ('east', '4.05 0 0.25', '0.05 4.1 0.25'),
-            ('west', '-4.05 0 0.25', '0.05 4.1 0.25'),
-            ('north', '0 4.05 0.25', '4.1 0.05 0.25'),
-            ('south', '0 -4.05 0.25', '4.1 0.05 0.25'),
+            ('east', f'{edge} 0 0.25', f'0.05 {extent} 0.25'),
+            ('west', f'{-edge} 0 0.25', f'0.05 {extent} 0.25'),
+            ('north', f'0 {edge} 0.25', f'{extent} 0.05 0.25'),
+            ('south', f'0 {-edge} 0.25', f'{extent} 0.05 0.25'),
         ]:
             wall = ET.Element('geom', {
                 'name': f'boundary_{side}', 'type': 'box', 'pos': position,
@@ -406,7 +414,7 @@ class MultiBottleCollection(BaseSwarmEnv):
         self.robot_heights = {}
         self.bottle_radii_by_name = {}
         for i in range(num_robots):
-            body, radius, height = make_body('robot', i, self.robot_mass)
+            body, radius, height = make_body('robot', i, self.robot_mass, position_limit=self.robot_position_limit)
             self.robot_radii[f'agrobot_{i}'] = radius
             self.robot_heights[f'agrobot_{i}'] = height
             xml += ET.tostring(body, encoding='unicode')

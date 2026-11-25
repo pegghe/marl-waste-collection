@@ -105,7 +105,7 @@ def bounds(geom):
     return position - extent, position + extent
 
 
-def make_body(kind, index, mass):
+def make_body(kind, index, mass, position_limit=3.5):
     template = 'robot.xml' if kind == 'robot' else 'bottle.xml'
     geoms, sensors = flatten(template, index)
     volumes = np.array([volume(geom) for geom in geoms])
@@ -119,7 +119,7 @@ def make_body(kind, index, mass):
             ET.SubElement(body, 'joint', {
                 'name': f'robot_{index}_slide_{axis}', 'type': 'slide', 'axis': direction,
                 'damping': '2', 'frictionloss': str(0.3 * mass * 9.81),
-                'limited': 'true', 'range': '-3.5 3.5',
+                'limited': 'true', 'range': f'{-position_limit} {position_limit}',
             })
         ET.SubElement(body, 'joint', {'name': f'robot_{index}_yaw', 'type': 'hinge',
                                      'axis': '0 0 1', 'damping': '0.02'})

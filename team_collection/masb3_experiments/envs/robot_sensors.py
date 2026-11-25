@@ -57,7 +57,7 @@ class RobotSensors:
         station = self.local_xy(
             self.env.data.xpos[self.env.target_id, :2]
             - self.env.data.xpos[self.body_id, :2]
-        )
+        ) / self.env.arena_half_size
         remaining = np.count_nonzero((self.env.carriers < 0) & ~self.env.delivered)
         loaded = float(self.env.loads[self.index] >= 0)
         return np.concatenate((station, [remaining, loaded], self.get_ray_observation().ravel())).astype(np.float32)
