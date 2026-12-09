@@ -18,7 +18,7 @@ from masb3_experiments.envs.physical_models import (
 class MultiBottleCollection(BaseSwarmEnv):
     """Raycast-based search, automatic capacity-one pickup, and station delivery.
 
-    The policy controls both translation and rotation without target steering.
+    The policy controls search; loaded robots steer toward the station and drive forward.
     """
     def __init__(
         self,
@@ -33,7 +33,10 @@ class MultiBottleCollection(BaseSwarmEnv):
         max_agents: int = 16,
         max_bottles: int = 16,
         auto_orient_target: bool = False,
-        arena_size: float = 8.0,
+        arena_size: float = 10.0,
+        robot_types: list[int] | None = None,
+        waste_types: list[int] | None = None,
+        allow_visible_waste_at_spawn: bool = False,
         **kwargs,
     ) -> None:
         if nrays != 9 or span_angle_degrees != 120:
@@ -44,6 +47,16 @@ class MultiBottleCollection(BaseSwarmEnv):
             raise ValueError("Counts exceed the observation slots; increase max_agents or max_bottles")
         if not np.isfinite(arena_size) or arena_size < 8.0:
             raise ValueError("arena_size must be finite and at least 8 meters")
+        # Material IDs match the ray categories: plastic, cardboard, residual.
+        self.robot_types = np.asarray([0] * num_agents if robot_types is None else robot_types)
+        self.waste_types = np.asarray([0] * num_bottles if waste_types is None else waste_types)
+        for name, types, count in [('robot_types', self.robot_types, num_agents),
+                                   ('waste_types', self.waste_types, num_bottles)]:
+            if types.shape != (count,) or not np.isin(types, [0, 1, 2]).all():
+                raise ValueError(f"{name} must contain {count} material IDs (0, 1 or 2)")
+        self.collectible_waste = np.isin(self.waste_types, self.robot_types)
+        if not self.collectible_waste.any():
+            raise ValueError("At least one waste item must match a robot's material")
         self.arena_size = float(arena_size)
         self.arena_half_size = self.arena_size / 2
         self.robot_position_limit = self.arena_half_size - 0.5
@@ -55,13 +68,15 @@ class MultiBottleCollection(BaseSwarmEnv):
         self.bottle_mass = bottle_mass
         self.robot_mass = robot_mass
         self.robot_speed_limit = agent_speed
-        self.target_radius = 0.3
-        self.target_visual_radius = 0.35
+        self.target_radius = 0.6
+        self.target_visual_radius = self.target_radius + 0.05
         self.spawn_radius = self.arena_size * 3.0 / 8
         self.bottle_spawn_min_radius = self.spawn_radius
         self.bottle_spawn_radius = self.arena_size * 3.5 / 8
+        self.allow_visible_waste_at_spawn = allow_visible_waste_at_spawn
         self.pickup_distance = 0.08  # Distance between surfaces, not body centers.
         self.spawn_clearance = self.pickup_distance + 0.05
+        self.waste_spawn_clearance = 1.0  # Minimum gap between waste bounding circles, in meters.
         self.carry_height = 0.51
         self.pickup_reward = 10.0
         self.delivery_reward = 10.0
@@ -113,11 +128,11 @@ class MultiBottleCollection(BaseSwarmEnv):
         for sensor in self.robot_sensors.values():
             self.ray_geom_types[sensor.geom_ids] = 4
         for i in range(self.num_bottles):
-            self.ray_geom_types[self.bottle_geom_ids[self.mujoco_bottle_ids[i]]] = 0
+            self.ray_geom_types[self.bottle_geom_ids[self.mujoco_bottle_ids[i]]] = self.waste_types[i]
         for agent in self.agents.values():
             agent.observation_space = gym.spaces.Box(
-                low=np.array([-np.inf, -np.inf, 0.0, 0.0] + [0.0] * 63, dtype=np.float32),
-                high=np.array([np.inf, np.inf, self.max_bottles, 1.0] + [1.0] * 63, dtype=np.float32),
+                low=np.array([-np.inf, -np.inf, 0.0, 0.0] + [0.0] * 66, dtype=np.float32),
+                high=np.array([np.inf, np.inf, self.max_bottles, 1.0] + [1.0] * 66, dtype=np.float32),
                 dtype=np.float32,
             )
 
@@ -152,9 +167,12 @@ class MultiBottleCollection(BaseSwarmEnv):
         self.carriers.fill(-1)
         self.delivered.fill(False)
         self.known_bottles.fill(False)
-        for ids in self.bottle_geom_ids.values():
-            self.model.geom_contype[ids] = BOTTLE_CONTYPE
-            self.model.geom_conaffinity[ids] = BOTTLE_CONAFFINITY
+        for bottle, body in enumerate(self.mujoco_bottle_ids):
+            ids = self.bottle_geom_ids[body]
+            # Black bags are passable; reset must preserve this after delivery.
+            passable = self.waste_types[bottle] == 2
+            self.model.geom_contype[ids] = 0 if passable else BOTTLE_CONTYPE
+            self.model.geom_conaffinity[ids] = 0 if passable else BOTTLE_CONAFFINITY
             self.model.geom_group[ids] = 2
         for _ in range(20):
             qpos = self.init_qpos.copy()
@@ -169,7 +187,8 @@ class MultiBottleCollection(BaseSwarmEnv):
                 for i, radius in enumerate(self.bottle_radii):
                     xy = self._sample_spawn_xy(
                         placed, radius, self.bottle_spawn_min_radius,
-                        self.bottle_spawn_radius - radius, hide_from_robots=True,
+                        self.bottle_spawn_radius - radius,
+                        hide_from_robots=not self.allow_visible_waste_at_spawn,
                     )
                     placed.append((np.array(xy), radius))
                     self.data.mocap_pos[self.bottle_mocap_ids[i]] = [*xy, self.bottle_heights[i]]
@@ -179,20 +198,28 @@ class MultiBottleCollection(BaseSwarmEnv):
                 continue
             break
         else:
-            raise ValueError("Cannot place distant bottles outside robot sensing range; reduce counts")
+            constraint = "" if self.allow_visible_waste_at_spawn else " outside robot sensing range"
+            raise ValueError(f"Cannot place separated waste{constraint}; reduce counts or increase arena_size")
         self.data.ctrl[:] = 0
         self.set_state(qpos, np.zeros(self.model.nv))
         self.previous_robot_positions[:] = self.data.xpos[self._mv_robot_ids, :2]
         self.robot_gait.reset()
 
     def _sample_spawn_xy(self, placed, radius, min_radius, max_radius, hide_from_robots=False):
+        robot_count = len(self.robot_names)
+        robots, waste = placed[:robot_count], placed[robot_count:]
         for _ in range(2000):
             distance = np.sqrt(self.np_random.uniform(min_radius**2, max_radius**2))
             angle = self.np_random.uniform(-np.pi, np.pi)
             point = distance * np.array([np.cos(angle), np.sin(angle)])
             if hide_from_robots and any(
                 np.linalg.norm(point - xy) <= RobotSensors.ray_length + 0.35 + radius
-                for xy, _ in placed[:len(self.robot_names)]
+                for xy, _ in robots
+            ):
+                continue
+            if any(
+                np.linalg.norm(point - xy) < radius + other_radius + self.waste_spawn_clearance
+                for xy, other_radius in waste
             ):
                 continue
             if all(np.linalg.norm(point - xy) >= radius + other_radius + self.spawn_clearance
@@ -215,6 +242,14 @@ class MultiBottleCollection(BaseSwarmEnv):
         desired[active, 0] = self._mv_current_speed[active] * np.cos(yaw[active])
         desired[active, 1] = self._mv_current_speed[active] * np.sin(yaw[active])
         desired[active, 2] = self._mv_rotation_step_size[active] / self.dt
+        for robot in np.flatnonzero(active & (self.loads >= 0)):
+            delta = self.data.xpos[self.target_id, :2] - positions[robot, :2]
+            angle = np.arctan2(delta[1], delta[0]) - yaw[robot]
+            angle = np.arctan2(np.sin(angle), np.cos(angle))
+            # Turn in place until facing the station; reverse actions become forward speed.
+            speed = abs(self._mv_current_speed[robot]) if abs(angle) < np.deg2rad(15) else 0.0
+            desired[robot, :2] = speed * np.array([np.cos(yaw[robot]), np.sin(yaw[robot])])
+            desired[robot, 2] = np.clip(2 * angle, -0.8, 0.8)
         self.data.ctrl[self.velocity_actuators] = desired
         self._mv_remaining_steps[active] -= 1
 
@@ -270,7 +305,8 @@ class MultiBottleCollection(BaseSwarmEnv):
                 for body in self.mujoco_bottle_ids
             ])
             self.known_bottles |= visible
-            available = visible & (self.carriers < 0) & ~self.delivered
+            available = (visible & (self.carriers < 0) & ~self.delivered
+                         & (self.waste_types == self.robot_types[robot]))
             # Robot carico: rientro alla stazione, sempre nota.
             # Robot vuoto: solo bottiglie libere attualmente visibili nei raggi.
             # Senza obiettivi visibili non viene assegnato un bonus di ricerca.
@@ -327,6 +363,8 @@ class MultiBottleCollection(BaseSwarmEnv):
         candidates = []
         for robot in np.flatnonzero(~loaded_at_start):
             for bottle in np.flatnonzero((self.carriers < 0) & ~self.delivered):
+                if self.waste_types[bottle] != self.robot_types[robot]:
+                    continue
                 gap = self._pickup_gap(robot, bottle)
                 if gap <= self.pickup_distance:
                     candidates.append((gap, int(robot), int(bottle)))
@@ -342,20 +380,25 @@ class MultiBottleCollection(BaseSwarmEnv):
                 pickups[self.robot_names[robot]] = bottle
         self._update_carried_bottles()
         mujoco.mj_forward(self.model, self.data)
-        success = bool(self.delivered.all())
-        # Penalità temporale uguale per tutti, come in multiblock_push_ray.
-        # Conta le bottiglie NON CONSEGNATE, incluse quelle trasportate.
-        # Si calcola dopo gli scarichi: con 4 bottiglie vale 0.1, 0.075,
-        # 0.05, 0.025, poi 0 al completamento. La sola raccolta non la riduce.
-        pending_count = int(np.count_nonzero(~self.delivered))
-        step_penalty = self.time_penalty * pending_count / self.num_bottles
+        collectible_delivered = self.delivered[self.collectible_waste]
+        success = bool(collectible_delivered.all())
 
-        # Ogni consegna paga +3 a ciascun robot, incluso chi ha consegnato.
-        # Più consegne nello stesso passo sommano i rispettivi bonus di squadra.
-        team_bonus = self.team_delivery_reward * len(deliveries)
+        # Penalità temporale uguale per tutti, come in multiblock_push_ray.
+        # Conta solo gli oggetti raccoglibili non consegnati, inclusi i carichi.
+        # I materiali senza un team sono distrattori e non prolungano il compito.
+        pending_count = int(np.count_nonzero(~collectible_delivered))
+        step_penalty = self.time_penalty * pending_count / len(collectible_delivered)
+
+
+        # Ogni consegna paga +3 solo ai robot specializzati nello stesso materiale.
+        delivered_types = self.waste_types[list(deliveries.values())]
+
+
         # -0.05 a ciascun robot in contatto con altri al momento della valutazione.
         # Si somma al costo temporale e si ripete se il contatto persiste.
         contact_penalties = self._robot_contact_penalties()
+
+
         # +10 raccolta e +10 consegna spettano solo al robot autore dell'evento.
         # I dizionari pickups/deliveries contengono solo gli eventi di questo passo:
         # tenere una bottiglia o restare alla stazione non ripaga quei bonus.
@@ -363,8 +406,9 @@ class MultiBottleCollection(BaseSwarmEnv):
         rewards = {
             name: (self.pickup_reward * (name in pickups)
                    + self.delivery_reward * (name in deliveries)
-                   + team_bonus - step_penalty - contact_penalties[name] + approach)
-            for name, approach in approach_rewards.items()
+                   + self.team_delivery_reward * np.count_nonzero(delivered_types == self.robot_types[robot])
+                   - step_penalty - contact_penalties[name] + approach_rewards[name])
+            for robot, name in enumerate(self.robot_names)
         }
         info = {
             'is_success': success, 'pickups': pickups, 'deliveries': deliveries,
@@ -373,7 +417,7 @@ class MultiBottleCollection(BaseSwarmEnv):
             'robot_contact_penalties': contact_penalties,
             'loads': self.loads.copy(), 'carriers': self.carriers.copy(),
             'delivered': self.delivered.copy(),
-            'delivery_fraction': float(self.delivered.mean()),
+            'delivery_fraction': float(collectible_delivered.mean()),
         }
         return rewards, success, False, info
 
@@ -414,12 +458,13 @@ class MultiBottleCollection(BaseSwarmEnv):
         self.robot_heights = {}
         self.bottle_radii_by_name = {}
         for i in range(num_robots):
-            body, radius, height = make_body('robot', i, self.robot_mass, position_limit=self.robot_position_limit)
+            body, radius, height = make_body('robot', i, self.robot_mass,
+                                             position_limit=self.robot_position_limit, material=self.robot_types[i])
             self.robot_radii[f'agrobot_{i}'] = radius
             self.robot_heights[f'agrobot_{i}'] = height
             xml += ET.tostring(body, encoding='unicode')
         for i in range(self.num_bottles):
-            body, radius, _ = make_body('bottle', i, self.bottle_mass)
+            body, radius, _ = make_body('bottle', i, self.bottle_mass, material=self.waste_types[i])
             self.bottle_radii_by_name[f'bottle_{i}'] = radius
             xml += ET.tostring(body, encoding='unicode')
 

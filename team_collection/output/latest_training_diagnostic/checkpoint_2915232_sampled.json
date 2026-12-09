@@ -1,0 +1,216 @@
+{
+  "model": "checkpoints/robot_PPO_bottle_collection_6a6b_ratio_1.0_clone_-1_plastic_paper_other_12x12_continued_2/rl_model_2915232_steps.zip",
+  "steps": 2915232,
+  "episodes": [
+    {
+      "seed": 101,
+      "steps": 1918,
+      "success": true,
+      "success_at_2000": true,
+      "delivered_by_material": [
+        2,
+        2,
+        2
+      ],
+      "picked_at": [
+        1231,
+        810,
+        300,
+        1708,
+        1423,
+        189
+      ],
+      "delivered_at": [
+        1395,
+        956,
+        457,
+        1918,
+        1600,
+        336
+      ],
+      "first_own_seen": [
+        1062,
+        701,
+        203,
+        1597,
+        1332,
+        86
+      ]
+    },
+    {
+      "seed": 202,
+      "steps": 1043,
+      "success": true,
+      "success_at_2000": true,
+      "delivered_by_material": [
+        2,
+        2,
+        2
+      ],
+      "picked_at": [
+        253,
+        339,
+        409,
+        888,
+        786,
+        224
+      ],
+      "delivered_at": [
+        418,
+        492,
+        695,
+        1043,
+        982,
+        387
+      ],
+      "first_own_seen": [
+        145,
+        247,
+        321,
+        786,
+        687,
+        129
+      ]
+    },
+    {
+      "seed": 303,
+      "steps": 2503,
+      "success": true,
+      "success_at_2000": false,
+      "delivered_by_material": [
+        2,
+        2,
+        2
+      ],
+      "picked_at": [
+        2337,
+        2133,
+        1170,
+        1786,
+        629,
+        1486
+      ],
+      "delivered_at": [
+        2503,
+        2293,
+        1344,
+        1948,
+        787,
+        1672
+      ],
+      "first_own_seen": [
+        2062,
+        2001,
+        1052,
+        1140,
+        533,
+        1373
+      ]
+    },
+    {
+      "seed": 404,
+      "steps": 2144,
+      "success": true,
+      "success_at_2000": false,
+      "delivered_by_material": [
+        2,
+        2,
+        2
+      ],
+      "picked_at": [
+        1596,
+        1987,
+        817,
+        237,
+        1097,
+        547
+      ],
+      "delivered_at": [
+        1745,
+        2144,
+        959,
+        389,
+        1280,
+        709
+      ],
+      "first_own_seen": [
+        1499,
+        1882,
+        48,
+        124,
+        523,
+        444
+      ]
+    },
+    {
+      "seed": 505,
+      "steps": 1554,
+      "success": true,
+      "success_at_2000": true,
+      "delivered_by_material": [
+        2,
+        2,
+        2
+      ],
+      "picked_at": [
+        261,
+        141,
+        851,
+        131,
+        288,
+        1387
+      ],
+      "delivered_at": [
+        444,
+        409,
+        1015,
+        295,
+        472,
+        1554
+      ],
+      "first_own_seen": [
+        158,
+        35,
+        26,
+        37,
+        207,
+        74
+      ]
+    },
+    {
+      "seed": 606,
+      "steps": 2166,
+      "success": true,
+      "success_at_2000": false,
+      "delivered_by_material": [
+        2,
+        2,
+        2
+      ],
+      "picked_at": [
+        2015,
+        283,
+        1015,
+        394,
+        416,
+        427
+      ],
+      "delivered_at": [
+        2166,
+        447,
+        1176,
+        539,
+        607,
+        618
+      ],
+      "first_own_seen": [
+        1881,
+        188,
+        920,
+        305,
+        207,
+        319
+      ]
+    }
+  ]
+}

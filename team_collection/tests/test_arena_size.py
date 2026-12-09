@@ -12,7 +12,7 @@ class ArenaSizeTest(unittest.TestCase):
         for seed in range(3):
             obs, _ = env.reset(seed=seed)
             for name, sensor in env.robot_sensors.items():
-                self.assertEqual(obs[name].shape, (67,))
+                self.assertEqual(obs[name].shape, (70,))
                 self.assertTrue(env.agents[name].observation_space.contains(obs[name]))
                 position = env.data.qpos[sensor.qpos_indices]
                 self.assertLessEqual(np.linalg.norm(position) + env.robot_radii[name], 5.25 + 1e-9)

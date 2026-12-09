@@ -1,0 +1,7 @@
+<!-- A cardboard parcel; the same primitives are used for rendering and collision. -->
+<body name="visual_cardboard_{i}">
+  <geom name="visual_cardboard_{i}_box" type="box" size="0.22 0.12 0.09" rgba="0.62 0.40 0.20 1" />
+  <geom name="visual_cardboard_{i}_tape_top" type="box" pos="0 0 0.091" size="0.035 0.12 0.001" rgba="0.82 0.67 0.43 1" />
+  <geom name="visual_cardboard_{i}_tape_front" type="box" pos="0 -0.121 0" size="0.035 0.001 0.09" rgba="0.82 0.67 0.43 1" />
+  <geom name="visual_cardboard_{i}_tape_back" type="box" pos="0 0.121 0" size="0.035 0.001 0.09" rgba="0.82 0.67 0.43 1" />
+</body>

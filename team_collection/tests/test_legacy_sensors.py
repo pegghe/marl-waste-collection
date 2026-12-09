@@ -39,7 +39,7 @@ class LegacySensorsTest(unittest.TestCase):
         np.testing.assert_array_equal(rays[:, 1:6], 0)
         np.testing.assert_array_equal(rays[:, 6], 1)
         self.assertTrue(self.env.agents['agrobot_0'].observation_space.contains(obs))
-        self.assertEqual(obs.shape, (67,))
+        self.assertEqual(obs.shape, (70,))
 
     def test_arena_boundaries_are_obstacles_in_all_four_directions(self):
         e = self.env

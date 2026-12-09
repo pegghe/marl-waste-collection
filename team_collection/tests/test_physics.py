@@ -69,6 +69,26 @@ class PhysicsTest(unittest.TestCase):
             env.model.geom_conaffinity[bottles] = 0
             env.reset(seed=0)
 
+    def test_cardboard_has_box_geometry_and_its_robots_are_blue(self):
+        env = self.make_env(num_agents=4, num_bottles=4,
+                            robot_types=[1, 0, 1, 0], waste_types=[0, 1, 0, 1])
+        for seed in (0, 1):
+            env.reset(seed=seed)
+            for robot, material in enumerate(env.robot_types):
+                color = [.10, .35, .95, 1] if material == 1 else [.96, .70, .04, 1]
+                for part in ('torso', 'head', 'front_left_upper', 'rear_right_upper'):
+                    np.testing.assert_allclose(env.model.geom(f'visual_{robot}_dog_{part}').rgba, color)
+            for waste, body in enumerate(env.mujoco_bottle_ids):
+                ids = env.bottle_geom_ids[body]
+                self.assertAlmostEqual(env.model.body_mass[body], env.bottle_mass)
+                self.assertTrue(np.all(env.model.geom_contype[ids] == 8))
+                self.assertTrue(np.all(env.model.geom_conaffinity[ids] == 9))
+                self.assertTrue(np.all(env.ray_geom_types[ids] == env.waste_types[waste]))
+                if env.waste_types[waste] == 1:
+                    self.assertTrue(np.all(env.model.geom_type[ids] == mujoco.mjtGeom.mjGEOM_BOX))
+                else:
+                    self.assertNotIn(mujoco.mjtGeom.mjGEOM_BOX, env.model.geom_type[ids])
+
     def test_legs_ignore_other_robot_legs_but_collide_with_body(self):
         env = self.make_env(num_agents=2)
         first, second = [env.robot_geom_ids[name] for name in env.robot_names]

@@ -1,0 +1,956 @@
+{
+  "training": {
+    "latest": {
+      "log": "logs/robot_PPO_bottle_collection_6a6b_ratio_1.0_clone_-1_plastic_paper_other_12x12_continued_2_0",
+      "series": {
+        "rollout/ep_success_mean": {
+          "first_step": 2027520,
+          "first": 1.0,
+          "last_step": 4018176,
+          "last": 0.6899999976158142
+        },
+        "rollout/ep_len_mean": {
+          "first_step": 2027520,
+          "first": 1886.3599853515625,
+          "last_step": 4018176,
+          "last": 1696.760009765625
+        },
+        "rollout/ep_rew_mean": {
+          "first_step": 2027520,
+          "first": 7.952285289764404,
+          "last_step": 4018176,
+          "last": 16.900907516479492
+        },
+        "rollout/success_rate": {
+          "first_step": 2027520,
+          "first": 0.23999999463558197,
+          "last_step": 4018176,
+          "last": 0.6600000262260437
+        },
+        "train/std": {
+          "first_step": 2039808,
+          "first": 0.310236394405365,
+          "last_step": 4018176,
+          "last": 0.09780547767877579
+        },
+        "train/entropy_loss": {
+          "first_step": 2039808,
+          "first": -0.5054900050163269,
+          "last_step": 4018176,
+          "last": 1.8129621744155884
+        },
+        "train/approx_kl": {
+          "first_step": 2039808,
+          "first": 0.009517915546894073,
+          "last_step": 4018176,
+          "last": 0.019999910145998
+        },
+        "train/explained_variance": {
+          "first_step": 2039808,
+          "first": 0.9337817430496216,
+          "last_step": 4018176,
+          "last": 0.9595592021942139
+        }
+      }
+    },
+    "previous": {
+      "log": "logs/robot_PPO_bottle_collection_6a6b_ratio_1.0_clone_-1_plastic_paper_other_12x12_continued_0",
+      "series": {
+        "rollout/ep_success_mean": {
+          "first_step": 1019904,
+          "first": 0.0,
+          "last_step": 2015232,
+          "last": 0.0470588244497776
+        },
+        "rollout/ep_len_mean": {
+          "first_step": 1019904,
+          "first": 2000.0,
+          "last_step": 2015232,
+          "last": 1899.02001953125
+        },
+        "rollout/ep_rew_mean": {
+          "first_step": 1019904,
+          "first": -9.393346786499023,
+          "last_step": 2015232,
+          "last": 6.875138759613037
+        },
+        "rollout/success_rate": {
+          "first_step": 1019904,
+          "first": 0.0,
+          "last_step": 2015232,
+          "last": 0.18000000715255737
+        },
+        "train/std": {
+          "first_step": 1032192,
+          "first": 0.6385733485221863,
+          "last_step": 2015232,
+          "last": 0.31791383028030396
+        },
+        "train/entropy_loss": {
+          "first_step": 1032192,
+          "first": -1.927331566810608,
+          "last_step": 2015232,
+          "last": -0.5468739867210388
+        },
+        "train/approx_kl": {
+          "first_step": 1032192,
+          "first": 0.0072348834946751595,
+          "last_step": 2015232,
+          "last": 0.01005820743739605
+        },
+        "train/explained_variance": {
+          "first_step": 1032192,
+          "first": 0.4875233769416809,
+          "last_step": 2015232,
+          "last": 0.9285492897033691
+        }
+      }
+    },
+    "initial": {
+      "log": "logs/robot_PPO_bottle_collection_6a6b_ratio_1.0_clone_-1_plastic_paper_other_12x12_visible_from_zero_1",
+      "series": {
+        "rollout/ep_success_mean": {
+          "first_step": 12288,
+          "first": 0.0,
+          "last_step": 1007616,
+          "last": 0.0
+        },
+        "rollout/ep_len_mean": {
+          "first_step": 12288,
+          "first": 2000.0,
+          "last_step": 1007616,
+          "last": 2000.0
+        },
+        "rollout/ep_rew_mean": {
+          "first_step": 12288,
+          "first": -20.026039123535156,
+          "last_step": 1007616,
+          "last": -8.388362884521484
+        },
+        "rollout/success_rate": {
+          "first_step": 12288,
+          "first": 0.0,
+          "last_step": 1007616,
+          "last": 0.0
+        },
+        "train/std": {
+          "first_step": 24576,
+          "first": 1.010087251663208,
+          "last_step": 1007616,
+          "last": 0.6419004201889038
+        },
+        "train/entropy_loss": {
+          "first_step": 24576,
+          "first": -2.8451449871063232,
+          "last_step": 1007616,
+          "last": -1.9497562646865845
+        },
+        "train/approx_kl": {
+          "first_step": 24576,
+          "first": 0.002848642412573099,
+          "last_step": 1007616,
+          "last": 0.0068026091903448105
+        },
+        "train/explained_variance": {
+          "first_step": 24576,
+          "first": 0.4871659278869629,
+          "last_step": 1007616,
+          "last": 0.9487062692642212
+        }
+      }
+    }
+  },
+  "evaluation": {
+    "latest_sampled": {
+      "episodes": 6,
+      "protocol": {
+        "arena_size": 12,
+        "ray_length": 2.5,
+        "max_steps": 3000,
+        "hidden_spawn": true,
+        "seeds": [
+          101,
+          202,
+          303,
+          404,
+          505,
+          606
+        ],
+        "deterministic": false
+      },
+      "model": "policies/model_bottle_collection_PPO_6a6b_ratio_1.0_clone_-1_plastic_paper_other_12x12_continued_2",
+      "timesteps": 4018176,
+      "action_std": [
+        0.09472277760505676,
+        0.09805826842784882
+      ],
+      "success_at_2000": 3,
+      "success_at_3000": 5,
+      "delivered_by_material": [
+        11,
+        12,
+        12
+      ],
+      "deliveries": 35,
+      "collected": 35,
+      "pickup_to_delivery_min_mean_max": [
+        137,
+        172.4857142857143,
+        284
+      ],
+      "per_seed": [
+        {
+          "seed": 101,
+          "steps": 3000,
+          "success": false,
+          "success_at_2000": false,
+          "delivered_by_material": [
+            1,
+            2,
+            2
+          ],
+          "first_own_seen": [
+            448,
+            -1,
+            796,
+            34,
+            915,
+            172
+          ],
+          "picked_at": [
+            530,
+            -1,
+            1355,
+            130,
+            1595,
+            286
+          ],
+          "delivered_at": [
+            700,
+            -1,
+            1519,
+            414,
+            1749,
+            461
+          ]
+        },
+        {
+          "seed": 202,
+          "steps": 1795,
+          "success": true,
+          "success_at_2000": true,
+          "delivered_by_material": [
+            2,
+            2,
+            2
+          ],
+          "first_own_seen": [
+            353,
+            88,
+            212,
+            852,
+            1492,
+            247
+          ],
+          "picked_at": [
+            480,
+            179,
+            318,
+            1000,
+            1600,
+            428
+          ],
+          "delivered_at": [
+            679,
+            328,
+            485,
+            1161,
+            1795,
+            612
+          ]
+        },
+        {
+          "seed": 303,
+          "steps": 2555,
+          "success": true,
+          "success_at_2000": false,
+          "delivered_by_material": [
+            2,
+            2,
+            2
+          ],
+          "first_own_seen": [
+            1140,
+            1058,
+            1303,
+            1355,
+            531,
+            1466
+          ],
+          "picked_at": [
+            2392,
+            1154,
+            1406,
+            1617,
+            654,
+            1567
+          ],
+          "delivered_at": [
+            2555,
+            1315,
+            1576,
+            1781,
+            817,
+            1760
+          ]
+        },
+        {
+          "seed": 404,
+          "steps": 2828,
+          "success": true,
+          "success_at_2000": false,
+          "delivered_by_material": [
+            2,
+            2,
+            2
+          ],
+          "first_own_seen": [
+            2576,
+            1345,
+            43,
+            187,
+            1017,
+            297
+          ],
+          "picked_at": [
+            2682,
+            1515,
+            1695,
+            287,
+            1825,
+            1027
+          ],
+          "delivered_at": [
+            2828,
+            1671,
+            1832,
+            453,
+            2004,
+            1192
+          ]
+        },
+        {
+          "seed": 505,
+          "steps": 810,
+          "success": true,
+          "success_at_2000": true,
+          "delivered_by_material": [
+            2,
+            2,
+            2
+          ],
+          "first_own_seen": [
+            262,
+            65,
+            30,
+            38,
+            201,
+            85
+          ],
+          "picked_at": [
+            381,
+            130,
+            644,
+            135,
+            292,
+            368
+          ],
+          "delivered_at": [
+            561,
+            294,
+            810,
+            297,
+            469,
+            587
+          ]
+        },
+        {
+          "seed": 606,
+          "steps": 1037,
+          "success": true,
+          "success_at_2000": true,
+          "delivered_by_material": [
+            2,
+            2,
+            2
+          ],
+          "first_own_seen": [
+            699,
+            316,
+            773,
+            326,
+            328,
+            335
+          ],
+          "picked_at": [
+            787,
+            411,
+            879,
+            422,
+            750,
+            461
+          ],
+          "delivered_at": [
+            942,
+            578,
+            1037,
+            566,
+            922,
+            669
+          ]
+        }
+      ]
+    },
+    "previous_sampled": {
+      "episodes": 6,
+      "protocol": {
+        "arena_size": 12,
+        "ray_length": 2.5,
+        "max_steps": 3000,
+        "hidden_spawn": true,
+        "seeds": [
+          101,
+          202,
+          303,
+          404,
+          505,
+          606
+        ],
+        "deterministic": false
+      },
+      "model": "policies/model_bottle_collection_PPO_6a6b_ratio_1.0_clone_-1_plastic_paper_other_12x12_continued",
+      "timesteps": 2015232,
+      "action_std": [
+        0.3238973617553711,
+        0.30443134903907776
+      ],
+      "success_at_2000": 0,
+      "success_at_3000": 0,
+      "delivered_by_material": [
+        8,
+        9,
+        5
+      ],
+      "deliveries": 22,
+      "collected": 22,
+      "pickup_to_delivery_min_mean_max": [
+        144,
+        166.9090909090909,
+        202
+      ],
+      "per_seed": [
+        {
+          "seed": 101,
+          "steps": 3000,
+          "success": false,
+          "success_at_2000": false,
+          "delivered_by_material": [
+            2,
+            2,
+            1
+          ],
+          "first_own_seen": [
+            2169,
+            234,
+            598,
+            443,
+            2290,
+            240
+          ],
+          "picked_at": [
+            2321,
+            362,
+            681,
+            548,
+            -1,
+            1595
+          ],
+          "delivered_at": [
+            2489,
+            511,
+            883,
+            725,
+            -1,
+            1772
+          ]
+        },
+        {
+          "seed": 202,
+          "steps": 3000,
+          "success": false,
+          "success_at_2000": false,
+          "delivered_by_material": [
+            1,
+            2,
+            1
+          ],
+          "first_own_seen": [
+            138,
+            -1,
+            1247,
+            50,
+            -1,
+            159
+          ],
+          "picked_at": [
+            247,
+            -1,
+            1355,
+            155,
+            -1,
+            682
+          ],
+          "delivered_at": [
+            414,
+            -1,
+            1520,
+            307,
+            -1,
+            856
+          ]
+        },
+        {
+          "seed": 303,
+          "steps": 3000,
+          "success": false,
+          "success_at_2000": false,
+          "delivered_by_material": [
+            1,
+            1,
+            1
+          ],
+          "first_own_seen": [
+            1107,
+            1032,
+            399,
+            300,
+            445,
+            257
+          ],
+          "picked_at": [
+            -1,
+            1136,
+            -1,
+            398,
+            550,
+            -1
+          ],
+          "delivered_at": [
+            -1,
+            1301,
+            -1,
+            561,
+            727,
+            -1
+          ]
+        },
+        {
+          "seed": 404,
+          "steps": 3000,
+          "success": false,
+          "success_at_2000": false,
+          "delivered_by_material": [
+            0,
+            1,
+            0
+          ],
+          "first_own_seen": [
+            -1,
+            -1,
+            64,
+            -1,
+            307,
+            -1
+          ],
+          "picked_at": [
+            -1,
+            -1,
+            162,
+            -1,
+            -1,
+            -1
+          ],
+          "delivered_at": [
+            -1,
+            -1,
+            318,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        {
+          "seed": 505,
+          "steps": 3000,
+          "success": false,
+          "success_at_2000": false,
+          "delivered_by_material": [
+            2,
+            1,
+            1
+          ],
+          "first_own_seen": [
+            62,
+            33,
+            30,
+            51,
+            2355,
+            22
+          ],
+          "picked_at": [
+            169,
+            158,
+            150,
+            -1,
+            -1,
+            483
+          ],
+          "delivered_at": [
+            326,
+            327,
+            328,
+            -1,
+            -1,
+            658
+          ]
+        },
+        {
+          "seed": 606,
+          "steps": 3000,
+          "success": false,
+          "success_at_2000": false,
+          "delivered_by_material": [
+            2,
+            2,
+            1
+          ],
+          "first_own_seen": [
+            234,
+            651,
+            148,
+            559,
+            -1,
+            27
+          ],
+          "picked_at": [
+            399,
+            755,
+            243,
+            678,
+            -1,
+            162
+          ],
+          "delivered_at": [
+            555,
+            919,
+            412,
+            822,
+            -1,
+            330
+          ]
+        }
+      ]
+    },
+    "latest_deterministic": {
+      "episodes": 6,
+      "protocol": {
+        "arena_size": 12,
+        "ray_length": 2.5,
+        "max_steps": 3000,
+        "hidden_spawn": true,
+        "seeds": [
+          101,
+          202,
+          303,
+          404,
+          505,
+          606
+        ],
+        "deterministic": true
+      },
+      "model": "policies/model_bottle_collection_PPO_6a6b_ratio_1.0_clone_-1_plastic_paper_other_12x12_continued_2",
+      "timesteps": 4018176,
+      "action_std": [
+        0.09472277760505676,
+        0.09805826842784882
+      ],
+      "success_at_2000": 2,
+      "success_at_3000": 2,
+      "delivered_by_material": [
+        8,
+        12,
+        10
+      ],
+      "deliveries": 30,
+      "collected": 30,
+      "pickup_to_delivery_min_mean_max": [
+        139,
+        171.46666666666667,
+        301
+      ],
+      "per_seed": [
+        {
+          "seed": 101,
+          "steps": 3000,
+          "success": false,
+          "success_at_2000": false,
+          "delivered_by_material": [
+            1,
+            2,
+            2
+          ],
+          "first_own_seen": [
+            -1,
+            270,
+            684,
+            31,
+            759,
+            330
+          ],
+          "picked_at": [
+            -1,
+            378,
+            770,
+            131,
+            857,
+            413
+          ],
+          "delivered_at": [
+            -1,
+            523,
+            939,
+            332,
+            1022,
+            588
+          ]
+        },
+        {
+          "seed": 202,
+          "steps": 1718,
+          "success": true,
+          "success_at_2000": true,
+          "delivered_by_material": [
+            2,
+            2,
+            2
+          ],
+          "first_own_seen": [
+            886,
+            1463,
+            145,
+            979,
+            749,
+            145
+          ],
+          "picked_at": [
+            981,
+            1569,
+            245,
+            1055,
+            835,
+            222
+          ],
+          "delivered_at": [
+            1141,
+            1718,
+            415,
+            1214,
+            1015,
+            394
+          ]
+        },
+        {
+          "seed": 303,
+          "steps": 3000,
+          "success": false,
+          "success_at_2000": false,
+          "delivered_by_material": [
+            0,
+            2,
+            2
+          ],
+          "first_own_seen": [
+            -1,
+            -1,
+            502,
+            563,
+            534,
+            2271
+          ],
+          "picked_at": [
+            -1,
+            -1,
+            617,
+            1217,
+            640,
+            2387
+          ],
+          "delivered_at": [
+            -1,
+            -1,
+            787,
+            1372,
+            804,
+            2574
+          ]
+        },
+        {
+          "seed": 404,
+          "steps": 3000,
+          "success": false,
+          "success_at_2000": false,
+          "delivered_by_material": [
+            1,
+            2,
+            1
+          ],
+          "first_own_seen": [
+            2959,
+            951,
+            47,
+            248,
+            1469,
+            1363
+          ],
+          "picked_at": [
+            -1,
+            1080,
+            1180,
+            328,
+            -1,
+            1468
+          ],
+          "delivered_at": [
+            -1,
+            1229,
+            1319,
+            500,
+            -1,
+            1634
+          ]
+        },
+        {
+          "seed": 505,
+          "steps": 1342,
+          "success": true,
+          "success_at_2000": true,
+          "delivered_by_material": [
+            2,
+            2,
+            2
+          ],
+          "first_own_seen": [
+            188,
+            51,
+            31,
+            52,
+            248,
+            123
+          ],
+          "picked_at": [
+            309,
+            147,
+            720,
+            142,
+            290,
+            1184
+          ],
+          "delivered_at": [
+            475,
+            314,
+            883,
+            302,
+            477,
+            1342
+          ]
+        },
+        {
+          "seed": 606,
+          "steps": 3000,
+          "success": false,
+          "success_at_2000": false,
+          "delivered_by_material": [
+            2,
+            2,
+            1
+          ],
+          "first_own_seen": [
+            234,
+            191,
+            948,
+            303,
+            731,
+            335
+          ],
+          "picked_at": [
+            325,
+            252,
+            1027,
+            398,
+            810,
+            -1
+          ],
+          "delivered_at": [
+            626,
+            434,
+            1188,
+            558,
+            1002,
+            -1
+          ]
+        }
+      ]
+    }
+  },
+  "choice_probe": {
+    "protocol": {
+      "deterministic": true,
+      "horizon": 160,
+      "reach_radius": 0.8,
+      "identical_bottle_geometry": true,
+      "other_robots": false,
+      "own_remaining": 2,
+      "distance_from": "head sensor",
+      "target_angles_degrees": [
+        -30,
+        30
+      ]
+    },
+    "counts": [
+      {
+        "material": 0,
+        "own": 14,
+        "wrong": 9,
+        "neither": 1
+      },
+      {
+        "material": 1,
+        "own": 12,
+        "wrong": 12,
+        "neither": 0
+      },
+      {
+        "material": 2,
+        "own": 9,
+        "wrong": 10,
+        "neither": 5
+      }
+    ]
+  },
+  "environment_sha256": {
+    "experiment.py": "01410cf9946f3a61af99db7c1fbde40bf91bb05f9786a4f5f846409afa275409",
+    "masb3_experiments/envs/multibottle_collection_v0.py": "6e9b308be99f7c0594229684f20e06dd92355db6636c2c386ecffd993d5ede86",
+    "masb3_experiments/envs/robot_sensors.py": "9be976d3d80e9d751dfd3bb1335a76f58b13ae96004a84996611cbd840fa21ee",
+    "masb3/utils.py": "f9d490e2f9a0b08d25ae6410179da67d609cf6e0596bf75f585c387552e9c926"
+  }
+}

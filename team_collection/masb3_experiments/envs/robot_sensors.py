@@ -7,7 +7,7 @@ from masb3_experiments.envs.raycast import Raycaster
 
 class RobotSensors:
     ray_count = 9
-    ray_length = 2.0
+    ray_length = 3
     categories = ('plastic', 'cardboard', 'residual', 'obstacle', 'robot', 'none')
 
     def __init__(self, env, index):
@@ -53,14 +53,18 @@ class RobotSensors:
         return np.asarray(vector) @ frame
 
     def get_observation(self):
-        """Station offset, global uncollected count, own load flag, then rays."""
+        """Station offset, matching free waste count, load, material one-hot, rays."""
         station = self.local_xy(
             self.env.data.xpos[self.env.target_id, :2]
             - self.env.data.xpos[self.body_id, :2]
         ) / self.env.arena_half_size
-        remaining = np.count_nonzero((self.env.carriers < 0) & ~self.env.delivered)
+        material = self.env.robot_types[self.index]
+        remaining = np.count_nonzero((self.env.carriers < 0) & ~self.env.delivered
+                                     & (self.env.waste_types == material))
         loaded = float(self.env.loads[self.index] >= 0)
-        return np.concatenate((station, [remaining, loaded], self.get_ray_observation().ravel())).astype(np.float32)
+        one_hot = (np.arange(3) == material)
+        return np.concatenate((station, [remaining, loaded], one_hot,
+                               self.get_ray_observation().ravel())).astype(np.float32)
 
     def render_rays(self, viewer):
         self.raycaster.render_rays(self.body_id, self.ray_length, viewer, (1, 0.8, 0.05, 1))

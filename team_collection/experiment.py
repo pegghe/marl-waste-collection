@@ -40,6 +40,12 @@ if __name__ == "__main__":
     parser.add_argument("--episodes", type=int, default=10, help="Number of evaluation episodes (default: 10).")
 
     parser.add_argument("--arena-size", type=float, default=8.0, help="Square arena side in meters, at least 8 (e.g. 14 for 14x14).")
+    parser.add_argument("--allow-visible-waste-at-spawn", action="store_true",
+                        help="Allow waste to start within ray range while keeping it spaced apart.")
+    parser.add_argument("--robot-types", type=int, nargs='+', choices=[0, 1, 2],
+                        help="One material per robot: 0=plastic, 1=cardboard, 2=residual. Default: all plastic.")
+    parser.add_argument("--waste-types", type=int, nargs='+', choices=[0, 1, 2],
+                        help="One material per waste item, using the same IDs. Default: all plastic.")
 
     args = parser.parse_args()
     if not math.isfinite(args.arena_size) or args.arena_size < 8:
@@ -98,7 +104,10 @@ if __name__ == "__main__":
 
     env_params = {'num_agents': num_robots,
                   'arena_size': args.arena_size,
+                  'allow_visible_waste_at_spawn': args.allow_visible_waste_at_spawn,
                   'num_bottles': num_bottles,
+                  'robot_types': args.robot_types,
+                  'waste_types': args.waste_types,
                   'agent_speed': 0.15,
                   'nrays': nrays,
                   'span_angle_degrees': span_angle_degrees,

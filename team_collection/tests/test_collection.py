@@ -9,8 +9,8 @@ from masb3_experiments.envs.multibottle_collection_v0 import MultiBottleCollecti
 
 
 class CollectionTest(unittest.TestCase):
-    def make_env(self, agents=1, bottles=1):
-        env = MultiBottleCollection(num_agents=agents, num_bottles=bottles, seed=0)
+    def make_env(self, agents=1, bottles=1, **kwargs):
+        env = MultiBottleCollection(num_agents=agents, num_bottles=bottles, seed=0, **kwargs)
         self.addCleanup(env.close)
         env.reset(seed=0)
         return env
@@ -57,12 +57,143 @@ class CollectionTest(unittest.TestCase):
             self.assertEqual(len(observations), agents)
             self.assertEqual(len(env.mujoco_bottle_ids), bottles)
             for name, obs in observations.items():
-                self.assertEqual(obs.shape, (67,))
+                self.assertEqual(obs.shape, (70,))
                 self.assertEqual(obs.dtype, np.float32)
                 self.assertTrue(env.agents[name].observation_space.contains(obs))
                 self.assertEqual(obs[2], bottles)
                 self.assertEqual(obs[3], 0)
-                np.testing.assert_array_equal(obs[4:], env.robot_sensors[name].get_ray_observation().ravel())
+                np.testing.assert_array_equal(obs[4:7], [1, 0, 0])
+                np.testing.assert_array_equal(obs[7:], env.robot_sensors[name].get_ray_observation().ravel())
+
+    def test_material_one_hot_counts_and_ray_categories(self):
+        env = self.make_env(agents=3, bottles=4, robot_types=[0, 1, 2], waste_types=[0, 1, 1, 2])
+        self.place(env, [[-2, -2, 0], [0, -2, 0], [2, -2, 0]],
+                   [[-1, -2], [1, -2], [2, 2], [3, -2]])
+        for material, name in enumerate(env.robot_names):
+            obs = env.get_observation(name)
+            self.assertEqual(obs.shape, (70,))
+            self.assertTrue(env.agents[name].observation_space.contains(obs))
+            self.assertEqual(obs[2], [1, 2, 1][material])
+            np.testing.assert_array_equal(obs[4:7], np.eye(3)[material])
+            self.assertEqual(env.robot_sensors[name].ray_types[4], material)
+            self.assertEqual(obs[7:].reshape(9, 7)[4, 1 + material], 1)
+        env.reset(seed=0)
+        for material, name in enumerate(env.robot_names):
+            obs = env.get_observation(name)
+            self.assertEqual(obs[2], [1, 2, 1][material])
+            np.testing.assert_array_equal(obs[4:7], np.eye(3)[material])
+
+    def test_pickup_counts_and_delivery_bonus_are_specific_to_material(self):
+        env = self.make_env(agents=3, bottles=2, robot_types=[0, 1, 1], waste_types=[1, 0])
+        # A plastic robot within pickup distance must leave cardboard untouched.
+        self.place(env, [[-1, 0, 0], [2, -2, 0], [-2, 2, 0]], [[-.6, .17], [2, 2]])
+        rewards, _, _, info = env.evaluate_env_state()
+        self.assertEqual(info['pickups'], {})
+        np.testing.assert_array_equal(env.loads, -1)
+        self.assertEqual(rewards, dict.fromkeys(env.agents, -env.time_penalty))
+
+        # A cardboard robot can collect it; only its team's counter decreases.
+        self.place(env, [[2, -2, 0], [-1, 0, 0], [-2, 2, 0]], [])
+        rewards, _, _, info = env.evaluate_env_state()
+        self.assertEqual(info['pickups'], {'agrobot_1': 0})
+        self.assertAlmostEqual(rewards['agrobot_1'], env.pickup_reward - env.time_penalty)
+        self.assertEqual([obs[2] for obs in env.get_observations().values()], [1, 0, 0])
+        self.assertEqual(env.get_observation('agrobot_1')[3], 1)
+
+        self.place(env, [[2, -2, 0], [0, 0, 0], [-2, 2, 0]], [])
+        rewards, done, _, info = env.evaluate_env_state()
+        self.assertFalse(done)  # Plastic still needs delivery.
+        self.assertEqual(info['deliveries'], {'agrobot_1': 0})
+        self.assertAlmostEqual(rewards['agrobot_0'], -env.time_penalty / 2)
+        self.assertAlmostEqual(rewards['agrobot_1'], env.delivery_reward + env.team_delivery_reward - env.time_penalty / 2)
+        self.assertAlmostEqual(rewards['agrobot_2'], env.team_delivery_reward - env.time_penalty / 2)
+        self.assertEqual([obs[2] for obs in env.get_observations().values()], [1, 0, 0])
+        rewards, _, _, info = env.evaluate_env_state()
+        self.assertEqual(info['deliveries'], {})
+        self.assertEqual(rewards, dict.fromkeys(env.agents, -env.time_penalty / 2))
+        env.reset(seed=0)
+        self.assertEqual([obs[2] for obs in env.get_observations().values()], [1, 1, 1])
+
+    def test_progress_reward_ignores_visible_waste_of_other_materials(self):
+        env = self.make_env(agents=2, robot_types=[0, 1], waste_types=[1])
+        for robot in (0, 1):
+            with self.subTest(robot=robot):
+                poses = [[-2, 2, 0], [-2, 2, 0]]
+                poses[robot] = [-1.5, 0, 0]
+                self.place(env, poses, [[0, 0]])
+                sensor = env.robot_sensors[env.robot_names[robot]]
+                env.data.qpos[sensor.qpos_indices[0]] += .1
+                mujoco.mj_forward(env.model, env.data)
+                rewards = env._approach_rewards()
+                self.assertIn(1, sensor.ray_types)
+                self.assertAlmostEqual(rewards[env.robot_names[robot]], .1 if robot == 1 else 0)
+
+    def test_all_materials_must_be_delivered_and_simultaneous_bonuses_stay_separate(self):
+        env = self.make_env(agents=3, bottles=3, robot_types=[0, 1, 2], waste_types=[0, 1, 2])
+        self.place(env, [[-2, -2, 0], [-2, 0, 0], [-2, 2, 0]],
+                   [[-1.6, -1.83], [-1.6, .17], [-1.6, 2.17]])
+        _, done, _, info = env.evaluate_env_state()
+        self.assertFalse(done)
+        self.assertEqual(len(info['pickups']), 3)
+        self.place(env, [[0, -.25, 0], [0, 0, 0], [0, .25, 0]], [])
+        rewards, done, _, info = env.evaluate_env_state()
+        self.assertTrue(done)
+        self.assertEqual(len(info['deliveries']), 3)
+        for name in env.robot_names:
+            self.assertAlmostEqual(rewards[name] + info['robot_contact_penalties'][name],
+                                   env.delivery_reward + env.team_delivery_reward)
+
+    def test_invalid_material_configurations(self):
+        for params in ({'robot_types': [0]}, {'waste_types': [0, 1]},
+                       {'robot_types': [0, 3]}, {'waste_types': [-1]},
+                       {'waste_types': [1.5]}, {'waste_types': [1]}):
+            with self.subTest(params=params), self.assertRaises(ValueError):
+                MultiBottleCollection(num_agents=2, num_bottles=1, **params)
+
+    def test_single_team_finishes_without_collecting_distractors(self):
+        for material in range(3):
+            with self.subTest(material=material):
+                env = self.make_env(agents=2, bottles=4, robot_types=[material, material],
+                                    waste_types=[material, material, (material + 1) % 3, (material + 2) % 3])
+                self.place(env, [[-1, 0, 0], [2, -2, 0]],
+                           [[-2, 2], [2, 2], [-.6, .17], [-2, -2]])
+                self.assertLessEqual(env._pickup_gap(0, 2), env.pickup_distance)
+                rewards, done, _, info = env.evaluate_env_state()
+                self.assertFalse(done)
+                self.assertEqual(info['pickups'], {})
+                self.assertEqual(rewards, dict.fromkeys(env.agents, -env.time_penalty))
+                self.assertEqual([obs[2] for obs in env.get_observations().values()], [2, 2])
+
+                self.place(env, [[-1, 0, 0], [2, -2, 0]],
+                           [[-.6, .17], [2, 2], [-2, 2], [-2, -2]])
+                _, done, _, info = env.evaluate_env_state()
+                self.assertEqual(info['pickups'], {'agrobot_0': 0})
+                self.assertFalse(done)
+                self.assertEqual(info['delivery_fraction'], 0)
+                self.assertAlmostEqual(info['step_penalty'], env.time_penalty)
+                self.assertEqual([obs[2] for obs in env.get_observations().values()], [1, 1])
+
+                self.place(env, [[0, 0, 0], [2, -2, 0]], [])
+                _, done, _, info = env.evaluate_env_state()
+                self.assertFalse(done)
+                self.assertEqual(info['delivery_fraction'], .5)
+                self.assertAlmostEqual(info['step_penalty'], env.time_penalty / 2)
+
+                self.place(env, [[1, 0, 0], [2, -2, 0]],
+                           [[0, -1000], [1.4, .17], [-2, 2], [-2, -2]])
+                _, done, _, info = env.evaluate_env_state()
+                self.assertEqual(info['pickups'], {'agrobot_0': 1})
+                self.assertFalse(done)
+                self.assertAlmostEqual(info['step_penalty'], env.time_penalty / 2)
+                self.place(env, [[0, 0, 0], [2, -2, 0]], [])
+                _, done, _, info = env.evaluate_env_state()
+                self.assertTrue(done)
+                self.assertEqual(info['delivery_fraction'], 1)
+                self.assertEqual(info['step_penalty'], 0)
+                np.testing.assert_array_equal(env.delivered, [True, True, False, False])
+                self.assertEqual([obs[2] for obs in env.get_observations().values()], [0, 0])
+                env.reset(seed=0)
+                self.assertEqual([obs[2] for obs in env.get_observations().values()], [2, 2])
 
     def test_remaining_count_updates_on_pickup_delivery_and_reset_for_all_robots(self):
         env = self.make_env(agents=2, bottles=2)
@@ -127,10 +258,11 @@ class CollectionTest(unittest.TestCase):
         self.assertAlmostEqual(rewards['agrobot_0'], -env.time_penalty + env.approach_reward_scale * progress)
         self.assertGreater(robot_xy[0], initial_x)
         np.testing.assert_allclose(env.data.mocap_pos[env.bottle_mocap_ids[0]], [*robot_xy, env.carry_height])
-        # Moving away from the station is allowed: there is no return autopilot.
+        # A loaded robot facing away turns in place before returning forward.
         self.place(env, [[-1, 0, np.pi]], [])
         env.step_all({'agrobot_0': [1, 0]})
-        self.assertLess(env.data.xpos[env.robot_mujoco_body_ids['agrobot_0'], 0], -1)
+        self.assertAlmostEqual(env.data.xpos[env.robot_mujoco_body_ids['agrobot_0'], 0], -1, places=5)
+        self.assertLess(env.data.qpos[env._mv_qpos_yaw_addr[0]], np.pi)
         self.place(env, [[0, 0, 0]], [])
         obs, rewards, done, _, info = self.tick(env)
         self.assertTrue(done)
@@ -259,10 +391,8 @@ class CollectionTest(unittest.TestCase):
                 self.place(env, [[-1, 0, 0]], [])
                 _, _, _, _, info = env.step_all({'agrobot_0': [speed, 0]})
                 progress = info['approach_rewards']['agrobot_0']
-                if speed > 0:
+                if speed != 0:
                     self.assertGreater(progress, 0)  # Station ahead, free bottle behind.
-                elif speed < 0:
-                    self.assertLess(progress, 0)
                 else:
                     self.assertEqual(progress, 0)
                 self.assertEqual(env.loads[0], 0)
@@ -278,7 +408,8 @@ class CollectionTest(unittest.TestCase):
                 self.assertEqual(info['approach_rewards'], dict.fromkeys(env.agents, 0))
                 for known in (True, False, True):
                     env.known_bottles[-1] = known
-                    _, rewards, _, _, info = self.tick(env)
+                    # Keep physical poses fixed: loaded robots now turn even with zero policy actions.
+                    rewards, _, _, info = env.evaluate_env_state()
                     self.assertEqual(info['approach_rewards'], dict.fromkeys(env.agents, 0))
                     self.assertEqual(rewards, dict.fromkeys(env.agents, -env.time_penalty))
 

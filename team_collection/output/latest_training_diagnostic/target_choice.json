@@ -1,0 +1,1169 @@
+{
+  "protocol": {
+    "deterministic": true,
+    "horizon": 160,
+    "reach_radius": 0.8,
+    "identical_bottle_geometry": true,
+    "other_robots": false,
+    "own_remaining": 2,
+    "distance_from": "head sensor",
+    "target_angles_degrees": [
+      -30,
+      30
+    ]
+  },
+  "records": [
+    {
+      "material": 0,
+      "other": 1,
+      "position": [
+        -1.5,
+        0.0
+      ],
+      "distance": 1.35,
+      "own_side": 0,
+      "choice": "wrong",
+      "steps": 40,
+      "distances": [
+        1.0006392222313762,
+        0.7877272727864085
+      ]
+    },
+    {
+      "material": 0,
+      "other": 1,
+      "position": [
+        -1.5,
+        0.0
+      ],
+      "distance": 1.35,
+      "own_side": 1,
+      "choice": "own",
+      "steps": 35,
+      "distances": [
+        0.9303196222075167,
+        0.7758327490870432
+      ]
+    },
+    {
+      "material": 0,
+      "other": 1,
+      "position": [
+        -1.5,
+        0.0
+      ],
+      "distance": 1.8,
+      "own_side": 0,
+      "choice": "wrong",
+      "steps": 54,
+      "distances": [
+        1.2907800656621418,
+        0.7813867357006954
+      ]
+    },
+    {
+      "material": 0,
+      "other": 1,
+      "position": [
+        -1.5,
+        0.0
+      ],
+      "distance": 1.8,
+      "own_side": 1,
+      "choice": "own",
+      "steps": 54,
+      "distances": [
+        1.2345237062898788,
+        0.776188570344738
+      ]
+    },
+    {
+      "material": 0,
+      "other": 1,
+      "position": [
+        0.0,
+        1.5
+      ],
+      "distance": 1.35,
+      "own_side": 0,
+      "choice": "wrong",
+      "steps": 45,
+      "distances": [
+        0.8888820862640594,
+        0.7864243361774222
+      ]
+    },
+    {
+      "material": 0,
+      "other": 1,
+      "position": [
+        0.0,
+        1.5
+      ],
+      "distance": 1.35,
+      "own_side": 1,
+      "choice": "own",
+      "steps": 35,
+      "distances": [
+        0.9607002635463506,
+        0.7993602178542362
+      ]
+    },
+    {
+      "material": 0,
+      "other": 1,
+      "position": [
+        0.0,
+        1.5
+      ],
+      "distance": 1.8,
+      "own_side": 0,
+      "choice": "wrong",
+      "steps": 57,
+      "distances": [
+        1.297557623021098,
+        0.7797195543252725
+      ]
+    },
+    {
+      "material": 0,
+      "other": 1,
+      "position": [
+        0.0,
+        1.5
+      ],
+      "distance": 1.8,
+      "own_side": 1,
+      "choice": "own",
+      "steps": 56,
+      "distances": [
+        1.2405611831344545,
+        0.7885461559855387
+      ]
+    },
+    {
+      "material": 0,
+      "other": 1,
+      "position": [
+        1.5,
+        0.0
+      ],
+      "distance": 1.35,
+      "own_side": 0,
+      "choice": "own",
+      "steps": 36,
+      "distances": [
+        0.7862894240886645,
+        1.099808108794628
+      ]
+    },
+    {
+      "material": 0,
+      "other": 1,
+      "position": [
+        1.5,
+        0.0
+      ],
+      "distance": 1.35,
+      "own_side": 1,
+      "choice": "own",
+      "steps": 34,
+      "distances": [
+        0.9780320475331196,
+        0.7836332092029084
+      ]
+    },
+    {
+      "material": 0,
+      "other": 1,
+      "position": [
+        1.5,
+        0.0
+      ],
+      "distance": 1.8,
+      "own_side": 0,
+      "choice": "neither",
+      "steps": 160,
+      "distances": [
+        1.4823147052493544,
+        1.462570105749142
+      ]
+    },
+    {
+      "material": 0,
+      "other": 1,
+      "position": [
+        1.5,
+        0.0
+      ],
+      "distance": 1.8,
+      "own_side": 1,
+      "choice": "own",
+      "steps": 55,
+      "distances": [
+        1.2499075649828646,
+        0.7818743086705717
+      ]
+    },
+    {
+      "material": 0,
+      "other": 2,
+      "position": [
+        -1.5,
+        0.0
+      ],
+      "distance": 1.35,
+      "own_side": 0,
+      "choice": "wrong",
+      "steps": 37,
+      "distances": [
+        0.8972090295189812,
+        0.776410483413265
+      ]
+    },
+    {
+      "material": 0,
+      "other": 2,
+      "position": [
+        -1.5,
+        0.0
+      ],
+      "distance": 1.35,
+      "own_side": 1,
+      "choice": "own",
+      "steps": 36,
+      "distances": [
+        0.9834664078374817,
+        0.7865899225789661
+      ]
+    },
+    {
+      "material": 0,
+      "other": 2,
+      "position": [
+        -1.5,
+        0.0
+      ],
+      "distance": 1.8,
+      "own_side": 0,
+      "choice": "own",
+      "steps": 50,
+      "distances": [
+        0.7997923757100095,
+        1.4212856547829447
+      ]
+    },
+    {
+      "material": 0,
+      "other": 2,
+      "position": [
+        -1.5,
+        0.0
+      ],
+      "distance": 1.8,
+      "own_side": 1,
+      "choice": "own",
+      "steps": 56,
+      "distances": [
+        1.2435993847329956,
+        0.7751370725168119
+      ]
+    },
+    {
+      "material": 0,
+      "other": 2,
+      "position": [
+        0.0,
+        1.5
+      ],
+      "distance": 1.35,
+      "own_side": 0,
+      "choice": "wrong",
+      "steps": 39,
+      "distances": [
+        0.8932985644034109,
+        0.7783149628717586
+      ]
+    },
+    {
+      "material": 0,
+      "other": 2,
+      "position": [
+        0.0,
+        1.5
+      ],
+      "distance": 1.35,
+      "own_side": 1,
+      "choice": "own",
+      "steps": 43,
+      "distances": [
+        0.9675838598857999,
+        0.7756649748313723
+      ]
+    },
+    {
+      "material": 0,
+      "other": 2,
+      "position": [
+        0.0,
+        1.5
+      ],
+      "distance": 1.8,
+      "own_side": 0,
+      "choice": "wrong",
+      "steps": 61,
+      "distances": [
+        1.1698306946446908,
+        0.7765002195210609
+      ]
+    },
+    {
+      "material": 0,
+      "other": 2,
+      "position": [
+        0.0,
+        1.5
+      ],
+      "distance": 1.8,
+      "own_side": 1,
+      "choice": "own",
+      "steps": 67,
+      "distances": [
+        1.2326389108517488,
+        0.7942257470902813
+      ]
+    },
+    {
+      "material": 0,
+      "other": 2,
+      "position": [
+        1.5,
+        0.0
+      ],
+      "distance": 1.35,
+      "own_side": 0,
+      "choice": "wrong",
+      "steps": 37,
+      "distances": [
+        0.8795066657949024,
+        0.7860273295671124
+      ]
+    },
+    {
+      "material": 0,
+      "other": 2,
+      "position": [
+        1.5,
+        0.0
+      ],
+      "distance": 1.35,
+      "own_side": 1,
+      "choice": "own",
+      "steps": 37,
+      "distances": [
+        0.9833825860516786,
+        0.7910629172472626
+      ]
+    },
+    {
+      "material": 0,
+      "other": 2,
+      "position": [
+        1.5,
+        0.0
+      ],
+      "distance": 1.8,
+      "own_side": 0,
+      "choice": "wrong",
+      "steps": 59,
+      "distances": [
+        1.1432448431183413,
+        0.7781792549744786
+      ]
+    },
+    {
+      "material": 0,
+      "other": 2,
+      "position": [
+        1.5,
+        0.0
+      ],
+      "distance": 1.8,
+      "own_side": 1,
+      "choice": "own",
+      "steps": 64,
+      "distances": [
+        1.2448677175456073,
+        0.7780662141334094
+      ]
+    },
+    {
+      "material": 1,
+      "other": 0,
+      "position": [
+        -1.5,
+        0.0
+      ],
+      "distance": 1.35,
+      "own_side": 0,
+      "choice": "wrong",
+      "steps": 34,
+      "distances": [
+        1.033975955904344,
+        0.7993574181954912
+      ]
+    },
+    {
+      "material": 1,
+      "other": 0,
+      "position": [
+        -1.5,
+        0.0
+      ],
+      "distance": 1.35,
+      "own_side": 1,
+      "choice": "own",
+      "steps": 48,
+      "distances": [
+        1.1408636518839634,
+        0.7992308976564739
+      ]
+    },
+    {
+      "material": 1,
+      "other": 0,
+      "position": [
+        -1.5,
+        0.0
+      ],
+      "distance": 1.8,
+      "own_side": 0,
+      "choice": "wrong",
+      "steps": 51,
+      "distances": [
+        1.3400172181484824,
+        0.7775053450506033
+      ]
+    },
+    {
+      "material": 1,
+      "other": 0,
+      "position": [
+        -1.5,
+        0.0
+      ],
+      "distance": 1.8,
+      "own_side": 1,
+      "choice": "own",
+      "steps": 71,
+      "distances": [
+        1.4752953772597555,
+        0.7760863109947875
+      ]
+    },
+    {
+      "material": 1,
+      "other": 0,
+      "position": [
+        0.0,
+        1.5
+      ],
+      "distance": 1.35,
+      "own_side": 0,
+      "choice": "wrong",
+      "steps": 35,
+      "distances": [
+        1.0312177457724012,
+        0.790462090142806
+      ]
+    },
+    {
+      "material": 1,
+      "other": 0,
+      "position": [
+        0.0,
+        1.5
+      ],
+      "distance": 1.35,
+      "own_side": 1,
+      "choice": "own",
+      "steps": 39,
+      "distances": [
+        1.1325645329408045,
+        0.790324064197377
+      ]
+    },
+    {
+      "material": 1,
+      "other": 0,
+      "position": [
+        0.0,
+        1.5
+      ],
+      "distance": 1.8,
+      "own_side": 0,
+      "choice": "wrong",
+      "steps": 54,
+      "distances": [
+        1.3325996222979803,
+        0.799465849531153
+      ]
+    },
+    {
+      "material": 1,
+      "other": 0,
+      "position": [
+        0.0,
+        1.5
+      ],
+      "distance": 1.8,
+      "own_side": 1,
+      "choice": "own",
+      "steps": 54,
+      "distances": [
+        1.8077529810593014,
+        0.7966273112877836
+      ]
+    },
+    {
+      "material": 1,
+      "other": 0,
+      "position": [
+        1.5,
+        0.0
+      ],
+      "distance": 1.35,
+      "own_side": 0,
+      "choice": "wrong",
+      "steps": 35,
+      "distances": [
+        1.0276130773135523,
+        0.7893376480389753
+      ]
+    },
+    {
+      "material": 1,
+      "other": 0,
+      "position": [
+        1.5,
+        0.0
+      ],
+      "distance": 1.35,
+      "own_side": 1,
+      "choice": "own",
+      "steps": 58,
+      "distances": [
+        1.1076952916365803,
+        0.7816785458864446
+      ]
+    },
+    {
+      "material": 1,
+      "other": 0,
+      "position": [
+        1.5,
+        0.0
+      ],
+      "distance": 1.8,
+      "own_side": 0,
+      "choice": "wrong",
+      "steps": 54,
+      "distances": [
+        1.3174766427456022,
+        0.7924337763866858
+      ]
+    },
+    {
+      "material": 1,
+      "other": 0,
+      "position": [
+        1.5,
+        0.0
+      ],
+      "distance": 1.8,
+      "own_side": 1,
+      "choice": "own",
+      "steps": 58,
+      "distances": [
+        1.679593269071994,
+        0.7828854127900519
+      ]
+    },
+    {
+      "material": 1,
+      "other": 2,
+      "position": [
+        -1.5,
+        0.0
+      ],
+      "distance": 1.35,
+      "own_side": 0,
+      "choice": "wrong",
+      "steps": 37,
+      "distances": [
+        0.9094625743155624,
+        0.7867628468014218
+      ]
+    },
+    {
+      "material": 1,
+      "other": 2,
+      "position": [
+        -1.5,
+        0.0
+      ],
+      "distance": 1.35,
+      "own_side": 1,
+      "choice": "own",
+      "steps": 44,
+      "distances": [
+        1.0524193707368128,
+        0.7843886995940079
+      ]
+    },
+    {
+      "material": 1,
+      "other": 2,
+      "position": [
+        -1.5,
+        0.0
+      ],
+      "distance": 1.8,
+      "own_side": 0,
+      "choice": "wrong",
+      "steps": 59,
+      "distances": [
+        1.131600395472318,
+        0.7927783376833983
+      ]
+    },
+    {
+      "material": 1,
+      "other": 2,
+      "position": [
+        -1.5,
+        0.0
+      ],
+      "distance": 1.8,
+      "own_side": 1,
+      "choice": "own",
+      "steps": 72,
+      "distances": [
+        1.5393603291692741,
+        0.7961657842802398
+      ]
+    },
+    {
+      "material": 1,
+      "other": 2,
+      "position": [
+        0.0,
+        1.5
+      ],
+      "distance": 1.35,
+      "own_side": 0,
+      "choice": "wrong",
+      "steps": 37,
+      "distances": [
+        0.9221482641176536,
+        0.7909343632526428
+      ]
+    },
+    {
+      "material": 1,
+      "other": 2,
+      "position": [
+        0.0,
+        1.5
+      ],
+      "distance": 1.35,
+      "own_side": 1,
+      "choice": "own",
+      "steps": 66,
+      "distances": [
+        1.1703499822585046,
+        0.7847612459247781
+      ]
+    },
+    {
+      "material": 1,
+      "other": 2,
+      "position": [
+        0.0,
+        1.5
+      ],
+      "distance": 1.8,
+      "own_side": 0,
+      "choice": "wrong",
+      "steps": 60,
+      "distances": [
+        1.200084817916772,
+        0.7902996010345925
+      ]
+    },
+    {
+      "material": 1,
+      "other": 2,
+      "position": [
+        0.0,
+        1.5
+      ],
+      "distance": 1.8,
+      "own_side": 1,
+      "choice": "own",
+      "steps": 59,
+      "distances": [
+        1.7848143171567057,
+        0.7872248223107664
+      ]
+    },
+    {
+      "material": 1,
+      "other": 2,
+      "position": [
+        1.5,
+        0.0
+      ],
+      "distance": 1.35,
+      "own_side": 0,
+      "choice": "wrong",
+      "steps": 37,
+      "distances": [
+        0.9342926258899941,
+        0.7903404313038765
+      ]
+    },
+    {
+      "material": 1,
+      "other": 2,
+      "position": [
+        1.5,
+        0.0
+      ],
+      "distance": 1.35,
+      "own_side": 1,
+      "choice": "own",
+      "steps": 63,
+      "distances": [
+        1.1019199464534588,
+        0.794147448592665
+      ]
+    },
+    {
+      "material": 1,
+      "other": 2,
+      "position": [
+        1.5,
+        0.0
+      ],
+      "distance": 1.8,
+      "own_side": 0,
+      "choice": "wrong",
+      "steps": 58,
+      "distances": [
+        1.2317238897954854,
+        0.7927559397160707
+      ]
+    },
+    {
+      "material": 1,
+      "other": 2,
+      "position": [
+        1.5,
+        0.0
+      ],
+      "distance": 1.8,
+      "own_side": 1,
+      "choice": "own",
+      "steps": 107,
+      "distances": [
+        1.4972215758247667,
+        0.7808735238839282
+      ]
+    },
+    {
+      "material": 2,
+      "other": 0,
+      "position": [
+        -1.5,
+        0.0
+      ],
+      "distance": 1.35,
+      "own_side": 0,
+      "choice": "wrong",
+      "steps": 45,
+      "distances": [
+        1.027016451113542,
+        0.7750019680606938
+      ]
+    },
+    {
+      "material": 2,
+      "other": 0,
+      "position": [
+        -1.5,
+        0.0
+      ],
+      "distance": 1.35,
+      "own_side": 1,
+      "choice": "own",
+      "steps": 41,
+      "distances": [
+        0.8978208073965469,
+        0.7976994970471566
+      ]
+    },
+    {
+      "material": 2,
+      "other": 0,
+      "position": [
+        -1.5,
+        0.0
+      ],
+      "distance": 1.8,
+      "own_side": 0,
+      "choice": "wrong",
+      "steps": 56,
+      "distances": [
+        1.3131504777746523,
+        0.7859286630764294
+      ]
+    },
+    {
+      "material": 2,
+      "other": 0,
+      "position": [
+        -1.5,
+        0.0
+      ],
+      "distance": 1.8,
+      "own_side": 1,
+      "choice": "own",
+      "steps": 66,
+      "distances": [
+        1.1624823679015894,
+        0.7948224064618057
+      ]
+    },
+    {
+      "material": 2,
+      "other": 0,
+      "position": [
+        0.0,
+        1.5
+      ],
+      "distance": 1.35,
+      "own_side": 0,
+      "choice": "wrong",
+      "steps": 52,
+      "distances": [
+        1.0300909517051797,
+        0.7982100197092993
+      ]
+    },
+    {
+      "material": 2,
+      "other": 0,
+      "position": [
+        0.0,
+        1.5
+      ],
+      "distance": 1.35,
+      "own_side": 1,
+      "choice": "own",
+      "steps": 43,
+      "distances": [
+        0.921542188485752,
+        0.7897211012249367
+      ]
+    },
+    {
+      "material": 2,
+      "other": 0,
+      "position": [
+        0.0,
+        1.5
+      ],
+      "distance": 1.8,
+      "own_side": 0,
+      "choice": "wrong",
+      "steps": 84,
+      "distances": [
+        1.334104213834207,
+        0.779660754888781
+      ]
+    },
+    {
+      "material": 2,
+      "other": 0,
+      "position": [
+        0.0,
+        1.5
+      ],
+      "distance": 1.8,
+      "own_side": 1,
+      "choice": "own",
+      "steps": 73,
+      "distances": [
+        1.181992338801077,
+        0.7992718147989785
+      ]
+    },
+    {
+      "material": 2,
+      "other": 0,
+      "position": [
+        1.5,
+        0.0
+      ],
+      "distance": 1.35,
+      "own_side": 0,
+      "choice": "wrong",
+      "steps": 43,
+      "distances": [
+        1.0300040545253193,
+        0.7740958629707503
+      ]
+    },
+    {
+      "material": 2,
+      "other": 0,
+      "position": [
+        1.5,
+        0.0
+      ],
+      "distance": 1.35,
+      "own_side": 1,
+      "choice": "own",
+      "steps": 43,
+      "distances": [
+        0.908588828330461,
+        0.7837628264700469
+      ]
+    },
+    {
+      "material": 2,
+      "other": 0,
+      "position": [
+        1.5,
+        0.0
+      ],
+      "distance": 1.8,
+      "own_side": 0,
+      "choice": "wrong",
+      "steps": 70,
+      "distances": [
+        1.3230644616428084,
+        0.7930576945752984
+      ]
+    },
+    {
+      "material": 2,
+      "other": 0,
+      "position": [
+        1.5,
+        0.0
+      ],
+      "distance": 1.8,
+      "own_side": 1,
+      "choice": "own",
+      "steps": 71,
+      "distances": [
+        1.1646434113779693,
+        0.7997358972278897
+      ]
+    },
+    {
+      "material": 2,
+      "other": 1,
+      "position": [
+        -1.5,
+        0.0
+      ],
+      "distance": 1.35,
+      "own_side": 0,
+      "choice": "neither",
+      "steps": 160,
+      "distances": [
+        1.0492908315967466,
+        1.03985307677942
+      ]
+    },
+    {
+      "material": 2,
+      "other": 1,
+      "position": [
+        -1.5,
+        0.0
+      ],
+      "distance": 1.35,
+      "own_side": 1,
+      "choice": "wrong",
+      "steps": 37,
+      "distances": [
+        0.7791694060727231,
+        1.0028693803437334
+      ]
+    },
+    {
+      "material": 2,
+      "other": 1,
+      "position": [
+        -1.5,
+        0.0
+      ],
+      "distance": 1.8,
+      "own_side": 0,
+      "choice": "neither",
+      "steps": 160,
+      "distances": [
+        1.5574147950774748,
+        1.4277474844856468
+      ]
+    },
+    {
+      "material": 2,
+      "other": 1,
+      "position": [
+        -1.5,
+        0.0
+      ],
+      "distance": 1.8,
+      "own_side": 1,
+      "choice": "own",
+      "steps": 66,
+      "distances": [
+        1.11385633310578,
+        0.7927372802197521
+      ]
+    },
+    {
+      "material": 2,
+      "other": 1,
+      "position": [
+        0.0,
+        1.5
+      ],
+      "distance": 1.35,
+      "own_side": 0,
+      "choice": "neither",
+      "steps": 160,
+      "distances": [
+        1.3294653812508836,
+        1.2894119034092166
+      ]
+    },
+    {
+      "material": 2,
+      "other": 1,
+      "position": [
+        0.0,
+        1.5
+      ],
+      "distance": 1.35,
+      "own_side": 1,
+      "choice": "own",
+      "steps": 47,
+      "distances": [
+        0.8542816173884773,
+        0.7901951037831509
+      ]
+    },
+    {
+      "material": 2,
+      "other": 1,
+      "position": [
+        0.0,
+        1.5
+      ],
+      "distance": 1.8,
+      "own_side": 0,
+      "choice": "wrong",
+      "steps": 73,
+      "distances": [
+        1.535326047094202,
+        0.7946958201987939
+      ]
+    },
+    {
+      "material": 2,
+      "other": 1,
+      "position": [
+        0.0,
+        1.5
+      ],
+      "distance": 1.8,
+      "own_side": 1,
+      "choice": "wrong",
+      "steps": 63,
+      "distances": [
+        0.7894480007284258,
+        1.2640948200947921
+      ]
+    },
+    {
+      "material": 2,
+      "other": 1,
+      "position": [
+        1.5,
+        0.0
+      ],
+      "distance": 1.35,
+      "own_side": 0,
+      "choice": "neither",
+      "steps": 160,
+      "distances": [
+        1.2329548138081514,
+        1.1849226168466076
+      ]
+    },
+    {
+      "material": 2,
+      "other": 1,
+      "position": [
+        1.5,
+        0.0
+      ],
+      "distance": 1.35,
+      "own_side": 1,
+      "choice": "own",
+      "steps": 42,
+      "distances": [
+        0.8901907242589941,
+        0.783569589628642
+      ]
+    },
+    {
+      "material": 2,
+      "other": 1,
+      "position": [
+        1.5,
+        0.0
+      ],
+      "distance": 1.8,
+      "own_side": 0,
+      "choice": "neither",
+      "steps": 160,
+      "distances": [
+        1.595104470606751,
+        1.514979461679948
+      ]
+    },
+    {
+      "material": 2,
+      "other": 1,
+      "position": [
+        1.5,
+        0.0
+      ],
+      "distance": 1.8,
+      "own_side": 1,
+      "choice": "wrong",
+      "steps": 67,
+      "distances": [
+        0.7895338537783576,
+        1.1924492627151517
+      ]
+    }
+  ]
+}

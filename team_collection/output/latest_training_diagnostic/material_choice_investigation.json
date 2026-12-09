@@ -1,0 +1,176 @@
+{
+  "team_only_probe": {
+    "2915232": {
+      "scenes": 576,
+      "both_turn_to_own": 120,
+      "both_turn_to_wrong": 0,
+      "same_turn_direction": 456,
+      "sign_changed": 120,
+      "abs_turn_change_median": 0.1896837055683136,
+      "abs_turn_change_without_waste_median": 0.18055912852287292,
+      "turn_toward_own_by_material": [
+        336,
+        220,
+        140
+      ],
+      "scenes_by_material": [
+        384,
+        384,
+        384
+      ]
+    },
+    "4018176": {
+      "scenes": 576,
+      "both_turn_to_own": 104,
+      "both_turn_to_wrong": 0,
+      "same_turn_direction": 472,
+      "sign_changed": 104,
+      "abs_turn_change_median": 0.23120921850204468,
+      "abs_turn_change_without_waste_median": 0.15508237481117249,
+      "turn_toward_own_by_material": [
+        312,
+        240,
+        128
+      ],
+      "scenes_by_material": [
+        384,
+        384,
+        384
+      ]
+    }
+  },
+  "native_rollouts": {
+    "2915232": {
+      "runs": [
+        {
+          "seed": 101,
+          "slot_order": [
+            "agrobot_4",
+            "agrobot_1",
+            "agrobot_2",
+            "agrobot_5",
+            "agrobot_0",
+            "agrobot_3"
+          ],
+          "world_steps": 2048,
+          "transitions": 12288,
+          "timeout_slots": 0,
+          "successful_episodes": 1
+        },
+        {
+          "seed": 202,
+          "slot_order": [
+            "agrobot_3",
+            "agrobot_5",
+            "agrobot_4",
+            "agrobot_0",
+            "agrobot_2",
+            "agrobot_1"
+          ],
+          "world_steps": 2048,
+          "transitions": 12288,
+          "timeout_slots": 0,
+          "successful_episodes": 1
+        },
+        {
+          "seed": 303,
+          "slot_order": [
+            "agrobot_0",
+            "agrobot_1",
+            "agrobot_4",
+            "agrobot_5",
+            "agrobot_3",
+            "agrobot_2"
+          ],
+          "world_steps": 2048,
+          "transitions": 12288,
+          "timeout_slots": 6,
+          "successful_episodes": 0
+        }
+      ],
+      "progress": {
+        "search_steps": 27072,
+        "own_visible_before": 2543,
+        "positive_progress": 2512,
+        "positive_progress_median": 0.02561084400421576,
+        "positive_progress_without_own_before": 252,
+        "lost_all_own_visibility": 243,
+        "lost_all_own_visibility_while_moving_away": 13,
+        "wrong_only_advance": 3989,
+        "wrong_only_advance_positive_progress": 32,
+        "wrong_only_advance_positive_total": 34,
+        "wrong_only_advance_without_own_either": 3957,
+        "wrong_only_advance_without_own_either_positive_progress": 0,
+        "both_visible_advance_wrong": 294,
+        "both_visible_advance_wrong_positive_progress": 265,
+        "median_time_cost": 0.008333333333333333
+      }
+    },
+    "4018176": {
+      "runs": [
+        {
+          "seed": 101,
+          "slot_order": [
+            "agrobot_4",
+            "agrobot_1",
+            "agrobot_2",
+            "agrobot_5",
+            "agrobot_0",
+            "agrobot_3"
+          ],
+          "world_steps": 2048,
+          "transitions": 12288,
+          "timeout_slots": 6,
+          "successful_episodes": 0
+        },
+        {
+          "seed": 202,
+          "slot_order": [
+            "agrobot_3",
+            "agrobot_5",
+            "agrobot_4",
+            "agrobot_0",
+            "agrobot_2",
+            "agrobot_1"
+          ],
+          "world_steps": 2048,
+          "transitions": 12288,
+          "timeout_slots": 0,
+          "successful_episodes": 1
+        },
+        {
+          "seed": 303,
+          "slot_order": [
+            "agrobot_0",
+            "agrobot_1",
+            "agrobot_4",
+            "agrobot_5",
+            "agrobot_3",
+            "agrobot_2"
+          ],
+          "world_steps": 2048,
+          "transitions": 12288,
+          "timeout_slots": 6,
+          "successful_episodes": 0
+        }
+      ],
+      "progress": {
+        "search_steps": 28330,
+        "own_visible_before": 1641,
+        "positive_progress": 1586,
+        "positive_progress_median": 0.024765705320379583,
+        "positive_progress_without_own_before": 185,
+        "lost_all_own_visibility": 184,
+        "lost_all_own_visibility_while_moving_away": 59,
+        "wrong_only_advance": 2712,
+        "wrong_only_advance_positive_progress": 50,
+        "wrong_only_advance_positive_total": 31,
+        "wrong_only_advance_without_own_either": 2662,
+        "wrong_only_advance_without_own_either_positive_progress": 0,
+        "both_visible_advance_wrong": 197,
+        "both_visible_advance_wrong_positive_progress": 172,
+        "median_time_cost": 0.006666666666666667
+      }
+    }
+  }
+}

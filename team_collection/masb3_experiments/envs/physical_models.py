@@ -55,7 +55,7 @@ def flatten(template, index):
                 geom.set('quat', values(result))
             geom.set('group', '2')
             contype, conaffinity = (LEG_CONTYPE, LEG_CONAFFINITY) if is_leg else (1, 1)
-            if template == 'bottle.xml':
+            if template != 'robot.xml':
                 contype, conaffinity = BOTTLE_CONTYPE, BOTTLE_CONAFFINITY
             geom.set('contype', str(contype))
             geom.set('conaffinity', str(conaffinity))
@@ -105,8 +105,12 @@ def bounds(geom):
     return position - extent, position + extent
 
 
-def make_body(kind, index, mass, position_limit=3.5):
+def make_body(kind, index, mass, position_limit=3.5, material=0):
     template = 'robot.xml' if kind == 'robot' else 'bottle.xml'
+    if kind != 'robot' and material == 1:
+        template = 'cardboard.xml'
+    elif kind != 'robot' and material == 2:
+        template = 'trash_bag.xml'
     geoms, sensors = flatten(template, index)
     volumes = np.array([volume(geom) for geom in geoms])
     minimum = min(bounds(geom)[0][2] for geom in geoms)
@@ -127,7 +131,13 @@ def make_body(kind, index, mass, position_limit=3.5):
         # An available bottle stays still; pickup moves this same body with its carrier.
         body.set('mocap', 'true')
     for geom, share in zip(geoms, volumes / volumes.sum()):
+        if kind == 'robot' and material in (1, 2) and geom.get('name', '').endswith(('_torso', '_head', '_upper')):
+            geom.set('rgba', {1: '0.10 0.35 0.95 1', 2: '0.10 0.70 0.20 1'}[material])
         geom.set('mass', f'{mass * share:.12g}')
+        if kind != 'robot' and material == 2:
+            # Bags remain ray-visible and collectible without blocking robots.
+            geom.set('contype', '0')
+            geom.set('conaffinity', '0')
         geom.set('friction', '0.6 0.005 0.0001' if kind == 'robot' else '0.3 0.005 0.0001')
         body.append(geom)
     body.extend(sensors)

@@ -5,7 +5,7 @@ Il codice del progetto è organizzato in due cartelle:
 - `legacy_collection/`: implementazione precedente, con codice, test, modelli e risultati disponibili localmente.
 - `team_collection/`: ambiente di raccolta e consegna delle bottiglie, con MASB3 e sensori legacy. Vedi il [README dedicato](team_collection/README.md).
 
-La documentazione delle versioni è raccolta in [`docs/`](docs/): [V1](docs/V1.md), [V2](docs/V2.md), [V3](docs/V3.md) e [V4](docs/V4.md).
+La documentazione delle versioni è raccolta in [`docs/`](docs/): [V1](docs/V1.md), [V2](docs/V2.md), [V3](docs/V3.md), [V4](docs/V4.md) e [V5](docs/V5.md).
 
 Per eseguire il progetto precedente, partire dalla sua directory:
 

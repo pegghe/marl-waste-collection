@@ -1,0 +1,266 @@
+{
+  "seeds": [
+    12400,
+    12401,
+    12402,
+    12403,
+    12404,
+    12405,
+    12406,
+    12407,
+    12408,
+    12409,
+    12410,
+    12411,
+    12412,
+    12413,
+    12414,
+    12415,
+    12416,
+    12417,
+    12418,
+    12419,
+    12420,
+    12421,
+    12422,
+    12423,
+    12424,
+    12425,
+    12426,
+    12427,
+    12428,
+    12429,
+    12430,
+    12431,
+    12432,
+    12433,
+    12434,
+    12435,
+    12436,
+    12437,
+    12438,
+    12439,
+    12440,
+    12441,
+    12442,
+    12443,
+    12444,
+    12445,
+    12446,
+    12447,
+    12448,
+    12449,
+    12450,
+    12451,
+    12452,
+    12453,
+    12454,
+    12455,
+    12456,
+    12457,
+    12458,
+    12459,
+    12460,
+    12461,
+    12462,
+    12463,
+    12464,
+    12465,
+    12466,
+    12467,
+    12468,
+    12469,
+    12470,
+    12471,
+    12472,
+    12473,
+    12474,
+    12475,
+    12476,
+    12477,
+    12478,
+    12479,
+    12480,
+    12481,
+    12482,
+    12483,
+    12484,
+    12485,
+    12486,
+    12487,
+    12488,
+    12489,
+    12490,
+    12491,
+    12492,
+    12493,
+    12494,
+    12495,
+    12496,
+    12497,
+    12498,
+    12499
+  ],
+  "arena_size": 12,
+  "ray_length": 3,
+  "allow_visible_waste_at_spawn": true,
+  "max_decisions": 3000,
+  "robot_types": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2
+  ],
+  "waste_types": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2
+  ],
+  "robot_contact_penalty": 0.1,
+  "deterministic_actions": false,
+  "action_rng_seeded_per_episode": true,
+  "policies": {
+    "plastic_paper_other": {
+      "path": "policies/model_bottle_collection_PPO_6a6b_ratio_1.0_clone_-1_plastic_paper_other",
+      "training_steps": 3022848,
+      "training_seed": 478689703,
+      "sha256": "dc55ca6828fce9f3373c4c7a9ad5d9f93ff406ae28bf57b7997e57ca55e68275"
+    },
+    "run01": {
+      "path": "policies/model_bottle_collection_PPO_6a6b_ratio_1.0_clone_-1_visible_12x12_3m_20261204_173306_01",
+      "training_steps": 3010560,
+      "training_seed": 584540590,
+      "sha256": "67969e7ba27a50aebf2d28fec49976b4dbf4b26ade02d35ef88f36635d66d359"
+    },
+    "run02": {
+      "path": "policies/model_bottle_collection_PPO_6a6b_ratio_1.0_clone_-1_visible_12x12_3m_20261204_173306_02",
+      "training_steps": 3010560,
+      "training_seed": 936066320,
+      "sha256": "227343cce39ed7cf0a5cbd476594de2b4f46374bbede78ecc9cb6bf135e77d42"
+    },
+    "run03": {
+      "path": "policies/model_bottle_collection_PPO_6a6b_ratio_1.0_clone_-1_visible_12x12_3m_20261204_173306_03",
+      "training_steps": 3010560,
+      "training_seed": 1218546850,
+      "sha256": "a79b1afc6d9693d09c7804b5ade7b8d07dc29b6582e4a7e7e5d041e740d9ed11"
+    },
+    "run04": {
+      "path": "policies/model_bottle_collection_PPO_6a6b_ratio_1.0_clone_-1_visible_12x12_3m_20261204_173306_04",
+      "training_steps": 3010560,
+      "training_seed": 2037913942,
+      "sha256": "42df97ed867ff7d02bc9459be7e7ea26ff1eb9a4b030c4880fb78572114c2a11"
+    },
+    "run05": {
+      "path": "policies/model_bottle_collection_PPO_6a6b_ratio_1.0_clone_-1_visible_12x12_3m_20261204_173306_05",
+      "training_steps": 3010560,
+      "training_seed": 698735003,
+      "sha256": "a5a2455b4a10b4810b9c3a29889e792b3ef760724d8b74a78fb8d3c99d412b3d"
+    },
+    "run06": {
+      "path": "policies/model_bottle_collection_PPO_6a6b_ratio_1.0_clone_-1_visible_12x12_3m_20261204_173306_06",
+      "training_steps": 3010560,
+      "training_seed": 1172762726,
+      "sha256": "617c7905ec881747d6535e3163a4755731535ea8909b05e5afbed3cc3c23cb35"
+    },
+    "run07": {
+      "path": "policies/model_bottle_collection_PPO_6a6b_ratio_1.0_clone_-1_visible_12x12_3m_20261204_173306_07",
+      "training_steps": 3010560,
+      "training_seed": 262698708,
+      "sha256": "4865491bddc11a7a89bb1eae48d5c371961000b12cb9604317eaf11ea2f92ade"
+    },
+    "run08": {
+      "path": "policies/model_bottle_collection_PPO_6a6b_ratio_1.0_clone_-1_visible_12x12_3m_20261204_173306_08",
+      "training_steps": 3010560,
+      "training_seed": 1414305871,
+      "sha256": "daf7392767737553844eb74f5ed58678ee226130e0225d89fa8d0b80414c3f2c"
+    },
+    "run09": {
+      "path": "policies/model_bottle_collection_PPO_6a6b_ratio_1.0_clone_-1_visible_12x12_3m_20261204_173306_09",
+      "training_steps": 3010560,
+      "training_seed": 1421473713,
+      "sha256": "cab93e2c988aef05b6471df4a7b7de8e60312a165794e52813d8ba802e677dcf"
+    },
+    "run10": {
+      "path": "policies/model_bottle_collection_PPO_6a6b_ratio_1.0_clone_-1_visible_12x12_3m_20261204_173306_10",
+      "training_steps": 3010560,
+      "training_seed": 1808835729,
+      "sha256": "b0635c024a1b9d067206bb58da49c623d615664fcc30a97154da74968e731db4"
+    },
+    "run08-collision": {
+      "path": "policies/model_bottle_collection_PPO_6a6b_ratio_1.0_clone_-1_run08-collision",
+      "training_steps": 4018176,
+      "training_seed": 1477224159,
+      "sha256": "7c946cbab2b9fce88a2f14452de6e828a4af1531dccfda53a68fd1b788066813"
+    },
+    "distance": {
+      "path": "policies/model_bottle_collection_PPO_6a6b_ratio_1.0_clone_-1_plastic_paper_other_distance",
+      "training_steps": 3922848,
+      "training_seed": 251928209,
+      "sha256": "d14d8d5baa85f9aab7195a44c006f6ff483f367b9f5cef1047de3e81145fd862"
+    },
+    "distance_2": {
+      "path": "policies/model_bottle_collection_PPO_6a6b_ratio_1.0_clone_-1_plastic_paper_other_distance_2",
+      "training_steps": 4822848,
+      "training_seed": 558433538,
+      "sha256": "f19359430b32f674f5e308e7474b2a338db5f64dffa9cf96e716c5f414b4c3ba"
+    },
+    "distance_from_2teams": {
+      "path": "policies/model_bottle_collection_PPO_6a6b_ratio_1.0_clone_-1_plastic_paper_other_distance_from_2teams",
+      "training_steps": 3015232,
+      "training_seed": 412209659,
+      "sha256": "41773bfc5ea48e4b8462e62eb03c37c1af91e205c414774a20cc6fab954bbf32"
+    },
+    "12x12_visible_from_zero": {
+      "path": "policies/model_bottle_collection_PPO_6a6b_ratio_1.0_clone_-1_plastic_paper_other_12x12_visible_from_zero",
+      "training_steps": 1007616,
+      "training_seed": 659249947,
+      "sha256": "960183d56341a28eeff921f9f0588130e043ea1e70baab2129fa5aeb7e821dbc"
+    },
+    "12x12_continued": {
+      "path": "policies/model_bottle_collection_PPO_6a6b_ratio_1.0_clone_-1_plastic_paper_other_12x12_continued",
+      "training_steps": 2015232,
+      "training_seed": 1842540234,
+      "sha256": "1d9df2667ea67dd798978a1ef18484f0930210dc855a757fbcacbf231287c2ec"
+    },
+    "12x12_continued_2": {
+      "path": "policies/model_bottle_collection_PPO_6a6b_ratio_1.0_clone_-1_plastic_paper_other_12x12_continued_2",
+      "training_steps": 4018176,
+      "training_seed": 1504444733,
+      "sha256": "d24b7263bb60ed7f6cf4c513241230e09dd3e54815e25f3c69eb34909259443b"
+    },
+    "12x12_continued_3": {
+      "path": "policies/model_bottle_collection_PPO_6a6b_ratio_1.0_clone_-1_plastic_paper_other_12x12_continued_3",
+      "training_steps": 6021120,
+      "training_seed": 1796542762,
+      "sha256": "1934eb6b1f6b7e1ed48bef3f6ac92283776b5a1b416fe5f3c2ae7a09e09b09c5"
+    },
+    "12x12_curriculum_visible_from_zero": {
+      "path": "policies/model_bottle_collection_PPO_6a6b_ratio_1.0_clone_-1_plastic_paper_other_12x12_curriculum_visible_from_zero",
+      "training_steps": 2002944,
+      "training_seed": 1315013508,
+      "sha256": "c83c0da8eef04f96715c82fffa8cfcc2594e7ac1135163dca3051ee88713bf1d"
+    },
+    "run08_1800000": {
+      "path": "checkpoints/robot_PPO_bottle_collection_6a6b_ratio_1.0_clone_-1_visible_12x12_3m_20261204_173306_08/rl_model_1800000_steps.zip",
+      "training_steps": 1800000,
+      "training_seed": 1414305871,
+      "sha256": "80103099fb15255da452d5ede8beba0256506cc54008b20153c78a4fca7b848b"
+    },
+    "run08-collision_3310560": {
+      "path": "checkpoints/robot_PPO_bottle_collection_6a6b_ratio_1.0_clone_-1_run08-collision/rl_model_3310560_steps.zip",
+      "training_steps": 3310560,
+      "training_seed": 1477224159,
+      "sha256": "df1ff88b1bff9f91bde3abc6bb28d1e67627e93f2ddadaf0eb95c6901e613219"
+    }
+  },
+  "headless_evaluator": {
+    "native_rows_before_optimization": 290,
+    "verified_identical_decisions": 2200,
+    "optimization": "Cached geometry-to-waste lookup and skipped visual gait updates in headless mode."
+  }
+}

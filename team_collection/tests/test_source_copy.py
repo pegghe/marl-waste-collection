@@ -44,7 +44,8 @@ class SourceCopyTest(unittest.TestCase):
 
     def test_original_ma_train_vec_delegates_to_ma_train_then_ma_evaluate_runs(self):
         torch.set_num_threads(1)
-        env = TimeLimitMAEnv(MultiBottleCollection(num_agents=2, num_bottles=1, nrays=9, seed=0),
+        env = TimeLimitMAEnv(MultiBottleCollection(num_agents=2, num_bottles=2, nrays=9, seed=0,
+                                                  robot_types=[0, 1], waste_types=[0, 1]),
                              max_episode_steps=2)
         previous = Path.cwd()
         try:
@@ -61,6 +62,7 @@ class SourceCopyTest(unittest.TestCase):
                 model = models['robot']
                 self.assertEqual(model.num_timesteps, 16)
                 self.assertEqual(model.n_envs, 2)
+                self.assertEqual(model.observation_space.shape, (70,))
                 model.save('policy.zip')
                 loaded = get_algo('sb3', 'PPO').load('policy.zip', device='cpu')
                 agent_rewards, model_rewards = utils.ma_evaluate(

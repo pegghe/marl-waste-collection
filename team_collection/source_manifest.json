@@ -61,8 +61,8 @@
     "experiment.py": {
       "source": "/home/rl/Multiagents/masb3-experiments/masb3_experiments/training/train_block_push.py",
       "sha256": "dffeb4957b6772a5a8d1b1a7d3b2195a8016f1e737607e5b5ed1a14e62e45baf",
-      "local_sha256": "86d3c14eef45656f73fde99c44a382adbd875a28d0051db36cf974fff04ccac8",
-      "changes": "Modalita target predefinita con SB3 PPO/RecurrentPPO, prefisso bottle_target_collection; modalita nearest e motor per policy precedenti."
+      "local_sha256": "ed5dd4bbbe6fe35a653ddb4e1f15cdeb6db34b53d3333633e89aa0091c24b880",
+      "changes": "Configurazione dei materiali per robot e oggetti tramite --robot-types e --waste-types; policy condivisa."
     },
     "masb3_experiments/envs/raycast.py": {
       "source": "/home/rl/marl-waste-collection/legacy_collection/raycast.py",
@@ -71,8 +71,8 @@
     "masb3_experiments/envs/multibottle_collection_v0.py": {
       "source": "/home/rl/Multiagents/masb3-experiments/masb3_experiments/envs/multiblock_push_ray_v0.py",
       "sha256": "e81c258fffebf739a3c2ff8b006a017d9348a7575d1f3dbcf5e47282812f9c69",
-      "local_sha256": "31f787fdaee28bc1b75bf55aec607921ada111d68aa927a8d8902194bf30fb5c",
-      "changes": "Scelta categorica del target e velocita discreta, sterzo automatico, intenzioni osservabili, progresso limitato ai nuovi minimi, stazione blu con croce bianca."
+      "local_sha256": "0994d7eb8ac43deb183847be8036ced6047fa5e7580f853d3aea25f2d9021fc0",
+      "changes": "Raccolta e reward per materiale; 70 osservazioni; distrattori; stazione ampliata; forme e colori per materiale; rientro di muso con orientamento automatico da carico."
     }
   },
   "local_assets": {
@@ -85,18 +85,25 @@
       "source": "legacy_collection/scene.xml: worldbody/target",
       "scale": 1.0,
       "sha256": "ff58d511efb8350694ca451a18ea8d74100f3228f54d5a88d2e0274825480a60"
+    },
+    "masb3_experiments/envs/assets/cardboard.xml": {
+      "source": "Modello locale: scatola di cartone con nastro adesivo.",
+      "scale": 1.0,
+      "sha256": "b91e0109282c2d8e27327461b473ee115b0bf52c61c0d90776aa4a28c2c7d817"
     }
   },
   "local_modules": {
     "masb3_experiments/envs/robot_sensors.py": {
       "sha256": "35156062f3b7f0e4062d7654665a49f0ca56fa695aa15a7a4208c0216082c708",
       "description": "Geometrie fisiche compound e sensori delle forme visibili.",
-      "local_sha256": "8a74944fe0ff993a8dce39ad9c3703851545129bc870d7bf3a7b409571cf1242",
-      "changes": "Osservazioni da 543 valori in modalita target, con intenzioni proprie e dei compagni; 255 valori nelle modalita precedenti."
+      "local_sha256": "5d9b9e01cba874c64cca67c2939467f883d37d8eac1eaa393d4fddf54c8aa0f1",
+      "changes": "70 osservazioni: stazione, contatore degli oggetti liberi del proprio materiale, carico, specializzazione one-hot e 63 valori dei raggi."
     },
     "masb3_experiments/envs/physical_models.py": {
       "sha256": "cbed4f88664fcf84231929d239053af9a923b11f293451f14abad6d371412a59",
-      "description": "Geometrie fisiche compound e sensori delle forme visibili."
+      "description": "Geometrie fisiche compound e sensori delle forme visibili.",
+      "local_sha256": "eef7a7bb31abe4f12e9056d8eccad19c29955a88bd68eb38201d19ddaa80341f",
+      "changes": "Scatole di cartone con geometrie condivise per rendering e collisioni; robot del cartone blu."
     }
   }
 }
